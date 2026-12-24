@@ -1,0 +1,308 @@
+{
+  "run_id": "last-file-checks-20261224T102255Z-ee93fca",
+  "commit": "ee93fca97fc4acdb9021af61561895ff3bb9e07f",
+  "uncommitted_changes": false,
+  "python": "3.12.4",
+  "data_source": "RBIH-NFPC-Phase-2",
+  "result": {
+    "added_rows": {
+      "percent_of_ordinary_payments_on_a_whole_minute": {
+        "ordinary file": 1.7,
+        "part_0396": 70.1
+      },
+      "training_mules_in_file": {
+        "accounts": 4950,
+        "mules": 399,
+        "rate_percent": 8.06,
+        "at_most_percent": 8.85
+      },
+      "training_mules_not_in_file": {
+        "accounts": 50592,
+        "mules": 358,
+        "rate_percent": 0.71,
+        "at_most_percent": 0.78
+      },
+      "training_mules_by_who_the_added_payments_are_with": {
+        "another account": {
+          "accounts": 979,
+          "mules": "<10",
+          "rate_percent": null,
+          "at_most_percent": 1.6
+        },
+        "an employer": {
+          "accounts": 632,
+          "mules": "<10",
+          "rate_percent": null,
+          "at_most_percent": 0.89
+        },
+        "a foreign party": {
+          "accounts": 317,
+          "mules": 0,
+          "rate_percent": 0.0,
+          "at_most_percent": 1.2
+        },
+        "an ordinary counterparty": {
+          "accounts": 3663,
+          "mules": 391,
+          "rate_percent": 10.67,
+          "at_most_percent": 11.72
+        }
+      }
+    },
+    "history_left": {
+      "last training snapshot": {
+        "accounts_scored": 55542,
+        "no_transactions_in_any_other_file": {
+          "accounts": 1059,
+          "mules": 16,
+          "rate_percent": 1.51,
+          "at_most_percent": 2.44
+        },
+        "nothing_in_180_days_with_all_rows": {
+          "accounts": 1460,
+          "mules": 14,
+          "rate_percent": 0.96,
+          "at_most_percent": 1.6
+        },
+        "nothing_in_180_days_without_the_file": {
+          "accounts": 2168,
+          "mules": 22,
+          "rate_percent": 1.01,
+          "at_most_percent": 1.53
+        }
+      },
+      "validation": {
+        "accounts_scored": 14038,
+        "no_transactions_in_any_other_file": {
+          "accounts": 292,
+          "mules": "<10",
+          "rate_percent": null,
+          "at_most_percent": 2.46
+        },
+        "nothing_in_180_days_with_all_rows": {
+          "accounts": 360,
+          "mules": "<10",
+          "rate_percent": null,
+          "at_most_percent": 2.42
+        },
+        "nothing_in_180_days_without_the_file": {
+          "accounts": 568,
+          "mules": "<10",
+          "rate_percent": null,
+          "at_most_percent": 1.8
+        }
+      }
+    },
+    "features_reveal_file": {
+      "all rows": {
+        "auc": 0.783,
+        "low": 0.765,
+        "high": 0.801,
+        "features": {
+          "counterparties_180d": {
+            "share_of_gain_percent": 26.9,
+            "auc_alone": 0.479,
+            "auc_alone_without_the_rows": 0.374
+          },
+          "round_share_180d": {
+            "share_of_gain_percent": 12.6,
+            "auc_alone": 0.366,
+            "auc_alone_without_the_rows": 0.369
+          },
+          "merchant_types_30d": {
+            "share_of_gain_percent": 7.0,
+            "auc_alone": 0.372,
+            "auc_alone_without_the_rows": 0.359
+          },
+          "transactions_30d": {
+            "share_of_gain_percent": 5.2,
+            "auc_alone": 0.364,
+            "auc_alone_without_the_rows": 0.36
+          },
+          "account_age": {
+            "share_of_gain_percent": 3.9,
+            "auc_alone": 0.467,
+            "auc_alone_without_the_rows": 0.467
+          },
+          "days_since_last": {
+            "share_of_gain_percent": 3.7,
+            "auc_alone": 0.637,
+            "auc_alone_without_the_rows": 0.646
+          },
+          "merchant_types_180d": {
+            "share_of_gain_percent": 2.7,
+            "auc_alone": 0.392,
+            "auc_alone_without_the_rows": 0.367
+          },
+          "near_limit_share_90d": {
+            "share_of_gain_percent": 2.5,
+            "auc_alone": 0.421,
+            "auc_alone_without_the_rows": 0.354
+          },
+          "counterparties_30d": {
+            "share_of_gain_percent": 2.0,
+            "auc_alone": 0.381,
+            "auc_alone_without_the_rows": 0.362
+          },
+          "merchant_types_90d": {
+            "share_of_gain_percent": 1.8,
+            "auc_alone": 0.392,
+            "auc_alone_without_the_rows": 0.365
+          },
+          "counterparties_90d": {
+            "share_of_gain_percent": 1.7,
+            "auc_alone": 0.44,
+            "auc_alone_without_the_rows": 0.366
+          },
+          "near_limit_share_180d": {
+            "share_of_gain_percent": 1.2,
+            "auc_alone": 0.435,
+            "auc_alone_without_the_rows": 0.365
+          },
+          "mean_size_180d": {
+            "share_of_gain_percent": 0.9,
+            "auc_alone": 0.409,
+            "auc_alone_without_the_rows": 0.371
+          },
+          "cash_in_share_180d": {
+            "share_of_gain_percent": 0.9,
+            "auc_alone": 0.392,
+            "auc_alone_without_the_rows": 0.381
+          },
+          "transactions_change": {
+            "share_of_gain_percent": 0.9,
+            "auc_alone": 0.397,
+            "auc_alone_without_the_rows": 0.36
+          }
+        }
+      },
+      "without part_0396": {
+        "auc": 0.658,
+        "low": 0.639,
+        "high": 0.677,
+        "features": {
+          "days_since_last": {
+            "share_of_gain_percent": 29.5,
+            "auc_alone": 0.646
+          },
+          "account_age": {
+            "share_of_gain_percent": 8.7,
+            "auc_alone": 0.467
+          },
+          "round_share_30d": {
+            "share_of_gain_percent": 3.0,
+            "auc_alone": 0.373
+          },
+          "counterparties_180d": {
+            "share_of_gain_percent": 2.1,
+            "auc_alone": 0.374
+          },
+          "largest_30d": {
+            "share_of_gain_percent": 2.0,
+            "auc_alone": 0.358
+          },
+          "round_share_90d": {
+            "share_of_gain_percent": 1.9,
+            "auc_alone": 0.365
+          },
+          "round_share_180d": {
+            "share_of_gain_percent": 1.8,
+            "auc_alone": 0.369
+          },
+          "upi_share_90d": {
+            "share_of_gain_percent": 1.7,
+            "auc_alone": 0.366
+          },
+          "upi_share_30d": {
+            "share_of_gain_percent": 1.7,
+            "auc_alone": 0.354
+          },
+          "credits_share_180d": {
+            "share_of_gain_percent": 1.6,
+            "auc_alone": 0.384
+          },
+          "credits_share_90d": {
+            "share_of_gain_percent": 1.5,
+            "auc_alone": 0.387
+          },
+          "night_share_180d": {
+            "share_of_gain_percent": 1.4,
+            "auc_alone": 0.366
+          },
+          "credits_share_30d": {
+            "share_of_gain_percent": 1.4,
+            "auc_alone": 0.373
+          },
+          "mean_size_180d": {
+            "share_of_gain_percent": 1.3,
+            "auc_alone": 0.371
+          },
+          "through_ratio_30d": {
+            "share_of_gain_percent": 1.3,
+            "auc_alone": 0.368
+          }
+        }
+      }
+    },
+    "days_since_last": {
+      "all rows": {
+        "everyone": {
+          "auc": 0.648,
+          "low": 0.61,
+          "high": 0.687
+        },
+        "in the file": {
+          "auc": 0.607,
+          "low": 0.55,
+          "high": 0.665
+        },
+        "not in the file": {
+          "auc": 0.644,
+          "low": 0.593,
+          "high": 0.694
+        }
+      },
+      "without part_0396": {
+        "everyone": {
+          "auc": 0.648,
+          "low": 0.609,
+          "high": 0.686
+        },
+        "in the file": {
+          "auc": 0.737,
+          "low": 0.688,
+          "high": 0.786
+        },
+        "not in the file": {
+          "auc": 0.644,
+          "low": 0.593,
+          "high": 0.694
+        }
+      }
+    },
+    "file_alone": {
+      "before_reweighting": {
+        "auc": 0.695,
+        "low": 0.656,
+        "high": 0.734
+      },
+      "after_reweighting": {
+        "auc": 0.5,
+        "low": 0.5,
+        "high": 0.5
+      },
+      "weights_carried_to_validation": {
+        "auc": 0.492,
+        "low": 0.482,
+        "high": 0.503
+      },
+      "weights": {
+        "not in file, not a mule": 0.998,
+        "not in file, mule": 1.961,
+        "in file, not a mule": 1.022,
+        "in file, mule": 0.161
+      },
+      "no_better_than_guessing": true
+    }
+  }
+}
