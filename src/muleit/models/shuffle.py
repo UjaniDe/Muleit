@@ -3,6 +3,16 @@
 import numpy as np
 
 
+def find_repeats(accounts: np.ndarray, counterparties: np.ndarray) -> np.ndarray:
+    """Positions of links that repeat an earlier account and counterparty pair."""
+    size = counterparties.max() + 1
+    keys = accounts * size + counterparties  # one unique number for each pair
+    _, first = np.unique(keys, return_index=True)
+    repeated = np.ones(len(keys), dtype=bool)
+    repeated[first] = False
+    return np.flatnonzero(repeated)
+
+
 def shuffle_links(
     accounts: np.ndarray, counterparties: np.ndarray, rng: np.random.Generator
 ) -> np.ndarray:
@@ -18,4 +28,19 @@ def shuffle_links(
 
     Raises ValueError if the lengths differ or a pair appears twice.
     """
-    raise NotImplementedError
+    if len(accounts) != len(counterparties):
+        raise ValueError("Accounts and counterparties must have the same length.")
+    if len(find_repeats(accounts, counterparties)) > 0:
+        raise ValueError("A pair appears twice.")
+
+    shuffled = rng.permutation(counterparties)  # a copy, so the input is untouched
+
+    repeats = find_repeats(accounts, shuffled)
+    while len(repeats) > 0:
+        # Mix each repeat with random other links. This can make a new repeat, so check again.
+        helpers = rng.integers(0, len(shuffled), len(repeats))
+        pool = np.unique(np.concatenate([repeats, helpers]))
+        shuffled[pool] = shuffled[rng.permutation(pool)]
+        repeats = find_repeats(accounts, shuffled)
+
+    return shuffled
