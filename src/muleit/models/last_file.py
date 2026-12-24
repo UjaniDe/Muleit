@@ -201,9 +201,7 @@ def main() -> int:
             "last training snapshot": history_left(data, {v: train[v][-1] for v in VERSIONS}),
             "validation": history_left(data, validation),
         },
-        "features_reveal_file": {
-            v: reveals_file(train[v][-1], validation[v]) for v in VERSIONS
-        },
+        "features_reveal_file": {v: reveals_file(train[v][-1], validation[v]) for v in VERSIONS},
         "days_since_last": {v: quiet_days(train[v], validation[v]) for v in VERSIONS},
         "file_alone": file_alone(train[first], validation[first]),
     }

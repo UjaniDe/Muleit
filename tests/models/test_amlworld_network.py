@@ -4,7 +4,16 @@ import torch
 
 from muleit.models import amlworld_inputs as inputs
 from muleit.models.amlworld_graph import Graph
-from muleit.models.amlworld_network import BATCH, Details, Network, learn, score, shuffled
+from muleit.models.amlworld_network import (
+    BATCH,
+    NORMAL_PER_LAUNDERING,
+    Details,
+    Network,
+    learn,
+    score,
+    shuffled,
+)
+from muleit.models.amlworld_timing import one_pass
 
 A, B, C, D, E = range(5)
 
@@ -110,6 +119,11 @@ def test_scales_come_from_training_payments_only() -> None:
 def test_a_pass_uses_every_payment_once() -> None:
     seen = np.concatenate(list(shuffled(np.arange(3000), np.random.default_rng(1))))
     assert sorted(seen.tolist()) == list(range(3000))
+
+
+def test_a_pass_has_the_size_the_plan_fixed() -> None:
+    # Every laundering payment in training, and 100 normal ones for each.
+    assert one_pass(2530, NORMAL_PER_LAUNDERING) == 255_530
 
 
 def every_link_every_layer(network: Network, batch) -> torch.Tensor:

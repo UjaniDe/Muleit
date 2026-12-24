@@ -19,7 +19,14 @@ from muleit.eval import amlworld_split as split
 from muleit.eval.runs import save_run, start_run
 from muleit.models import amlworld_inputs as inputs
 from muleit.models.amlworld_graph import Graph
-from muleit.models.amlworld_network import BATCH, CALIBRATION_BATCHES, Details, Network, learn
+from muleit.models.amlworld_network import (
+    BATCH,
+    CALIBRATION_BATCHES,
+    NORMAL_PER_LAUNDERING,
+    Details,
+    Network,
+    learn,
+)
 from muleit.models.amlworld_network import score as score_batch
 
 WIDTHS = [20, 40]
@@ -61,6 +68,10 @@ def timed(details: Details, labels: torch.Tensor, network: Network, device: str,
     } | {"links_per_batch": round(float(np.mean(links)))}
 
 
+def one_pass(laundering: int, normal_each: int) -> int:
+    return laundering * (1 + normal_each)
+
+
 def forecast(found: dict[int, dict], payments: int) -> dict[str, float]:
     """Hours for 6 settings, 4 more seeds and 5 shuffled runs, for each width that could win."""
 
@@ -83,6 +94,7 @@ def forecast(found: dict[int, dict], payments: int) -> dict[str, float]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--derived", type=Path, required=True)
+    parser.add_argument("--normal-each", type=int, default=NORMAL_PER_LAUNDERING)
     parser.add_argument("--steps", type=int, default=8)
     parser.add_argument("--devices", nargs="+", default=["cpu", "mps"])
     parser.add_argument("--seed", type=int, default=20261224)
@@ -94,6 +106,7 @@ def main() -> int:
     payments = inputs.load(folder, ["train"], args.seed)
     labels = torch.from_numpy(split.labels(folder, "train")[payments.kept].astype(np.int64))
     size = len(labels)
+    a_pass = one_pass(int(labels.sum()), args.normal_each)
     graph = Graph(payments)
     details = Details(graph, slice(0, size))
     rng = np.random.default_rng(args.seed)
@@ -112,12 +125,14 @@ def main() -> int:
             found[width] = timed(details, labels, network, device, batches)
             found[width]["parameters"] = sum(p.numel() for p in network.parameters())
             print(device, width, found[width], flush=True)
-        result[device] = {"by_width": found, "forecast": forecast(found, size)}
+        result[device] = {"by_width": found, "forecast": forecast(found, a_pass)}
         print(device, result[device]["forecast"], flush=True)
     record = {
         "data_source": "IBM AMLworld HI-Small (synthetic), 1-6 September. No score reported",
         "seed": args.seed,
         "payments": size,
+        "normal_for_each_laundering": args.normal_each,
+        "payments_in_a_pass": a_pass,
         "batch": BATCH,
         "steps_timed": args.steps,
         "threads": torch.get_num_threads(),

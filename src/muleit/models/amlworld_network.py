@@ -19,6 +19,7 @@ from muleit.models.amlworld_graph import IN, OUT, WAYS, Graph, Sample
 
 LAYERS, TOWERS, BATCH, DROPOUT = 2, 5, 1_024, 0.1
 LAUNDERING_WEIGHT = 7.0
+NORMAL_PER_LAUNDERING = 100  # normal payments in one training pass, for each laundering one
 CODES = {
     "currency_received": len(inputs.CURRENCIES),
     "currency_paid": len(inputs.CURRENCIES),
