@@ -18,6 +18,8 @@ from muleit.eval.splits import development_examples
 from muleit.models.features import WINDOWS, WITHOUT, ZERO_WHEN_QUIET, accounts_in
 
 VERSIONS = {"all rows": "", "without part_0396": WITHOUT}
+# The rows added in part_0396 change these, so they can show who is in the file.
+ARTEFACTS = ("counterparties_180d", *(f"near_limit_share_{days}d" for days in WINDOWS))
 
 
 @dataclass(frozen=True)
@@ -34,6 +36,13 @@ class Rows:
     def only(self, chosen: np.ndarray) -> "Rows":
         parts = {n: getattr(self, n)[chosen] for n in ("accounts", "values", "labels", "in_file")}
         return replace(self, **parts)
+
+    def without(self, names: tuple[str, ...]) -> "Rows":
+        missing = set(names) - set(self.names)
+        if missing:
+            raise ValueError(f"No such inputs: {sorted(missing)}")
+        kept = [i for i, name in enumerate(self.names) if name not in names]
+        return replace(self, names=tuple(self.names[i] for i in kept), values=self.values[:, kept])
 
     def column(self, name: str) -> np.ndarray:
         return self.values[:, self.names.index(name)]

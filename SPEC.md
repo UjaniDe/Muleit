@@ -1,6 +1,6 @@
 # MuleIt: product specification
 
-Version 0.3, 24 December 2026. An AI/ML project first, packaged as a tool for bank fraud teams.
+Version 0.4, 24 December 2026. An AI/ML project first, packaged as a tool for bank fraud teams.
 
 ## 1. What this is
 
@@ -72,6 +72,7 @@ A "no" is reported honestly.
 | Stage | Data | Real? | Limits |
 |---|---|---|---|
 | Detection | RBI Innovation Hub fraud challenge set (Kaggle `rbih-nfpc-phase-2`), about 400M transactions, 160K accounts | **Unclear.** Kaggle's subtitle calls it synthetic, based on real mule patterns; papers and repos describe it as real bank data. Say "released by RBIH" and quote Kaggle's wording | Licence shown is CC BY-NC-SA: **non-commercial**. Fine for a portfolio; not for a sold product without permission. Holds and freeze dates are also not usable as inputs |
+| Graph check | IBM AMLworld | **No, synthetic** | CDLA-Sharing 1.0. Labels are on payments, not accounts. Never mix its results with RBIH's |
 | Tracing | Elliptic++ Bitcoin set, and public Ethereum records around the wallet addresses published after the October 2026 Binance theft | **Real** | Crypto, not bank accounts. Check terms before use. Trace only published theft addresses; never try to identify private people |
 | Hold decisions | Our simulator | No | No public data shows what would have happened under a different hold |
 | Proof | A bank's own past cases, in shadow mode | **Real** | Needs a pilot agreement; stays inside the bank |
@@ -243,7 +244,8 @@ For the "later" features. Kept in a versioned config file, never hard-coded: pro
 - Report mean and 95% interval over at least 5 training seeds, using the same scenarios for every method.
 - Give the rules and XGBoost a fair tuning budget too.
 - Train a "shortcut" model on account ID, creation order and timestamp alone. If it does well, the data leaks. Fix that first.
-- Test on public synthetic sets (IBM AMLworld first, TransXion second) as well as our own simulator. Check each licence before use. A 2026 audit reports an undocumented time artefact in AMLworld's HI-Small set, so check for it.
+- Test the graph model on RBIH, for groups sharing counterparties, and on IBM AMLworld, for account-to-account payments. A 2026 audit reports an undocumented time artefact in AMLworld's HI-Small set, so check for it first.
+- Test on TransXion second, as well as our own simulator. Check each licence before use.
 - Label every result with its data source. Simulated results say nothing about real-world accuracy.
 
 ## 8. System
@@ -262,7 +264,7 @@ simulator -> event stream -> detector -> hold policy -> approval -> simulator
 |---|---|---|
 | Core | Python 3.12, uv, pytest, Hypothesis, ruff | M0 |
 | Dataset reading | PyArrow, reading only approved columns in batches | M0 |
-| ML | XGBoost and MLflow first, then PyTorch and PyTorch Geometric | M1 |
+| ML | XGBoost and scikit-learn first, then PyTorch and PyTorch Geometric. Runs are recorded in `runs/`; MLflow is skipped for now | M1 |
 | Simulator interface | Gymnasium, PettingZoo | M2 |
 | Investigator | LangGraph, one LLM API behind an interface, pgvector | M4 |
 | Service | FastAPI, PostgreSQL. Kafka-compatible streaming only if a pilot needs it | M2 |
@@ -291,7 +293,7 @@ The ML starts in week 2. A milestone is finished only when its gate passes.
 | | Weeks | Build | Gate |
 |---|---|---|---|
 | **M0** | 1 | Repo, CI, ledger, event queue; load and inspect the RBIH data | Money-conservation test passes on 10,000 random runs |
-| **M1** | 2-5 | **Mule detector:** simple rules, boosted trees, then a graph neural network on sampled neighbourhoods, with reasons for each alert | Q1 answered on held-out accounts, 5 seeds; shortcut test clean. **Add to resume** |
+| **M1** | 2-5 | **Mule detector:** simple rules, boosted trees, then a graph neural network on sampled neighbourhoods, with reasons for each alert | Q1 answered on held-out accounts, 5 seeds; shortcut test clean. Graph model compared with boosted trees on both datasets, reported separately. **Add to resume** |
 | **M2** | 6-7 | Simulator, scripted criminals, simple hold rules, oracle; basic case screen | Oracle beats the best rule by 15+ points at equal harm. If not, fix the simulator before any RL. **5 conversations** with bank staff done |
 | **M3** | 8-10 | **Learned hold policy and learned criminal**, trained against pools of past opponents; stress-test report | Q2 and Q3 answered, either way |
 | **M4** | 11-12 | **Explanation checker:** agent, retrieval, claim checker, attack set | Q4 answered; no unchecked claim shown |

@@ -128,13 +128,14 @@ def compare(first: np.ndarray, second: np.ndarray, rows, rng: np.random.Generato
     """How much better the first set of scores is, on the same accounts, with 95% intervals."""
     size = len(rows.labels)
     ranked = [ranking(scores, rows.accounts) for scores in (first, second)]
-    differences = {"mules_in_top_100": [], "average_of_both_file_groups": []}
+    differences = {"mules_in_top_100": [], "average_of_both_file_groups": [], "pr_auc": []}
     for draw in range(501):  # the first draw is the data as it is
         counts = np.ones(size) if draw == 0 else rng.multinomial(size, np.full(size, 1 / size))
-        found, areas = [], []
+        found, areas, precisions = [], [], []
         for scores, order in zip((first, second), ranked, strict=True):
             taken = np.cumsum(counts[order])
             use = np.clip(100 - (taken - counts[order]), 0, counts[order])
+            precisions.append(average_precision(scores, rows.labels, counts))
             found.append(float((use * rows.labels[order]).sum()))
             areas.append(
                 np.mean(
@@ -144,6 +145,7 @@ def compare(first: np.ndarray, second: np.ndarray, rows, rng: np.random.Generato
                     ]
                 )
             )
+        differences["pr_auc"].append(precisions[0] - precisions[1])
         differences["mules_in_top_100"].append(found[0] - found[1])
         differences["average_of_both_file_groups"].append(areas[0] - areas[1])
     return {
@@ -162,6 +164,48 @@ def weighted_auc(scores: np.ndarray, labels: np.ndarray, counts: np.ndarray) -> 
     others = np.bincount(place, counts * (1 - labels))
     below = np.cumsum(others) - others
     return float((mules * (below + others / 2)).sum() / (mules.sum() * others.sum()))
+
+
+def average_precision(scores: np.ndarray, labels: np.ndarray, counts: np.ndarray) -> float:
+    """PR-AUC: the share of alerts that are mules, averaged over the mules as they are found.
+
+    Guessing scores the mule rate, not 0.5. Tied accounts are taken together.
+    """
+    _, place = np.unique(-scores, return_inverse=True)
+    mules = np.bincount(place, counts * labels)
+    alerts = np.cumsum(np.bincount(place, counts))
+    share = np.divide(np.cumsum(mules), alerts, out=np.zeros(len(alerts)), where=alerts > 0)
+    return float((mules * share).sum() / mules.sum())
+
+
+ALERTS = (50, 100, 200, 500)
+
+
+def curve(scores: np.ndarray, rows, rng: np.random.Generator) -> dict:
+    """PR-AUC, and mules found at several numbers of alerts, with 95% intervals."""
+    size, mules = len(rows.labels), int(rows.labels.sum())
+    again = [
+        average_precision(scores, rows.labels, rng.multinomial(size, np.full(size, 1 / size)))
+        for _ in range(500)
+    ]
+    order = ranking(scores, rows.accounts)
+    found = {}
+    for alerts in ALERTS:
+        count = int(rows.labels[order[:alerts]].sum())
+        low, high = share_interval(count, alerts)
+        found[str(alerts)] = {
+            "mules": count,
+            "low": round(low * alerts, 1),
+            "high": round(min(high * alerts, mules), 1),
+        }
+    return {
+        "mules": mules,
+        "pr_auc": round(average_precision(scores, rows.labels, np.ones(size)), 3),
+        "pr_auc_low": round(float(np.quantile(again, 0.025)), 3),
+        "pr_auc_high": round(float(np.quantile(again, 0.975)), 3),
+        "pr_auc_guessing": round(mules / size, 4),
+        "found": found,
+    }
 
 
 def probability_check(probabilities: np.ndarray, rows) -> dict:

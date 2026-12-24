@@ -1,10 +1,10 @@
-"""Trains the rules and boosted trees, and scores them on validation. Never touches the test set.
+"""Trains the boosted trees, and scores them on validation. Never touches the test set.
 
     uv run python -m muleit.models.train_detectors --data ~/muleit-data/rbih \\
         --derived ~/muleit-data/derived --models ~/muleit-data/models
 
 Settings are chosen inside the training accounts, by scoring each one with models that never saw
-it. The rules and the trees get eight settings each. Validation is only used to report.
+it. Validation is only used to report.
 """
 
 import argparse
@@ -17,9 +17,9 @@ from pathlib import Path
 
 import numpy as np
 
-from muleit.eval.detection import compare, evaluate, group_score, probability_check
+from muleit.eval.detection import compare, evaluate, probability_check
 from muleit.eval.runs import save_run, start_run
-from muleit.models import boosted, rules
+from muleit.models import boosted
 from muleit.models.boosted import Calibration
 from muleit.models.dataset import VERSIONS, load
 
@@ -34,19 +34,8 @@ def run_version(data: Path, derived: Path, threads: int, version: str) -> dict:
     validation = load(data, derived, "validation", version)[0]
     last = train[-1]
 
-    tried = [
-        {**setting, "score": group_score(rules.Rules.fit(last, **setting).score(last), last)}
-        for setting in rules.SETTINGS
-    ]
-    best = max(tried, key=lambda t: t["score"])
-    chosen = rules.Rules.fit(last, best["days"], best["level"])
-
-    trees_tried = []
-    for setting in boosted.SETTINGS:
-        held_out = boosted.held_out_scores(train, setting, boosted.ROUNDS, SEEDS[:1], threads)
-        for rounds, scores in held_out.items():
-            trees_tried.append({**setting, "rounds": rounds, "score": group_score(scores, last)})
-    top = max(trees_tried, key=lambda t: t["score"])
+    trees_tried = boosted.tune(train, SEEDS[0], threads)
+    top = trees_tried[0]
     setting = {name: top[name] for name in ("max_depth", "min_child_weight")}
     rounds = top["rounds"]
 
@@ -61,9 +50,6 @@ def run_version(data: Path, derived: Path, threads: int, version: str) -> dict:
     _, without_spikes = seeds([rows for rows in train if rows.day not in SPIKES])
     return {
         "validation": validation,
-        "rules": chosen.score(validation),
-        "rule_levels": chosen.levels,
-        "rules_tried": tried,
         "trees_tried": trees_tried,
         "seeds": each,
         "trees": calibration(each.mean(axis=0)),
@@ -92,9 +78,7 @@ def describe(found: dict, rng: np.random.Generator) -> dict:
     names, counts = np.unique(reasons, return_counts=True)
     common = sorted(zip(names.tolist(), counts.tolist(), strict=True), key=lambda p: -p[1])
     return {
-        "rules": evaluate(found["rules"], rows),
         "trees": evaluate(found["trees"], rows),
-        "trees_minus_rules": compare(found["trees"], found["rules"], rows, rng),
         "trees_by_seed": spread(found["seeds"], rows),
         "calibration": found["calibration"],
         "probabilities_before_calibration": probability_check(found["trees_not_calibrated"], rows),
@@ -106,8 +90,6 @@ def describe(found: dict, rng: np.random.Generator) -> dict:
             found["trees_not_calibrated"], found["without_spikes"].mean(axis=0), rows, rng
         ),
         "commonest_reasons_in_top_100": dict(common[:10]),
-        "rule_levels": found["rule_levels"],
-        "rules_tried": found["rules_tried"],
         "trees_tried": found["trees_tried"],
     }
 

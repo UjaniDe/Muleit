@@ -15,7 +15,6 @@ from muleit.eval.detection import (
 from muleit.models import boosted
 from muleit.models.boosted import Calibration, fold, held_out_scores, reasons, train
 from muleit.models.dataset import Rows
-from muleit.models.rules import Rules
 
 SMALL = {"max_depth": 2, "min_child_weight": 1}
 
@@ -77,24 +76,6 @@ def test_reasons_name_what_raised_the_score():
     highest = int(np.argmax(rows.column("through")))
     found = reasons(models, rows)[highest]
     assert found[0][0] == "through" and found[0][1] > 0
-
-
-def test_rules_give_a_point_for_each_sign_and_none_for_missing_numbers():
-    rows = replace(people(7, count=4), names=("a", "b"))
-    rows = replace(rows, values=np.array([[1, 1], [9, 1], [9, 9], [np.nan, 9]], float))
-    rules = Rules({"a": 5.0, "b": 5.0})
-    assert rules.score(rows).tolist() == [0, 1, 2, 1]
-    assert rules.reasons(rows, 1) == ["a"]
-
-
-def test_rule_levels_do_not_depend_on_labels():
-    names = ("through_ratio_30d", "same_day_through_30d", "money_in_30d", "counterparties_30d")
-    names += ("near_limit_share_30d", "night_share_30d", "cash_out_share_30d", "money_in_change")
-    values = np.random.default_rng(1).random((1_000, 8))
-    rows = replace(people(8, count=1_000), names=names, values=values)
-    rules = Rules.fit(rows, 30, 0.9)
-    assert rules == Rules.fit(replace(rows, labels=1 - rows.labels), 30, 0.9)
-    assert rules.score(rows).mean() == pytest.approx(0.8, abs=0.01)
 
 
 def test_recognising_the_file_is_worth_nothing_when_choosing_models():

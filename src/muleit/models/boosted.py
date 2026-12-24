@@ -1,6 +1,5 @@
 """Boosted trees with file-neutral weights, honest probabilities, and reasons for each alert."""
 
-import hashlib
 from dataclasses import dataclass
 from itertools import product
 
@@ -8,20 +7,14 @@ import numpy as np
 import xgboost as xgb
 from sklearn.linear_model import LogisticRegression
 
+from muleit.eval.detection import group_score
+from muleit.models.crossval import FOLDS, fold
 from muleit.models.dataset import Rows, apply, balance
 
-FOLDS = 5
 SETTINGS = tuple(
     {"max_depth": depth, "min_child_weight": child} for depth, child in product((3, 5), (5, 20))
 )
 ROUNDS = (150, 400)  # the shorter model is the start of the longer one, so both cost one training
-
-
-def fold(accounts: np.ndarray) -> np.ndarray:
-    """Every snapshot of an account goes in the same fold."""
-    return np.array(
-        [int(hashlib.sha256(f"fold-{a}".encode()).hexdigest(), 16) % FOLDS for a in accounts]
-    )
 
 
 def matrix(rows: Rows, **extra) -> xgb.DMatrix:
@@ -71,6 +64,15 @@ def held_out_scores(
                 found = model.predict(data, iteration_range=(0, number))
                 scores[number][chosen] += found / len(seeds)
     return scores
+
+
+def tune(parts: list[Rows], seed: int, threads: int = 0) -> list[dict]:
+    """The held-out score of every setting, best first."""
+    tried = []
+    for setting in SETTINGS:
+        for rounds, scores in held_out_scores(parts, setting, ROUNDS, [seed], threads).items():
+            tried.append({**setting, "rounds": rounds, "score": group_score(scores, parts[-1])})
+    return sorted(tried, key=lambda t: -t["score"])
 
 
 def log_odds(scores: np.ndarray) -> np.ndarray:
