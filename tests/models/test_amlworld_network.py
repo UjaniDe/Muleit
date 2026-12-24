@@ -9,6 +9,7 @@ from muleit.models.amlworld_network import (
     NORMAL_PER_LAUNDERING,
     Details,
     Network,
+    average_loss,
     learn,
     score,
     shuffled,
@@ -121,6 +122,17 @@ def test_a_pass_uses_every_payment_once() -> None:
     assert sorted(seen.tolist()) == list(range(3000))
 
 
+def test_the_loss_is_averaged_by_total_weight() -> None:
+    found, labels = torch.tensor([0.3, -1.0, 2.0]), torch.tensor([1, 0, 0])
+    weight = torch.tensor([7.0, 11.0, 11.0])
+    each = torch.nn.functional.binary_cross_entropy_with_logits(
+        found, labels.float(), reduction="none"
+    )
+    expected = (7 * each[0] + 11 * each[1] + 11 * each[2]) / 29
+    assert float(average_loss(found, labels, weight)) == pytest.approx(float(expected))
+    assert float(average_loss(found, labels, weight * 50)) == pytest.approx(float(expected))
+
+
 def test_a_pass_has_the_size_the_plan_fixed() -> None:
     # Every laundering payment in training, and 100 normal ones for each.
     assert one_pass(2530, NORMAL_PER_LAUNDERING) == 255_530
@@ -175,7 +187,8 @@ def test_the_network_can_learn_a_pattern_only_links_show() -> None:
     optimiser = torch.optim.Adam(network.parameters(), lr=0.005)
     for _ in range(12):
         for scored in np.array_split(rng.permutation(2000), 10):
-            learn(network, details.batch(scored), torch.from_numpy(labels[scored]), optimiser)
+            known = torch.from_numpy(labels[scored])
+            learn(network, details.batch(scored), known, torch.ones(len(scored)), optimiser)
     held = np.arange(2000, 3000)
     result, dirty = scores(details, network, held), labels[held] == 1
     higher = (result[dirty][:, None] > result[~dirty][None]).mean()

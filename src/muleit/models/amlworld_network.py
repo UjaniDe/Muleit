@@ -214,22 +214,30 @@ class Network(nn.Module):
         return self.read(torch.cat([x[ends[0]].relu(), x[ends[1]].relu(), payment], 1)).squeeze(1)
 
 
-def shuffled(numbers: np.ndarray, rng: np.random.Generator) -> Iterator[np.ndarray]:
+def shuffled(
+    numbers: np.ndarray, rng: np.random.Generator, size: int = BATCH
+) -> Iterator[np.ndarray]:
     order = rng.permutation(numbers)
-    yield from (order[at : at + BATCH] for at in range(0, len(order), BATCH))
+    yield from (order[at : at + size] for at in range(0, len(order), size))
+
+
+def average_loss(found: torch.Tensor, labels: torch.Tensor, weight: torch.Tensor) -> torch.Tensor:
+    """Divided by the total weight, so larger weights don't act like a larger learning rate."""
+    total = nn.functional.binary_cross_entropy_with_logits(
+        found, labels.float(), weight, reduction="sum"
+    )
+    return total / weight.sum()
 
 
 def learn(
-    network: Network, batch: Batch, labels: torch.Tensor, optimiser: torch.optim.Optimizer
+    network: Network,
+    batch: Batch,
+    labels: torch.Tensor,
+    weight: torch.Tensor,
+    optimiser: torch.optim.Optimizer,
 ) -> float:
     network.train()
-    weight = torch.where(labels == 1, LAUNDERING_WEIGHT, 1.0)
-    loss = (
-        nn.functional.binary_cross_entropy_with_logits(
-            network(batch), labels.float(), weight, reduction="sum"
-        )
-        / weight.sum()
-    )
+    loss = average_loss(network(batch), labels, weight)
     optimiser.zero_grad()
     loss.backward()
     optimiser.step()

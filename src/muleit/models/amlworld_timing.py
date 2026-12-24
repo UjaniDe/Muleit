@@ -22,6 +22,7 @@ from muleit.models.amlworld_graph import Graph
 from muleit.models.amlworld_network import (
     BATCH,
     CALIBRATION_BATCHES,
+    LAUNDERING_WEIGHT,
     NORMAL_PER_LAUNDERING,
     Details,
     Network,
@@ -56,7 +57,9 @@ def timed(details: Details, labels: torch.Tensor, network: Network, device: str,
             start = time.perf_counter()
             moved = batch.to(device)
             if work:
-                learn(network, moved, labels[scored].to(device), optimiser)
+                known = labels[scored].to(device)
+                weight = torch.where(known == 1, LAUNDERING_WEIGHT, 1.0)
+                learn(network, moved, known, weight, optimiser)
             else:
                 score_batch(network, moved)
             wait_for(device)

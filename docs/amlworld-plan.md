@@ -1,6 +1,6 @@
 # Plan: the graph model on AMLworld
 
-Status: step 4 done. Forecast is over 12 hours, so step 5 waits for a decision on speed
+Status: step 4 done. Step 5 approved for the 6 settings only, then stop
 
 Approved on 24 December 2026: the M1 gate wording and step 1. Later steps need approval one at a time.
 The rules below were committed in `a51edf8`, before anything was downloaded. Since then the results
@@ -66,10 +66,9 @@ was higher than my first guess of 5 to 13, because the stronger design does more
 - The Mac's graphics chip took longer for each batch, run `amlworld-timing-20261224T170401Z-113b476`.
 - **A mistake, corrected:** that run and `amlworld-timing-20261224T170302Z-113b476` forecast far more hours, because my script used all 2.77 million
   payments in each pass and ignored the limit above. Their batch times are right, their totals are not.
-- **Proposed, not decided:** 40 normal payments for each laundering one instead of 100. From the same timings, that
-  is about 5 to 25 hours.
-- **Proposed, not decided:** the normal payments are drawn fresh for each pass and weighted back to their real share,
-  so the rule that laundering counts 7 times means the same in every model.
+- **Decided on 24 December 2026, before any validation score for the network:** keep 100, and accept more than 12
+  hours. 40 would have taken 5 to 25 hours, but with the same 20-pass limit it would also cut the training steps
+  by about 60%.
 - We time one short run before any validation result exists. **If the forecast is over 12 hours, I stop
   and ask you.** Any change to make it faster, such as fewer neighbours, is made then or not at all, and
   applies to real and shuffled links alike.
@@ -402,6 +401,32 @@ result. A bug may be fixed only if a failing test shows it, and the report must 
   gives the time for each.
 - Giving shuffled links the settings chosen for real links could slightly favour real links. The report says so.
 - Five seeds is above your minimum of three, and matches the M1 gate.
+
+### Training rules for the network, fixed before training
+
+Added on 24 December 2026, before any validation score for the network.
+
+1. **Each pass** uses all 2,530 laundering payments and 253,000 normal ones, drawn fresh. Each normal payment counts
+   about 10.9 times, which brings them back to their real share. Laundering counts 7 times, as in every model.
+2. **The validation sample for stopping early never changes.** It is the trees' own sample, used for every pass,
+   setting and seed, with real and shuffled links.
+3. **The loss is averaged by total weight** in each batch, so the weights don't change the effective learning rate.
+4. **Everything needed to resume is saved after each pass:** model, optimiser, random state, best model and
+   early-stopping count. A pause drops the unfinished pass, and resuming repeats it exactly. Tests check that a stopped
+   and resumed run ends the same as an uninterrupted one. Resuming is refused if the training code has changed.
+5. **If a run reaches 20 passes while still improving, that is reported as a limitation.** It is never extended.
+   "Still improving" means the best pass was one of the last three, so early stopping had not ended it.
+6. **First, a memorising check.** The network trains on 32 laundering and 224 normal training payments, again and
+   again, at both widths and learning rate 0.002. It passes if PR-AUC on those same payments reaches 0.99 within 400
+   steps. If either width fails, I look for a bug before the long run. This score says nothing about quality.
+7. **Only the 6 settings run first.** Their results and a new forecast come before the other 9 runs, which need approval.
+
+| To | Command |
+|---|---|
+| Pause | `uv run python -m muleit.models.amlworld_graph_train pause` |
+| Start or resume | `uv run python -m muleit.models.amlworld_graph_train resume` |
+
+Training keeps the Mac awake, and stops if free disk space falls below 5 GB. Closing the lid still puts it to sleep.
 
 ### Link features for model 3, fixed now
 
