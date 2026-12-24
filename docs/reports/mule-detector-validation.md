@@ -31,7 +31,8 @@ everyone and 0.006 outside the file. Top 50 to 500 are mules found in that many 
 - The trees beat logistic regression on PR-AUC, but not clearly in the top 100.
 - On held-out training accounts the two were level: 0.720 for trees and 0.720 for logistic regression, on the
   average of the AUCs inside and outside the file. So the lead on validation needs confirming.
-- The rules are better than guessing but weak. Their signs, all 13 candidates and the chosen settings are in the run.
+- The rules are better than guessing but weak. The signs they kept are in the run; all 13 candidates are in
+  `src/muleit/models/rules.py`.
 
 ## Without the artefact inputs
 
