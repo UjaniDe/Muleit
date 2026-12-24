@@ -1,6 +1,6 @@
 # Final test plan: mule detectors on RBIH
 
-Status: waiting for approval
+Status: approved
 
 The test set has not been opened. This plan is fixed before it is, and its hash is saved with the
 result. To approve it, change the line above to `Status: approved`. The code refuses to open the
