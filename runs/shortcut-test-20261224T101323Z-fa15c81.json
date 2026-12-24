@@ -1,0 +1,101 @@
+{
+  "run_id": "shortcut-test-20261224T101323Z-fa15c81",
+  "commit": "fa15c817a0b1f9349b6fed42ddd29a91e16b5f73",
+  "uncommitted_changes": false,
+  "python": "3.12.4",
+  "data_source": "RBIH-NFPC-Phase-2",
+  "result": {
+    "validation_accounts": 14038,
+    "validation_mules": 156,
+    "results": {
+      "order": {
+        "auc": 0.51,
+        "low": 0.449,
+        "high": 0.571,
+        "top_100": {
+          "alerts": 100,
+          "mules": 0,
+          "set_rate_percent": 0.64,
+          "times_better": 0.0,
+          "times_better_low": 0.0,
+          "times_better_high": 5.77
+        }
+      },
+      "last_file": {
+        "auc": 0.695,
+        "low": 0.656,
+        "high": 0.734,
+        "top_100": {
+          "alerts": 100,
+          "mules": 8,
+          "set_rate_percent": 1.11,
+          "times_better": 7.2,
+          "times_better_low": 3.7,
+          "times_better_high": 13.5
+        }
+      },
+      "account_age": {
+        "auc": 0.492,
+        "low": 0.447,
+        "high": 0.536,
+        "top_100": {
+          "alerts": 100,
+          "mules": 2,
+          "set_rate_percent": 1.11,
+          "times_better": 1.8,
+          "times_better_low": 0.5,
+          "times_better_high": 6.3
+        }
+      },
+      "days_since_last": {
+        "auc": 0.648,
+        "low": 0.61,
+        "high": 0.687,
+        "top_100": {
+          "alerts": 100,
+          "mules": 5,
+          "set_rate_percent": 1.11,
+          "times_better": 4.5,
+          "times_better_low": 1.94,
+          "times_better_high": 10.06
+        }
+      }
+    },
+    "last_file_mule_rates": {
+      "train": {
+        "in": {
+          "scored": 4950,
+          "mules": 399,
+          "rate_percent": 8.06,
+          "low": 7.33,
+          "high": 8.85
+        },
+        "not in": {
+          "scored": 50592,
+          "mules": 358,
+          "rate_percent": 0.71,
+          "low": 0.64,
+          "high": 0.78
+        }
+      },
+      "validation": {
+        "in": {
+          "scored": 1242,
+          "mules": 74,
+          "rate_percent": 5.96,
+          "low": 4.77,
+          "high": 7.42
+        },
+        "not in": {
+          "scored": 12796,
+          "mules": 82,
+          "rate_percent": 0.64,
+          "low": 0.52,
+          "high": 0.79
+        }
+      }
+    },
+    "order_clean": true,
+    "last_file_clean": false
+  }
+}
