@@ -1,39 +1,68 @@
 # Mule detectors on validation
 
-Written from saved runs. The test set has not been opened. An AUC of 0.5 is guessing. "Times better"
-compares the top 100 alerts with that group's own mule rate. Brackets are 95% intervals.
+Written from saved runs. The test set has not been opened. Brackets are 95% intervals. Scoring is strict:
+a mule flagged after the window counts as a false alarm.
 
-Trained and scored in `detectors-validation-20261224T102723Z-6a02214`: 14,038 accounts, 156 mules (1.11%).
+Main comparison: `baselines-validation-20261224T103854Z-2c5bb2b`. Trees: `detectors-validation-20261224T102723Z-6a02214`.
+Validation has 14,038 accounts and 156 mules (1.11%). Outside `part_0396` there are 12,796 and 82 (0.64%).
 
-| Accounts scored | Model | Inputs | Mules in top 100 | Times better | AUC |
-|---|---|---|---|---|---|
-| Everyone, strict (headline) | Rules | all rows | 0 | 0.0x (0.0-3.3) | 0.55 (0.51-0.59) |
-| Everyone, strict (headline) | Rules | without part_0396 | 0 | 0.0x (0.0-3.3) | 0.56 (0.52-0.59) |
-| Everyone, strict (headline) | Trees | all rows | 31 | 27.9x (20.5-36.6) | 0.78 (0.73-0.82) |
-| Everyone, strict (headline) | Trees | without part_0396 | 42 | 37.8x (29.5-46.6) | 0.78 (0.74-0.83) |
-| Late mules left out | Rules | all rows | 0 | 0.0x (0.0-3.3) | 0.55 (0.52-0.59) |
-| Late mules left out | Rules | without part_0396 | 0 | 0.0x (0.0-3.3) | 0.56 (0.52-0.59) |
-| Late mules left out | Trees | all rows | 36 | 32.2x (24.4-40.9) | 0.78 (0.73-0.83) |
-| Late mules left out | Trees | without part_0396 | 53 | 47.4x (38.7-55.9) | 0.79 (0.74-0.83) |
-| In part_0396 | Rules | all rows | 3 | 0.5x (0.2-1.4) | 0.52 (0.47-0.58) |
-| In part_0396 | Rules | without part_0396 | 9 | 1.5x (0.8-2.7) | 0.59 (0.54-0.65) |
-| In part_0396 | Trees | all rows | 27 | 4.5x (3.2-6.1) | 0.76 (0.69-0.82) |
-| In part_0396 | Trees | without part_0396 | 42 | 7.0x (5.5-8.7) | 0.83 (0.77-0.90) |
-| Not in part_0396 | Rules | all rows | 0 | 0.0x (0.0-5.8) | 0.55 (0.49-0.60) |
-| Not in part_0396 | Rules | without part_0396 | 0 | 0.0x (0.0-5.8) | 0.54 (0.49-0.60) |
-| Not in part_0396 | Trees | all rows | 24 | 37.5x (26.1-51.9) | 0.73 (0.67-0.80) |
-| Not in part_0396 | Trees | without part_0396 | 27 | 42.1x (30.1-56.9) | 0.74 (0.67-0.81) |
+## Headline: all rows
 
-"Without part_0396" ignores that file's rows when working out the inputs. Every account is still scored.
+PR-AUC is the share of alerts that are mules, averaged as mules are found. Guessing scores 0.011 for
+everyone and 0.006 outside the file. Top 50 to 500 are mules found in that many alerts.
 
-## What to trust
+| Accounts | Model | PR-AUC | Top 50 | Top 100 | Top 200 | Top 500 |
+|---|---|---|---|---|---|---|
+| Everyone | Rules | 0.020 (0.016-0.027) | 1 (0-5) | 3 (1-8) | 10 (6-18) | 22 (15-33) |
+| Everyone | Logistic regression | 0.121 (0.084-0.183) | 20 (14-27) | 28 (20-38) | 41 (31-53) | 59 (46-75) |
+| Everyone | Trees | 0.195 (0.136-0.268) | 25 (18-32) | 31 (23-41) | 54 (43-67) | 71 (57-88) |
+| Everyone | Trees without artefact inputs | 0.187 (0.133-0.255) | 20 (14-27) | 32 (24-42) | 52 (41-65) | 64 (51-80) |
+| Outside the file | Rules | 0.012 (0.008-0.019) | 0 (0-4) | 3 (1-8) | 8 (4-15) | 13 (8-22) |
+| Outside the file | Logistic regression | 0.076 (0.034-0.156) | 11 (6-18) | 15 (9-23) | 20 (13-30) | 24 (16-35) |
+| Outside the file | Trees | 0.152 (0.080-0.244) | 14 (9-21) | 24 (17-33) | 30 (21-41) | 32 (23-44) |
+| Outside the file | Trees without artefact inputs | 0.138 (0.075-0.225) | 16 (10-23) | 24 (17-33) | 28 (20-39) | 29 (20-41) |
 
-- **The rows outside the file are the cleanest evidence**, because the file can't have helped there.
-- Trees find 11 more mules (95% interval 5 to 18) without the file's rows. Don't read that as a better
-  model. Ignoring the rows changes the last 180 days of 45% of innocent accounts in the file but only 10%
-  of its mules (`signals-20261224T103222Z-2dfd97e`), so the damage itself may separate them.
-- The rules are a weak baseline, close to guessing. Beating them says little.
-- Validation was not used to choose settings, but it has now been looked at.
+| Difference, all rows | PR-AUC | Mules in top 100 |
+|---|---|---|
+| Logistic regression minus rules | +0.101 (+0.064 to +0.153) | +25 (+17 to +35) |
+| Trees minus logistic regression | +0.074 (+0.032 to +0.119) | +3 (-5 to +11) |
+| Trees without artefact inputs minus trees | -0.008 (-0.041 to +0.019) | +1 (-4 to +6) |
+
+- The trees beat logistic regression on PR-AUC, but not clearly in the top 100.
+- On held-out training accounts the two were level: 0.720 for trees and 0.720 for logistic regression, on the
+  average of the AUCs inside and outside the file. So the lead on validation needs confirming.
+- The rules are better than guessing but weak. Their signs, all 13 candidates and the chosen settings are in the run.
+
+## Without the artefact inputs
+
+Retrained without `counterparties_180d` and the share of payments just under Rs 50,000 (30, 90 and 180 days).
+
+- The top 100 barely changes: 31 mules before, 32 after. The average AUC falls by 0.031.
+- It hardly closes the leak. The inputs' ability to guess who is in the file goes from 0.783 to 0.758,
+  and the finished score's from 0.602 to 0.591. `counterparties_90d` now does the job of the 180-day count.
+
+## Ignoring part_0396's rows
+
+**Warning: don't read these higher numbers, including the 42 mules in the trees' top 100, as a better model.**
+Ignoring the rows changes the last 180 days of 45% of innocent accounts in the file but only 10% of its
+mules (`signals-20261224T103222Z-2dfd97e`), so the damage itself may separate them. Every account is still scored.
+
+| Accounts | Model | PR-AUC | Top 50 | Top 100 | Top 200 | Top 500 |
+|---|---|---|---|---|---|---|
+| Everyone | Rules | 0.026 (0.019-0.044) | 3 (1-8) | 6 (3-12) | 15 (9-24) | 26 (18-38) |
+| Everyone | Logistic regression | 0.224 (0.162-0.303) | 25 (18-32) | 36 (27-46) | 52 (41-65) | 69 (55-86) |
+| Everyone | Trees | 0.253 (0.190-0.334) | 28 (21-34) | 42 (33-52) | 63 (51-76) | 79 (64-96) |
+| Everyone | Trees without artefact inputs | 0.214 (0.155-0.290) | 24 (17-31) | 37 (28-47) | 55 (44-68) | 71 (57-88) |
+| Outside the file | Rules | 0.014 (0.009-0.023) | 1 (0-5) | 4 (2-10) | 10 (6-18) | 14 (8-23) |
+| Outside the file | Logistic regression | 0.162 (0.077-0.251) | 15 (10-22) | 21 (14-30) | 25 (17-36) | 29 (20-41) |
+| Outside the file | Trees | 0.193 (0.106-0.297) | 20 (14-27) | 27 (19-36) | 31 (22-42) | 33 (24-46) |
+| Outside the file | Trees without artefact inputs | 0.134 (0.068-0.222) | 16 (10-23) | 19 (12-28) | 27 (19-38) | 30 (21-42) |
+
+| Difference, without part_0396 | PR-AUC | Mules in top 100 |
+|---|---|---|
+| Logistic regression minus rules | +0.198 (+0.131 to +0.259) | +30 (+20 to +41) |
+| Trees minus logistic regression | +0.029 (-0.016 to +0.076) | +6 (+0 to +13) |
+| Trees without artefact inputs minus trees | -0.039 (-0.088 to +0.004) | -5 (-12 to +1) |
 
 ## Being in part_0396
 
@@ -112,4 +141,4 @@ Never used to choose a model. These are counted as false alarms above.
 
 ## Seeds
 
-Mules in the top 100 for seeds 1-5: [33, 31, 34, 31, 34] with all rows, [41, 42, 44, 43, 45] without the file's rows. The table above uses their average score.
+Mules in the top 100 for seeds 1-5: [33, 31, 34, 31, 34] with all rows, [41, 42, 44, 43, 45] without the file's rows. The tables above use their average score.

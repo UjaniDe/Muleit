@@ -1,0 +1,1631 @@
+{
+  "run_id": "baselines-validation-20261224T103854Z-2c5bb2b",
+  "commit": "2c5bb2be6a5ec8b6dd7d2943db4be948682986a9",
+  "uncommitted_changes": false,
+  "python": "3.12.4",
+  "data_source": "RBIH-NFPC-Phase-2",
+  "scored_on": "validation",
+  "trees_from": "detectors-validation-20261224T102723Z-6a02214",
+  "result": {
+    "all rows": {
+      "models": {
+        "rules": {
+          "strict": {
+            "auc": 0.648,
+            "low": 0.606,
+            "high": 0.69,
+            "top_100": {
+              "alerts": 100,
+              "mules": 3,
+              "set_rate_percent": 1.11,
+              "times_better": 2.7,
+              "times_better_low": 0.92,
+              "times_better_high": 7.61
+            }
+          },
+          "late mules left out": {
+            "auc": 0.649,
+            "low": 0.607,
+            "high": 0.691,
+            "top_100": {
+              "alerts": 100,
+              "mules": 3,
+              "set_rate_percent": 1.12,
+              "times_better": 2.68,
+              "times_better_low": 0.92,
+              "times_better_high": 7.56
+            }
+          },
+          "in part_0396": {
+            "auc": 0.581,
+            "low": 0.512,
+            "high": 0.65,
+            "top_100": {
+              "alerts": 100,
+              "mules": 13,
+              "set_rate_percent": 5.96,
+              "times_better": 2.18,
+              "times_better_low": 1.3,
+              "times_better_high": 3.52
+            }
+          },
+          "not in part_0396": {
+            "auc": 0.645,
+            "low": 0.588,
+            "high": 0.701,
+            "top_100": {
+              "alerts": 100,
+              "mules": 3,
+              "set_rate_percent": 0.64,
+              "times_better": 4.68,
+              "times_better_low": 1.6,
+              "times_better_high": 13.19
+            }
+          },
+          "average_of_both_file_groups": 0.613,
+          "score_reveals_file": {
+            "auc": 0.6,
+            "low": 0.584,
+            "high": 0.615
+          },
+          "alerts_in_part_0396": 27,
+          "early_catches": {
+            "mules": 5,
+            "median_days_before_flag": 267.0
+          },
+          "everyone": {
+            "mules": 156,
+            "pr_auc": 0.02,
+            "pr_auc_low": 0.016,
+            "pr_auc_high": 0.027,
+            "pr_auc_guessing": 0.0111,
+            "found": {
+              "50": {
+                "mules": 1,
+                "low": 0.2,
+                "high": 5.2
+              },
+              "100": {
+                "mules": 3,
+                "low": 1.0,
+                "high": 8.5
+              },
+              "200": {
+                "mules": 10,
+                "low": 5.5,
+                "high": 17.9
+              },
+              "500": {
+                "mules": 22,
+                "low": 14.6,
+                "high": 32.9
+              }
+            }
+          },
+          "outside the file": {
+            "mules": 82,
+            "pr_auc": 0.012,
+            "pr_auc_low": 0.008,
+            "pr_auc_high": 0.019,
+            "pr_auc_guessing": 0.0064,
+            "found": {
+              "50": {
+                "mules": 0,
+                "low": 0.0,
+                "high": 3.6
+              },
+              "100": {
+                "mules": 3,
+                "low": 1.0,
+                "high": 8.5
+              },
+              "200": {
+                "mules": 8,
+                "low": 4.1,
+                "high": 15.4
+              },
+              "500": {
+                "mules": 13,
+                "low": 7.6,
+                "high": 22.0
+              }
+            }
+          }
+        },
+        "logistic regression": {
+          "strict": {
+            "auc": 0.748,
+            "low": 0.7,
+            "high": 0.795,
+            "top_100": {
+              "alerts": 100,
+              "mules": 28,
+              "set_rate_percent": 1.11,
+              "times_better": 25.2,
+              "times_better_low": 18.12,
+              "times_better_high": 33.73
+            }
+          },
+          "late mules left out": {
+            "auc": 0.749,
+            "low": 0.702,
+            "high": 0.797,
+            "top_100": {
+              "alerts": 100,
+              "mules": 33,
+              "set_rate_percent": 1.12,
+              "times_better": 29.52,
+              "times_better_low": 21.98,
+              "times_better_high": 38.2
+            }
+          },
+          "in part_0396": {
+            "auc": 0.759,
+            "low": 0.7,
+            "high": 0.818,
+            "top_100": {
+              "alerts": 100,
+              "mules": 25,
+              "set_rate_percent": 5.96,
+              "times_better": 4.2,
+              "times_better_low": 2.94,
+              "times_better_high": 5.76
+            }
+          },
+          "not in part_0396": {
+            "auc": 0.672,
+            "low": 0.604,
+            "high": 0.74,
+            "top_100": {
+              "alerts": 100,
+              "mules": 15,
+              "set_rate_percent": 0.64,
+              "times_better": 23.41,
+              "times_better_low": 14.52,
+              "times_better_high": 36.33
+            }
+          },
+          "average_of_both_file_groups": 0.716,
+          "score_reveals_file": {
+            "auc": 0.558,
+            "low": 0.537,
+            "high": 0.58
+          },
+          "alerts_in_part_0396": 54,
+          "early_catches": {
+            "mules": 15,
+            "median_days_before_flag": 283.0
+          },
+          "everyone": {
+            "mules": 156,
+            "pr_auc": 0.121,
+            "pr_auc_low": 0.084,
+            "pr_auc_high": 0.183,
+            "pr_auc_guessing": 0.0111,
+            "found": {
+              "50": {
+                "mules": 20,
+                "low": 13.8,
+                "high": 26.9
+              },
+              "100": {
+                "mules": 28,
+                "low": 20.1,
+                "high": 37.5
+              },
+              "200": {
+                "mules": 41,
+                "low": 31.0,
+                "high": 53.3
+              },
+              "500": {
+                "mules": 59,
+                "low": 46.3,
+                "high": 74.6
+              }
+            }
+          },
+          "outside the file": {
+            "mules": 82,
+            "pr_auc": 0.076,
+            "pr_auc_low": 0.034,
+            "pr_auc_high": 0.156,
+            "pr_auc_guessing": 0.0064,
+            "found": {
+              "50": {
+                "mules": 11,
+                "low": 6.4,
+                "high": 17.6
+              },
+              "100": {
+                "mules": 15,
+                "low": 9.3,
+                "high": 23.3
+              },
+              "200": {
+                "mules": 20,
+                "low": 13.1,
+                "high": 29.9
+              },
+              "500": {
+                "mules": 24,
+                "low": 16.2,
+                "high": 35.2
+              }
+            }
+          }
+        },
+        "trees": {
+          "strict": {
+            "auc": 0.778,
+            "low": 0.731,
+            "high": 0.824,
+            "top_100": {
+              "alerts": 100,
+              "mules": 31,
+              "set_rate_percent": 1.11,
+              "times_better": 27.9,
+              "times_better_low": 20.5,
+              "times_better_high": 36.56
+            }
+          },
+          "late mules left out": {
+            "auc": 0.779,
+            "low": 0.733,
+            "high": 0.826,
+            "top_100": {
+              "alerts": 100,
+              "mules": 36,
+              "set_rate_percent": 1.12,
+              "times_better": 32.21,
+              "times_better_low": 24.4,
+              "times_better_high": 40.94
+            }
+          },
+          "in part_0396": {
+            "auc": 0.756,
+            "low": 0.691,
+            "high": 0.821,
+            "top_100": {
+              "alerts": 100,
+              "mules": 27,
+              "set_rate_percent": 5.96,
+              "times_better": 4.53,
+              "times_better_low": 3.23,
+              "times_better_high": 6.11
+            }
+          },
+          "not in part_0396": {
+            "auc": 0.735,
+            "low": 0.669,
+            "high": 0.802,
+            "top_100": {
+              "alerts": 100,
+              "mules": 24,
+              "set_rate_percent": 0.64,
+              "times_better": 37.45,
+              "times_better_low": 26.05,
+              "times_better_high": 51.86
+            }
+          },
+          "average_of_both_file_groups": 0.746,
+          "score_reveals_file": {
+            "auc": 0.602,
+            "low": 0.583,
+            "high": 0.622
+          },
+          "alerts_in_part_0396": 54,
+          "early_catches": {
+            "mules": 22,
+            "median_days_before_flag": 277.5
+          },
+          "everyone": {
+            "mules": 156,
+            "pr_auc": 0.195,
+            "pr_auc_low": 0.136,
+            "pr_auc_high": 0.268,
+            "pr_auc_guessing": 0.0111,
+            "found": {
+              "50": {
+                "mules": 25,
+                "low": 18.3,
+                "high": 31.7
+              },
+              "100": {
+                "mules": 31,
+                "low": 22.8,
+                "high": 40.6
+              },
+              "200": {
+                "mules": 54,
+                "low": 42.6,
+                "high": 67.1
+              },
+              "500": {
+                "mules": 71,
+                "low": 57.1,
+                "high": 87.7
+              }
+            }
+          },
+          "outside the file": {
+            "mules": 82,
+            "pr_auc": 0.152,
+            "pr_auc_low": 0.08,
+            "pr_auc_high": 0.244,
+            "pr_auc_guessing": 0.0064,
+            "found": {
+              "50": {
+                "mules": 14,
+                "low": 8.7,
+                "high": 20.8
+              },
+              "100": {
+                "mules": 24,
+                "low": 16.7,
+                "high": 33.2
+              },
+              "200": {
+                "mules": 30,
+                "low": 21.4,
+                "high": 41.2
+              },
+              "500": {
+                "mules": 32,
+                "low": 22.8,
+                "high": 44.5
+              }
+            }
+          }
+        },
+        "trees without artefact inputs": {
+          "strict": {
+            "auc": 0.742,
+            "low": 0.692,
+            "high": 0.793,
+            "top_100": {
+              "alerts": 100,
+              "mules": 32,
+              "set_rate_percent": 1.11,
+              "times_better": 28.8,
+              "times_better_low": 21.3,
+              "times_better_high": 37.49
+            }
+          },
+          "late mules left out": {
+            "auc": 0.744,
+            "low": 0.694,
+            "high": 0.794,
+            "top_100": {
+              "alerts": 100,
+              "mules": 39,
+              "set_rate_percent": 1.12,
+              "times_better": 34.89,
+              "times_better_low": 26.86,
+              "times_better_high": 43.66
+            }
+          },
+          "in part_0396": {
+            "auc": 0.723,
+            "low": 0.651,
+            "high": 0.795,
+            "top_100": {
+              "alerts": 100,
+              "mules": 27,
+              "set_rate_percent": 5.96,
+              "times_better": 4.53,
+              "times_better_low": 3.23,
+              "times_better_high": 6.11
+            }
+          },
+          "not in part_0396": {
+            "auc": 0.707,
+            "low": 0.637,
+            "high": 0.777,
+            "top_100": {
+              "alerts": 100,
+              "mules": 24,
+              "set_rate_percent": 0.64,
+              "times_better": 37.45,
+              "times_better_low": 26.05,
+              "times_better_high": 51.86
+            }
+          },
+          "average_of_both_file_groups": 0.715,
+          "score_reveals_file": {
+            "auc": 0.591,
+            "low": 0.572,
+            "high": 0.61
+          },
+          "alerts_in_part_0396": 54,
+          "early_catches": {
+            "mules": 16,
+            "median_days_before_flag": 298.0
+          },
+          "everyone": {
+            "mules": 156,
+            "pr_auc": 0.187,
+            "pr_auc_low": 0.133,
+            "pr_auc_high": 0.255,
+            "pr_auc_guessing": 0.0111,
+            "found": {
+              "50": {
+                "mules": 20,
+                "low": 13.8,
+                "high": 26.9
+              },
+              "100": {
+                "mules": 32,
+                "low": 23.7,
+                "high": 41.7
+              },
+              "200": {
+                "mules": 52,
+                "low": 40.8,
+                "high": 65.0
+              },
+              "500": {
+                "mules": 64,
+                "low": 50.8,
+                "high": 80.1
+              }
+            }
+          },
+          "outside the file": {
+            "mules": 82,
+            "pr_auc": 0.138,
+            "pr_auc_low": 0.075,
+            "pr_auc_high": 0.225,
+            "pr_auc_guessing": 0.0064,
+            "found": {
+              "50": {
+                "mules": 16,
+                "low": 10.4,
+                "high": 22.9
+              },
+              "100": {
+                "mules": 24,
+                "low": 16.7,
+                "high": 33.2
+              },
+              "200": {
+                "mules": 28,
+                "low": 19.7,
+                "high": 39.0
+              },
+              "500": {
+                "mules": 29,
+                "low": 20.3,
+                "high": 41.0
+              }
+            }
+          }
+        }
+      },
+      "differences": {
+        "logistic regression minus rules": {
+          "mules_in_top_100": {
+            "difference": 25.0,
+            "low": 17.0,
+            "high": 35.0
+          },
+          "average_of_both_file_groups": {
+            "difference": 0.102,
+            "low": 0.058,
+            "high": 0.156
+          },
+          "pr_auc": {
+            "difference": 0.101,
+            "low": 0.064,
+            "high": 0.153
+          }
+        },
+        "trees minus logistic regression": {
+          "mules_in_top_100": {
+            "difference": 3.0,
+            "low": -5.0,
+            "high": 11.0
+          },
+          "average_of_both_file_groups": {
+            "difference": 0.03,
+            "low": -0.005,
+            "high": 0.074
+          },
+          "pr_auc": {
+            "difference": 0.074,
+            "low": 0.032,
+            "high": 0.119
+          }
+        },
+        "trees without artefact inputs minus trees": {
+          "mules_in_top_100": {
+            "difference": 1.0,
+            "low": -4.0,
+            "high": 6.0
+          },
+          "average_of_both_file_groups": {
+            "difference": -0.031,
+            "low": -0.054,
+            "high": -0.009
+          },
+          "pr_auc": {
+            "difference": -0.008,
+            "low": -0.041,
+            "high": 0.019
+          }
+        }
+      },
+      "rules": {
+        "days": 90,
+        "signs": {
+          "account gone quiet": [
+            1.0,
+            180.0
+          ],
+          "payments just under the PAN limit": [
+            0.01315789483487606,
+            0.02985074557363987
+          ],
+          "payments mostly to or from strangers": [
+            0.2571428716182709,
+            0.5526315569877625
+          ],
+          "money leaves the day it arrives": [
+            0.27455805838108066,
+            0.4835676687955863
+          ],
+          "new account receiving large sums": [
+            0.0,
+            1539591415.0399988
+          ],
+          "cash withdrawals": [
+            0.014925372786819935,
+            0.030204454995691618
+          ]
+        }
+      },
+      "inputs_reveal_file": 0.783,
+      "inputs_without_artefacts_reveal_file": {
+        "auc": 0.758,
+        "low": 0.74,
+        "high": 0.776,
+        "features": {
+          "counterparties_90d": {
+            "share_of_gain_percent": 19.2,
+            "auc_alone": 0.44
+          },
+          "round_share_180d": {
+            "share_of_gain_percent": 14.2,
+            "auc_alone": 0.366
+          },
+          "merchant_types_30d": {
+            "share_of_gain_percent": 10.6,
+            "auc_alone": 0.372
+          },
+          "counterparties_30d": {
+            "share_of_gain_percent": 5.1,
+            "auc_alone": 0.381
+          },
+          "merchant_types_90d": {
+            "share_of_gain_percent": 4.8,
+            "auc_alone": 0.392
+          },
+          "account_age": {
+            "share_of_gain_percent": 4.4,
+            "auc_alone": 0.467
+          },
+          "days_since_last": {
+            "share_of_gain_percent": 3.5,
+            "auc_alone": 0.637
+          },
+          "transactions_30d": {
+            "share_of_gain_percent": 2.1,
+            "auc_alone": 0.364
+          },
+          "active_days_30d": {
+            "share_of_gain_percent": 1.4,
+            "auc_alone": 0.36
+          },
+          "upi_share_90d": {
+            "share_of_gain_percent": 1.4,
+            "auc_alone": 0.4
+          },
+          "upi_share_180d": {
+            "share_of_gain_percent": 1.3,
+            "auc_alone": 0.444
+          },
+          "mean_size_180d": {
+            "share_of_gain_percent": 1.2,
+            "auc_alone": 0.409
+          },
+          "round_share_90d": {
+            "share_of_gain_percent": 1.2,
+            "auc_alone": 0.368
+          },
+          "round_share_30d": {
+            "share_of_gain_percent": 1.1,
+            "auc_alone": 0.372
+          },
+          "cash_in_share_180d": {
+            "share_of_gain_percent": 1.1,
+            "auc_alone": 0.392
+          }
+        }
+      },
+      "tried_on_held_out_training_accounts": {
+        "rules": [
+          {
+            "days": 90,
+            "levels": [
+              0.9,
+              0.99
+            ],
+            "most": 13,
+            "score": 0.615
+          },
+          {
+            "days": 90,
+            "levels": [
+              0.9,
+              0.99
+            ],
+            "most": 4,
+            "score": 0.6094999999999999
+          },
+          {
+            "days": 90,
+            "levels": [
+              0.95
+            ],
+            "most": 13,
+            "score": 0.6055
+          },
+          {
+            "days": 30,
+            "levels": [
+              0.9,
+              0.99
+            ],
+            "most": 4,
+            "score": 0.6014999999999999
+          },
+          {
+            "days": 30,
+            "levels": [
+              0.9,
+              0.99
+            ],
+            "most": 13,
+            "score": 0.6014999999999999
+          },
+          {
+            "days": 90,
+            "levels": [
+              0.95
+            ],
+            "most": 4,
+            "score": 0.6000000000000001
+          },
+          {
+            "days": 30,
+            "levels": [
+              0.95
+            ],
+            "most": 4,
+            "score": 0.5925
+          },
+          {
+            "days": 30,
+            "levels": [
+              0.95
+            ],
+            "most": 13,
+            "score": 0.5920000000000001
+          }
+        ],
+        "logistic regression": [
+          {
+            "scale": "log",
+            "penalty": 10.0,
+            "score": 0.72
+          },
+          {
+            "scale": "log",
+            "penalty": 1.0,
+            "score": 0.7164999999999999
+          },
+          {
+            "scale": "log",
+            "penalty": 100.0,
+            "score": 0.7144999999999999
+          },
+          {
+            "scale": "rank",
+            "penalty": 1.0,
+            "score": 0.7144999999999999
+          },
+          {
+            "scale": "rank",
+            "penalty": 10.0,
+            "score": 0.714
+          },
+          {
+            "scale": "rank",
+            "penalty": 100.0,
+            "score": 0.703
+          },
+          {
+            "scale": "log",
+            "penalty": 1000.0,
+            "score": 0.6925
+          },
+          {
+            "scale": "rank",
+            "penalty": 1000.0,
+            "score": 0.668
+          }
+        ],
+        "trees without artefact inputs": [
+          {
+            "max_depth": 3,
+            "min_child_weight": 20,
+            "rounds": 400,
+            "score": 0.7115
+          },
+          {
+            "max_depth": 5,
+            "min_child_weight": 20,
+            "rounds": 400,
+            "score": 0.709
+          },
+          {
+            "max_depth": 5,
+            "min_child_weight": 20,
+            "rounds": 150,
+            "score": 0.7075
+          },
+          {
+            "max_depth": 3,
+            "min_child_weight": 5,
+            "rounds": 400,
+            "score": 0.7064999999999999
+          },
+          {
+            "max_depth": 3,
+            "min_child_weight": 20,
+            "rounds": 150,
+            "score": 0.702
+          },
+          {
+            "max_depth": 3,
+            "min_child_weight": 5,
+            "rounds": 150,
+            "score": 0.7015
+          },
+          {
+            "max_depth": 5,
+            "min_child_weight": 5,
+            "rounds": 150,
+            "score": 0.701
+          },
+          {
+            "max_depth": 5,
+            "min_child_weight": 5,
+            "rounds": 400,
+            "score": 0.7
+          }
+        ]
+      }
+    },
+    "without part_0396": {
+      "models": {
+        "rules": {
+          "strict": {
+            "auc": 0.654,
+            "low": 0.61,
+            "high": 0.699,
+            "top_100": {
+              "alerts": 100,
+              "mules": 6,
+              "set_rate_percent": 1.11,
+              "times_better": 5.4,
+              "times_better_low": 2.5,
+              "times_better_high": 11.23
+            }
+          },
+          "late mules left out": {
+            "auc": 0.656,
+            "low": 0.611,
+            "high": 0.7,
+            "top_100": {
+              "alerts": 100,
+              "mules": 8,
+              "set_rate_percent": 1.12,
+              "times_better": 7.16,
+              "times_better_low": 3.68,
+              "times_better_high": 13.42
+            }
+          },
+          "in part_0396": {
+            "auc": 0.6,
+            "low": 0.526,
+            "high": 0.673,
+            "top_100": {
+              "alerts": 100,
+              "mules": 17,
+              "set_rate_percent": 5.96,
+              "times_better": 2.85,
+              "times_better_low": 1.83,
+              "times_better_high": 4.29
+            }
+          },
+          "not in part_0396": {
+            "auc": 0.656,
+            "low": 0.596,
+            "high": 0.717,
+            "top_100": {
+              "alerts": 100,
+              "mules": 4,
+              "set_rate_percent": 0.64,
+              "times_better": 6.24,
+              "times_better_low": 2.44,
+              "times_better_high": 15.35
+            }
+          },
+          "average_of_both_file_groups": 0.628,
+          "score_reveals_file": {
+            "auc": 0.586,
+            "low": 0.571,
+            "high": 0.601
+          },
+          "alerts_in_part_0396": 14,
+          "early_catches": {
+            "mules": 6,
+            "median_days_before_flag": 193.5
+          },
+          "everyone": {
+            "mules": 156,
+            "pr_auc": 0.026,
+            "pr_auc_low": 0.019,
+            "pr_auc_high": 0.044,
+            "pr_auc_guessing": 0.0111,
+            "found": {
+              "50": {
+                "mules": 3,
+                "low": 1.0,
+                "high": 8.1
+              },
+              "100": {
+                "mules": 6,
+                "low": 2.8,
+                "high": 12.5
+              },
+              "200": {
+                "mules": 15,
+                "low": 9.2,
+                "high": 24.0
+              },
+              "500": {
+                "mules": 26,
+                "low": 17.9,
+                "high": 37.6
+              }
+            }
+          },
+          "outside the file": {
+            "mules": 82,
+            "pr_auc": 0.014,
+            "pr_auc_low": 0.009,
+            "pr_auc_high": 0.023,
+            "pr_auc_guessing": 0.0064,
+            "found": {
+              "50": {
+                "mules": 1,
+                "low": 0.2,
+                "high": 5.2
+              },
+              "100": {
+                "mules": 4,
+                "low": 1.6,
+                "high": 9.8
+              },
+              "200": {
+                "mules": 10,
+                "low": 5.5,
+                "high": 17.9
+              },
+              "500": {
+                "mules": 14,
+                "low": 8.4,
+                "high": 23.2
+              }
+            }
+          }
+        },
+        "logistic regression": {
+          "strict": {
+            "auc": 0.758,
+            "low": 0.71,
+            "high": 0.807,
+            "top_100": {
+              "alerts": 100,
+              "mules": 36,
+              "set_rate_percent": 1.11,
+              "times_better": 32.4,
+              "times_better_low": 24.54,
+              "times_better_high": 41.18
+            }
+          },
+          "late mules left out": {
+            "auc": 0.76,
+            "low": 0.712,
+            "high": 0.809,
+            "top_100": {
+              "alerts": 100,
+              "mules": 41,
+              "set_rate_percent": 1.12,
+              "times_better": 36.68,
+              "times_better_low": 28.51,
+              "times_better_high": 45.45
+            }
+          },
+          "in part_0396": {
+            "auc": 0.835,
+            "low": 0.774,
+            "high": 0.896,
+            "top_100": {
+              "alerts": 100,
+              "mules": 40,
+              "set_rate_percent": 5.96,
+              "times_better": 6.71,
+              "times_better_low": 5.19,
+              "times_better_high": 8.36
+            }
+          },
+          "not in part_0396": {
+            "auc": 0.694,
+            "low": 0.626,
+            "high": 0.763,
+            "top_100": {
+              "alerts": 100,
+              "mules": 21,
+              "set_rate_percent": 0.64,
+              "times_better": 32.77,
+              "times_better_low": 22.11,
+              "times_better_high": 46.78
+            }
+          },
+          "average_of_both_file_groups": 0.764,
+          "score_reveals_file": {
+            "auc": 0.42,
+            "low": 0.402,
+            "high": 0.438
+          },
+          "alerts_in_part_0396": 42,
+          "early_catches": {
+            "mules": 20,
+            "median_days_before_flag": 285.0
+          },
+          "everyone": {
+            "mules": 156,
+            "pr_auc": 0.224,
+            "pr_auc_low": 0.162,
+            "pr_auc_high": 0.303,
+            "pr_auc_guessing": 0.0111,
+            "found": {
+              "50": {
+                "mules": 25,
+                "low": 18.3,
+                "high": 31.7
+              },
+              "100": {
+                "mules": 36,
+                "low": 27.3,
+                "high": 45.8
+              },
+              "200": {
+                "mules": 52,
+                "low": 40.8,
+                "high": 65.0
+              },
+              "500": {
+                "mules": 69,
+                "low": 55.3,
+                "high": 85.5
+              }
+            }
+          },
+          "outside the file": {
+            "mules": 82,
+            "pr_auc": 0.162,
+            "pr_auc_low": 0.077,
+            "pr_auc_high": 0.251,
+            "pr_auc_guessing": 0.0064,
+            "found": {
+              "50": {
+                "mules": 15,
+                "low": 9.6,
+                "high": 21.9
+              },
+              "100": {
+                "mules": 21,
+                "low": 14.2,
+                "high": 30.0
+              },
+              "200": {
+                "mules": 25,
+                "low": 17.2,
+                "high": 35.6
+              },
+              "500": {
+                "mules": 29,
+                "low": 20.3,
+                "high": 41.0
+              }
+            }
+          }
+        },
+        "trees": {
+          "strict": {
+            "auc": 0.784,
+            "low": 0.736,
+            "high": 0.832,
+            "top_100": {
+              "alerts": 100,
+              "mules": 42,
+              "set_rate_percent": 1.11,
+              "times_better": 37.79,
+              "times_better_low": 29.51,
+              "times_better_high": 46.61
+            }
+          },
+          "late mules left out": {
+            "auc": 0.786,
+            "low": 0.738,
+            "high": 0.834,
+            "top_100": {
+              "alerts": 100,
+              "mules": 53,
+              "set_rate_percent": 1.12,
+              "times_better": 47.42,
+              "times_better_low": 38.73,
+              "times_better_high": 55.91
+            }
+          },
+          "in part_0396": {
+            "auc": 0.832,
+            "low": 0.768,
+            "high": 0.896,
+            "top_100": {
+              "alerts": 100,
+              "mules": 42,
+              "set_rate_percent": 5.96,
+              "times_better": 7.05,
+              "times_better_low": 5.5,
+              "times_better_high": 8.69
+            }
+          },
+          "not in part_0396": {
+            "auc": 0.738,
+            "low": 0.671,
+            "high": 0.806,
+            "top_100": {
+              "alerts": 100,
+              "mules": 27,
+              "set_rate_percent": 0.64,
+              "times_better": 42.13,
+              "times_better_low": 30.07,
+              "times_better_high": 56.85
+            }
+          },
+          "average_of_both_file_groups": 0.785,
+          "score_reveals_file": {
+            "auc": 0.459,
+            "low": 0.442,
+            "high": 0.477
+          },
+          "alerts_in_part_0396": 49,
+          "early_catches": {
+            "mules": 24,
+            "median_days_before_flag": 252.5
+          },
+          "everyone": {
+            "mules": 156,
+            "pr_auc": 0.253,
+            "pr_auc_low": 0.19,
+            "pr_auc_high": 0.334,
+            "pr_auc_guessing": 0.0111,
+            "found": {
+              "50": {
+                "mules": 28,
+                "low": 21.2,
+                "high": 34.4
+              },
+              "100": {
+                "mules": 42,
+                "low": 32.8,
+                "high": 51.8
+              },
+              "200": {
+                "mules": 63,
+                "low": 50.9,
+                "high": 76.5
+              },
+              "500": {
+                "mules": 79,
+                "low": 64.3,
+                "high": 96.3
+              }
+            }
+          },
+          "outside the file": {
+            "mules": 82,
+            "pr_auc": 0.193,
+            "pr_auc_low": 0.106,
+            "pr_auc_high": 0.297,
+            "pr_auc_guessing": 0.0064,
+            "found": {
+              "50": {
+                "mules": 20,
+                "low": 13.8,
+                "high": 26.9
+              },
+              "100": {
+                "mules": 27,
+                "low": 19.3,
+                "high": 36.4
+              },
+              "200": {
+                "mules": 31,
+                "low": 22.3,
+                "high": 42.3
+              },
+              "500": {
+                "mules": 33,
+                "low": 23.7,
+                "high": 45.6
+              }
+            }
+          }
+        },
+        "trees without artefact inputs": {
+          "strict": {
+            "auc": 0.741,
+            "low": 0.69,
+            "high": 0.791,
+            "top_100": {
+              "alerts": 100,
+              "mules": 37,
+              "set_rate_percent": 1.11,
+              "times_better": 33.3,
+              "times_better_low": 25.36,
+              "times_better_high": 42.1
+            }
+          },
+          "late mules left out": {
+            "auc": 0.742,
+            "low": 0.692,
+            "high": 0.793,
+            "top_100": {
+              "alerts": 100,
+              "mules": 42,
+              "set_rate_percent": 1.12,
+              "times_better": 37.58,
+              "times_better_low": 29.34,
+              "times_better_high": 46.34
+            }
+          },
+          "in part_0396": {
+            "auc": 0.78,
+            "low": 0.709,
+            "high": 0.851,
+            "top_100": {
+              "alerts": 100,
+              "mules": 41,
+              "set_rate_percent": 5.96,
+              "times_better": 6.88,
+              "times_better_low": 5.35,
+              "times_better_high": 8.53
+            }
+          },
+          "not in part_0396": {
+            "auc": 0.712,
+            "low": 0.643,
+            "high": 0.78,
+            "top_100": {
+              "alerts": 100,
+              "mules": 19,
+              "set_rate_percent": 0.64,
+              "times_better": 29.65,
+              "times_better_low": 19.53,
+              "times_better_high": 43.35
+            }
+          },
+          "average_of_both_file_groups": 0.746,
+          "score_reveals_file": {
+            "auc": 0.457,
+            "low": 0.44,
+            "high": 0.474
+          },
+          "alerts_in_part_0396": 43,
+          "early_catches": {
+            "mules": 21,
+            "median_days_before_flag": 287.0
+          },
+          "everyone": {
+            "mules": 156,
+            "pr_auc": 0.214,
+            "pr_auc_low": 0.155,
+            "pr_auc_high": 0.29,
+            "pr_auc_guessing": 0.0111,
+            "found": {
+              "50": {
+                "mules": 24,
+                "low": 17.4,
+                "high": 30.7
+              },
+              "100": {
+                "mules": 37,
+                "low": 28.2,
+                "high": 46.8
+              },
+              "200": {
+                "mules": 55,
+                "low": 43.6,
+                "high": 68.1
+              },
+              "500": {
+                "mules": 71,
+                "low": 57.1,
+                "high": 87.7
+              }
+            }
+          },
+          "outside the file": {
+            "mules": 82,
+            "pr_auc": 0.134,
+            "pr_auc_low": 0.068,
+            "pr_auc_high": 0.222,
+            "pr_auc_guessing": 0.0064,
+            "found": {
+              "50": {
+                "mules": 16,
+                "low": 10.4,
+                "high": 22.9
+              },
+              "100": {
+                "mules": 19,
+                "low": 12.5,
+                "high": 27.8
+              },
+              "200": {
+                "mules": 27,
+                "low": 18.9,
+                "high": 37.9
+              },
+              "500": {
+                "mules": 30,
+                "low": 21.2,
+                "high": 42.2
+              }
+            }
+          }
+        }
+      },
+      "differences": {
+        "logistic regression minus rules": {
+          "mules_in_top_100": {
+            "difference": 30.0,
+            "low": 20.0,
+            "high": 41.0
+          },
+          "average_of_both_file_groups": {
+            "difference": 0.136,
+            "low": 0.082,
+            "high": 0.196
+          },
+          "pr_auc": {
+            "difference": 0.198,
+            "low": 0.131,
+            "high": 0.259
+          }
+        },
+        "trees minus logistic regression": {
+          "mules_in_top_100": {
+            "difference": 6.0,
+            "low": 0.0,
+            "high": 13.0
+          },
+          "average_of_both_file_groups": {
+            "difference": 0.021,
+            "low": -0.018,
+            "high": 0.064
+          },
+          "pr_auc": {
+            "difference": 0.029,
+            "low": -0.016,
+            "high": 0.076
+          }
+        },
+        "trees without artefact inputs minus trees": {
+          "mules_in_top_100": {
+            "difference": -5.0,
+            "low": -12.0,
+            "high": 1.0
+          },
+          "average_of_both_file_groups": {
+            "difference": -0.039,
+            "low": -0.068,
+            "high": -0.017
+          },
+          "pr_auc": {
+            "difference": -0.039,
+            "low": -0.088,
+            "high": 0.004
+          }
+        }
+      },
+      "rules": {
+        "days": 90,
+        "signs": {
+          "account gone quiet": [
+            1.0,
+            180.0
+          ],
+          "payments just under the PAN limit": [
+            0.012820512987673283,
+            0.027027027681469917
+          ],
+          "sudden rise in payments": [
+            1.2132352590560913,
+            4.747824640274021
+          ],
+          "many counterparties": [
+            27.0,
+            30.0
+          ],
+          "payments mostly to or from strangers": [
+            0.25508203208446534,
+            0.5454545617103577
+          ],
+          "money leaves the day it arrives": [
+            0.2742928326129914,
+            0.48297252058982854
+          ]
+        }
+      },
+      "inputs_reveal_file": 0.658,
+      "inputs_without_artefacts_reveal_file": {
+        "auc": 0.654,
+        "low": 0.635,
+        "high": 0.673,
+        "features": {
+          "days_since_last": {
+            "share_of_gain_percent": 29.2,
+            "auc_alone": 0.646
+          },
+          "account_age": {
+            "share_of_gain_percent": 8.6,
+            "auc_alone": 0.467
+          },
+          "round_share_30d": {
+            "share_of_gain_percent": 3.0,
+            "auc_alone": 0.373
+          },
+          "largest_30d": {
+            "share_of_gain_percent": 2.2,
+            "auc_alone": 0.358
+          },
+          "round_share_90d": {
+            "share_of_gain_percent": 2.2,
+            "auc_alone": 0.365
+          },
+          "counterparties_90d": {
+            "share_of_gain_percent": 1.9,
+            "auc_alone": 0.366
+          },
+          "through_ratio_30d": {
+            "share_of_gain_percent": 1.9,
+            "auc_alone": 0.368
+          },
+          "round_share_180d": {
+            "share_of_gain_percent": 1.9,
+            "auc_alone": 0.369
+          },
+          "upi_share_30d": {
+            "share_of_gain_percent": 1.8,
+            "auc_alone": 0.354
+          },
+          "night_share_180d": {
+            "share_of_gain_percent": 1.7,
+            "auc_alone": 0.366
+          },
+          "upi_share_90d": {
+            "share_of_gain_percent": 1.6,
+            "auc_alone": 0.366
+          },
+          "credits_share_90d": {
+            "share_of_gain_percent": 1.6,
+            "auc_alone": 0.387
+          },
+          "mean_size_180d": {
+            "share_of_gain_percent": 1.6,
+            "auc_alone": 0.371
+          },
+          "credits_share_180d": {
+            "share_of_gain_percent": 1.5,
+            "auc_alone": 0.384
+          },
+          "upi_share_180d": {
+            "share_of_gain_percent": 1.4,
+            "auc_alone": 0.364
+          }
+        }
+      },
+      "tried_on_held_out_training_accounts": {
+        "rules": [
+          {
+            "days": 90,
+            "levels": [
+              0.9,
+              0.99
+            ],
+            "most": 13,
+            "score": 0.653
+          },
+          {
+            "days": 90,
+            "levels": [
+              0.95
+            ],
+            "most": 13,
+            "score": 0.6415
+          },
+          {
+            "days": 90,
+            "levels": [
+              0.9,
+              0.99
+            ],
+            "most": 4,
+            "score": 0.6234999999999999
+          },
+          {
+            "days": 90,
+            "levels": [
+              0.95
+            ],
+            "most": 4,
+            "score": 0.615
+          },
+          {
+            "days": 30,
+            "levels": [
+              0.9,
+              0.99
+            ],
+            "most": 4,
+            "score": 0.6054999999999999
+          },
+          {
+            "days": 30,
+            "levels": [
+              0.9,
+              0.99
+            ],
+            "most": 13,
+            "score": 0.6054999999999999
+          },
+          {
+            "days": 30,
+            "levels": [
+              0.95
+            ],
+            "most": 4,
+            "score": 0.5960000000000001
+          },
+          {
+            "days": 30,
+            "levels": [
+              0.95
+            ],
+            "most": 13,
+            "score": 0.5945
+          }
+        ],
+        "logistic regression": [
+          {
+            "scale": "rank",
+            "penalty": 10.0,
+            "score": 0.773
+          },
+          {
+            "scale": "rank",
+            "penalty": 1.0,
+            "score": 0.7715000000000001
+          },
+          {
+            "scale": "log",
+            "penalty": 10.0,
+            "score": 0.7709999999999999
+          },
+          {
+            "scale": "log",
+            "penalty": 1.0,
+            "score": 0.7675
+          },
+          {
+            "scale": "rank",
+            "penalty": 100.0,
+            "score": 0.762
+          },
+          {
+            "scale": "log",
+            "penalty": 100.0,
+            "score": 0.7585
+          },
+          {
+            "scale": "log",
+            "penalty": 1000.0,
+            "score": 0.744
+          },
+          {
+            "scale": "rank",
+            "penalty": 1000.0,
+            "score": 0.7315
+          }
+        ],
+        "trees without artefact inputs": [
+          {
+            "max_depth": 3,
+            "min_child_weight": 20,
+            "rounds": 400,
+            "score": 0.748
+          },
+          {
+            "max_depth": 5,
+            "min_child_weight": 20,
+            "rounds": 150,
+            "score": 0.745
+          },
+          {
+            "max_depth": 5,
+            "min_child_weight": 5,
+            "rounds": 150,
+            "score": 0.7444999999999999
+          },
+          {
+            "max_depth": 3,
+            "min_child_weight": 20,
+            "rounds": 150,
+            "score": 0.744
+          },
+          {
+            "max_depth": 3,
+            "min_child_weight": 5,
+            "rounds": 400,
+            "score": 0.7424999999999999
+          },
+          {
+            "max_depth": 5,
+            "min_child_weight": 20,
+            "rounds": 400,
+            "score": 0.74
+          },
+          {
+            "max_depth": 3,
+            "min_child_weight": 5,
+            "rounds": 150,
+            "score": 0.739
+          },
+          {
+            "max_depth": 5,
+            "min_child_weight": 5,
+            "rounds": 400,
+            "score": 0.738
+          }
+        ]
+      }
+    }
+  }
+}
