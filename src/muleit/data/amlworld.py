@@ -68,11 +68,27 @@ def download(folder: Path) -> Path:
     return path
 
 
-def load(path: Path) -> pa.Table:
-    """Every column except the label, which the reader skips."""
+def check_header(path: Path) -> None:
     with path.open() as file:
         if file.readline().strip() != HEADER:
             raise ValueError("The file's columns are not the ones expected.")
+
+
+def load_labels(path: Path) -> pa.ChunkedArray:
+    """Only the label, in file order. Used once, to split the file and lock the test days."""
+    check_header(path)
+    return csv.read_csv(
+        path,
+        read_options=csv.ReadOptions(column_names=NAMES, skip_rows=1),
+        convert_options=csv.ConvertOptions(
+            include_columns=[LABEL], column_types={LABEL: pa.int8()}
+        ),
+    )[LABEL]
+
+
+def load(path: Path) -> pa.Table:
+    """Every column except the label, which the reader skips."""
+    check_header(path)
     text = pa.dictionary(pa.int32(), pa.string())
     # Amounts stay as text: they are compared here, never added up.
     types = {name: text for name in INPUTS} | {
