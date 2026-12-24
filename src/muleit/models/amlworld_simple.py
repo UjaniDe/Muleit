@@ -7,6 +7,7 @@ Settings, seeds and inputs are fixed in docs/amlworld-plan.md. The test days are
 """
 
 import argparse
+import shutil
 import sys
 import time
 from dataclasses import dataclass
@@ -18,6 +19,7 @@ import xgboost as xgb
 from scipy import sparse
 from sklearn.linear_model import LogisticRegression
 
+from muleit.data import amlworld
 from muleit.eval import amlworld_scores as scoring
 from muleit.eval import amlworld_split as split
 from muleit.eval.runs import save_run, start_run
@@ -41,9 +43,17 @@ class Data:
     labels: np.ndarray
     payments: inputs.Payments
 
+    # Payments are in time order, so days are slices. A slice is a view and needs no second copy.
+    def until(self, day: int) -> slice:
+        return slice(0, int(np.searchsorted(self.payments.day, day, side="right")))
+
     @property
-    def held(self) -> np.ndarray:
-        return self.payments.day > split.DAYS["train"][-1]
+    def training(self) -> slice:
+        return self.until(split.DAYS["train"][-1])
+
+    @property
+    def held(self) -> slice:
+        return slice(self.training.stop, len(self.labels))
 
 
 def load(folder: Path, seed: int) -> Data:
@@ -52,8 +62,8 @@ def load(folder: Path, seed: int) -> Data:
     labels = np.concatenate([split.labels(folder, name) for name in names])[payments.kept]
     columns = payments.own | inputs.links(payments)
     values = np.empty((len(labels), len(columns)), np.float32)
-    for place, column in enumerate(columns.values()):
-        values[:, place] = column
+    for place, name in enumerate(list(columns)):
+        values[:, place] = columns.pop(name)  # frees each column once it is copied
     return Data(values, labels.astype(np.int64), payments)
 
 
@@ -73,7 +83,7 @@ def spread_out(own: np.ndarray, scale: tuple[np.ndarray, np.ndarray]) -> sparse.
 
 
 class Logistic:
-    def __init__(self, data: Data, fit: np.ndarray, setting: dict, seed: int):
+    def __init__(self, data: Data, fit: slice, setting: dict, seed: int):
         own = data.values[fit, : len(inputs.OWN)]
         logs = np.log1p(own[:, :2].astype(np.float64))
         self.scale = logs.mean(axis=0), logs.std(axis=0)
@@ -87,10 +97,18 @@ class Logistic:
         return self.model.decision_function(spread_out(values[:, : len(inputs.OWN)], self.scale))
 
 
+class DiskGuard(xgb.callback.TrainingCallback):
+    """Stops training if the disk is nearly full. macOS writes to disk when memory runs out."""
+
+    def after_iteration(self, model, epoch, evals_log) -> bool:
+        amlworld.check_space(needed=0, free=shutil.disk_usage(Path.home()).free)
+        return False
+
+
 class Trees:
     width = len(inputs.OWN)
 
-    def __init__(self, data: Data, fit: np.ndarray, setting: dict, seed: int):
+    def __init__(self, data: Data, fit: slice, setting: dict, seed: int):
         names = (inputs.OWN + inputs.LINKS)[: self.width]
         labels = data.labels[fit]
         learn = xgb.QuantileDMatrix(
@@ -119,6 +137,7 @@ class Trees:
             evals=[(stop, "stop")],
             early_stopping_rounds=PATIENCE,
             verbose_eval=False,
+            callbacks=[DiskGuard()],
         )
         self.steps = self.model.best_iteration + 1
 
@@ -144,8 +163,9 @@ MODELS = {
 
 def stopping_sample(data: Data) -> tuple[np.ndarray, np.ndarray]:
     """Every laundering payment in validation and some normal ones, weighted to their real share."""
-    dirty = np.flatnonzero(data.held & (data.labels == 1))
-    normal = np.flatnonzero(data.held & (data.labels == 0))
+    start = data.held.start
+    dirty = start + np.flatnonzero(data.labels[data.held] == 1)
+    normal = start + np.flatnonzero(data.labels[data.held] == 0)
     size = min(NORMAL_SAMPLE, len(normal))
     chosen = np.random.default_rng(0).choice(normal, size, replace=False)
     share = np.concatenate([np.ones(len(dirty)), np.full(size, len(normal) / size)])
@@ -163,7 +183,7 @@ def train(name: str, data: Data) -> tuple[list, list[np.ndarray], dict]:
     held, tried, models = data.held, [], []
     for setting in settings:
         start = time.perf_counter()
-        model = kind(data, ~held, setting, seeds[0])
+        model = kind(data, data.training, setting, seeds[0])
         found = pr_auc(model.score(data.values[held]), data.labels[held])
         seconds = round(time.perf_counter() - start, 1)
         tried.append(setting | {"pr_auc": found, "steps": model.steps, "seconds": seconds})
@@ -171,7 +191,9 @@ def train(name: str, data: Data) -> tuple[list, list[np.ndarray], dict]:
         models.append(model)
     best = int(np.argmax([t["pr_auc"] for t in tried]))
     start = time.perf_counter()
-    chosen = [models[best]] + [kind(data, ~held, settings[best], seed) for seed in seeds[1:]]
+    chosen = [models[best]] + [
+        kind(data, data.training, settings[best], seed) for seed in seeds[1:]
+    ]
     scores = [model.score(data.values[held]) for model in chosen]
     record = {
         "tried": tried,
@@ -185,9 +207,9 @@ def train(name: str, data: Data) -> tuple[list, list[np.ndarray], dict]:
 def new_accounts(data: Data) -> np.ndarray:
     """Validation payments where neither account was in a laundering payment in training."""
     sender, receiver = data.payments.sender, data.payments.receiver
-    dirty = ~data.held & (data.labels == 1)
+    dirty = np.flatnonzero(data.labels[data.training] == 1)
     seen = np.concatenate([sender[dirty], receiver[dirty]])
-    return ~(np.isin(sender, seen) | np.isin(receiver, seen))[data.held]
+    return ~(np.isin(sender[data.held], seen) | np.isin(receiver[data.held], seen))
 
 
 def describe(scores: list[np.ndarray], labels: np.ndarray, parts: dict[str, np.ndarray]) -> dict:
@@ -246,7 +268,7 @@ def main() -> int:
     share = scoring.largest_share(groups, labels)
 
     kind, _, seeds = MODELS[best]
-    early = data.payments.day <= EARLY_DAYS
+    early = data.until(EARLY_DAYS)
     late_labels = [
         kind(data, early, records[best]["chosen"], seed).score(data.values[held]) for seed in seeds
     ]
@@ -254,7 +276,10 @@ def main() -> int:
         "data_source": "IBM AMLworld HI-Small (synthetic). Trained 1-6 September, scored 7-8",
         "test_days_used": False,
         "seed": args.seed,
-        "training": {"payments": int((~held).sum()), "laundering": int(data.labels[~held].sum())},
+        "training": {
+            "payments": data.training.stop,
+            "laundering": int(data.labels[data.training].sum()),
+        },
         "models": {name: records[name] | {"validation": report[name]} for name in MODELS},
         "best_simpler_model": best,
         "intervals": {

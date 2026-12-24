@@ -36,7 +36,7 @@ def test_only_models_with_links_gain_from_links(data: simple.Data) -> None:
     held = data.held
     found = {}
     for name, (kind, settings, _) in simple.MODELS.items():
-        model = kind(data, ~held, settings[0], 1)
+        model = kind(data, data.training, settings[0], 1)
         found[name] = simple.pr_auc(model.score(data.values[held]), data.labels[held])
     chance = data.labels[held].mean()
     assert found[simple.LOGISTIC] > 2 * chance
@@ -48,16 +48,16 @@ def test_link_inputs_never_reach_the_models_without_links(data: simple.Data) -> 
     changed[:, len(inputs.OWN) :] = -1
     for name in (simple.LOGISTIC, simple.TREES):
         kind, settings, _ = simple.MODELS[name]
-        model = kind(data, ~data.held, settings[0], 1)
+        model = kind(data, data.training, settings[0], 1)
         np.testing.assert_array_equal(model.score(data.values), model.score(changed))
 
 
 def test_stopping_sample_is_validation_only_with_its_real_share(data: simple.Data) -> None:
     sample, share = simple.stopping_sample(data)
-    assert data.held[sample].all()
+    assert sample.min() >= data.held.start
     dirty = data.labels[sample] == 1
     assert dirty.sum() == data.labels[data.held].sum()
-    assert share.sum() == pytest.approx(data.held.sum())
+    assert share.sum() == pytest.approx(len(data.labels[data.held]))
 
 
 def test_every_model_gets_six_settings() -> None:
@@ -75,3 +75,22 @@ def test_new_accounts_leaves_out_both_ends_of_training_laundering() -> None:
     )
     data = simple.Data(np.zeros((4, 1)), np.array([1, 0, 1, 1]), payments)
     assert simple.new_accounts(data).tolist() == [False, False, True]
+
+
+def test_days_are_split_without_overlap(data: simple.Data) -> None:
+    days = data.payments.day
+    assert set(days[data.training]) == {1, 2, 3, 4, 5, 6}
+    assert set(days[data.held]) == {7, 8}
+    assert set(days[data.until(simple.EARLY_DAYS)]) == {1, 2, 3, 4}
+
+
+def test_training_stops_when_the_disk_is_nearly_full(
+    data: simple.Data, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    class Full:
+        free = 4_900_000_000
+
+    monkeypatch.setattr(simple.shutil, "disk_usage", lambda _: Full)
+    kind, settings, _ = simple.MODELS[simple.TREES]
+    with pytest.raises(RuntimeError, match="5 GB"):
+        kind(data, data.training, settings[0], 1)
