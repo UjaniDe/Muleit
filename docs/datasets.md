@@ -32,8 +32,10 @@ uvx kaggle datasets download abhyudayrbih/rbih-nfpc-phase-2 \
 | `customer_account_linkage.parquet` | Links accounts to customers |
 | `transactions_additional/` | IP addresses, locations |
 
+**Checked before use:** `counterparty_id`. A sample of 20 files held only coded values, with no phone
+numbers, UPI IDs or names (run `counterparty-check-20261224T082753Z-b126f54`).
+
 **Not read**
 
-- `counterparty_id`: it might contain phone numbers or UPI IDs. Check this in M1, before the graph
-  model needs it.
+- `transaction_id`: not needed.
 - `branch_pin`, and account columns M0 doesn't need.

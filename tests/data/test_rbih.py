@@ -159,14 +159,13 @@ def test_unapproved_tables_and_columns_are_refused(data):
         rbih.read(data, "accounts", ["account_id", "branch_pin"])
     path = rbih.files(data, "transactions")[0]
     with pytest.raises(ValueError):
-        list(rbih.batches(path, "transactions", ["counterparty_id"]))
+        list(rbih.batches(path, "transactions", ["transaction_id"]))
 
 
 def test_no_personal_column_is_approved():
     personal = {
         "name", "address", "phone_number", "gender", "date_of_birth", "customer_id",
         "customer_pin", "permanent_pin", "branch_pin", "ip_address", "latitude", "longitude",
-        "counterparty_id",
     }  # fmt: skip
     for table, columns in rbih.COLUMNS.items():
         assert not personal & set(columns), table

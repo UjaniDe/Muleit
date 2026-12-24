@@ -1,0 +1,25 @@
+{
+  "run_id": "counterparty-check-20261224T082753Z-b126f54",
+  "commit": "b126f540505dc24419e49380bb5e3e27d404dc25",
+  "uncommitted_changes": false,
+  "python": "3.12.4",
+  "data_source": "RBIH-NFPC-Phase-2",
+  "result": {
+    "files": 20,
+    "rows": 20018042,
+    "missing": 0,
+    "distinct_values": 73670,
+    "shapes_of_distinct_values": {
+      "A_9x6": 73635,
+      "A_A9x4_9x3": 34,
+      "(groups under 10)": "<10"
+    },
+    "looks_personal": {
+      "phone number": 0,
+      "UPI ID or email": 0,
+      "contains a space, like a name": 0,
+      "letters only, like a name": 0,
+      "PAN": 0
+    }
+  }
+}
