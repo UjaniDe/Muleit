@@ -12,10 +12,17 @@ from pathlib import Path
 import numpy as np
 
 from muleit.eval import amlworld_split as split
-from muleit.eval.amlworld_giveaway import LAST_FIT_DAY, SHORTCUT_FACTOR, score, shortcuts
+from muleit.eval.amlworld_giveaway import (
+    LAST_FIT_DAY,
+    SHORTCUT_FACTOR,
+    Columns,
+    score,
+    shortcuts,
+)
 from muleit.eval.runs import save_run, start_run
 
 ORDER = ("row", "place_in_minute")
+IDS = ("from_account", "to_account", "from_bank", "to_bank")
 
 
 def neighbours(rows: np.ndarray, labels: np.ndarray) -> dict:
@@ -35,6 +42,28 @@ def shuffle_minutes(minutes: np.ndarray, rng: np.random.Generator) -> np.ndarray
     return np.lexsort((rng.random(len(minutes)), minutes))
 
 
+def renumbered(ids: Columns, rng: np.random.Generator) -> Columns:
+    """Swap every ID for a random number, the same one each time it appears.
+
+    A model can still remember an account, but any pattern in how IDs were handed out is gone.
+    """
+    result = {}
+    for kind in ("account", "bank"):
+        ends = [ids[f"from_{kind}"], ids[f"to_{kind}"]]
+        known, places = np.unique(np.concatenate(ends), return_inverse=True)
+        numbers = rng.permutation(len(known))[places]
+        result[f"from_{kind}"], result[f"to_{kind}"] = np.split(numbers, 2)
+    return result
+
+
+def laundered_before(ids: Columns, labels: np.ndarray, fit: np.ndarray) -> np.ndarray:
+    """Payments where either account was in a laundering payment on the days learned from."""
+    ends = [ids["from_bank"] * 2.0**40 + ids["from_account"]]
+    ends.append(ids["to_bank"] * 2.0**40 + ids["to_account"])
+    seen = np.concatenate([end[fit & (labels == 1)] for end in ends])
+    return np.isin(ends[0], seen) | np.isin(ends[1], seen)
+
+
 def explain(table, labels: np.ndarray, rng: np.random.Generator) -> dict:
     days = table["day"].to_numpy()
     fit, held = days <= LAST_FIT_DAY, days > LAST_FIT_DAY
@@ -42,11 +71,18 @@ def explain(table, labels: np.ndarray, rng: np.random.Generator) -> dict:
     rest = {name: column for name, column in hidden.items() if name not in ORDER}
     order = shuffle_minutes(days * 1440 + hidden["minute_of_day"], rng)
     mixed = rest | {"place": np.argsort(order)}
+    ids = {name: hidden[name] for name in IDS}
+    time = {name: hidden[name] for name in ("day", "minute_of_day")}
+    before = laundered_before(ids, labels, fit)
+    new = held & ~before
     found = {
         "all_shortcuts": score(hidden, labels, fit, held),
         "file_order_only": score({name: hidden[name] for name in ORDER}, labels, fit, held),
         "ids_and_time_only": score(rest, labels, fit, held),
         "ids_time_and_shuffled_order": score(mixed, labels, fit, held),
+        "ids_only": score(ids, labels, fit, held),
+        "time_only": score(time, labels, fit, held),
+        "random_ids_and_time": score(renumbered(ids, rng) | time, labels, fit, held),
     }
     chance = float(labels[held].mean())
     return {
@@ -54,6 +90,15 @@ def explain(table, labels: np.ndarray, rng: np.random.Generator) -> dict:
         "pr_auc": found,
         "times_better_than_chance": {n: round(v / chance, 1) for n, v in found.items()},
         "limit": SHORTCUT_FACTOR,
+        "accounts_seen_laundering_on_days_1_to_4": {
+            "percent_of_laundering_on_days_5_and_6": round(
+                100 * float(before[held & (labels == 1)].mean()), 1
+            ),
+            "ids_and_time_on_other_payments": {
+                "chance": float(labels[new].mean()),
+                "pr_auc": score(rest, labels, fit, new),
+            },
+        },
         "next_line_is_laundering": neighbours(hidden["row"], labels),
     }
 

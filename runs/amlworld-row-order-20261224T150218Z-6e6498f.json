@@ -1,0 +1,28 @@
+{
+  "run_id": "amlworld-row-order-20261224T150218Z-6e6498f",
+  "commit": "6e6498f2dda780622cd22abddbe990aabd6ffd7a",
+  "uncommitted_changes": false,
+  "python": "3.12.4",
+  "data_source": "IBM AMLworld HI-Small (synthetic), 1-6 September only",
+  "seed": 20261224,
+  "result": {
+    "chance": 0.0010386228814218146,
+    "pr_auc": {
+      "all_shortcuts": 0.38372837034859925,
+      "file_order_only": 0.22615901700027535,
+      "ids_and_time_only": 0.06897282151600573,
+      "ids_time_and_shuffled_order": 0.06299478400576412
+    },
+    "times_better_than_chance": {
+      "all_shortcuts": 369.5,
+      "file_order_only": 217.7,
+      "ids_and_time_only": 66.4,
+      "ids_time_and_shuffled_order": 60.7
+    },
+    "limit": 5,
+    "next_line_is_laundering": {
+      "after_laundering_percent": 13.427,
+      "after_normal_percent": 0.067
+    }
+  }
+}
