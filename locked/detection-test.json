@@ -1,0 +1,21 @@
+{
+  "sha256": "a03a0cb4dddcde59722f2153135eb6ec66e9dd1cf6974b66ba2618f392d77e09",
+  "run_id": "detection-split-20261224T100615Z-ba3f16a",
+  "mule_rates": {
+    "train": {
+      "scored": 55542,
+      "mules": 757,
+      "rate": 0.013629325555435527
+    },
+    "validation": {
+      "scored": 14038,
+      "mules": 156,
+      "rate": 0.011112694115970935
+    },
+    "test": {
+      "scored": 23465,
+      "mules": 153,
+      "rate": 0.006520349456637545
+    }
+  }
+}
