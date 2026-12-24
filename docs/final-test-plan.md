@@ -6,9 +6,37 @@ The test set has not been opened. This plan is fixed before it is, and its hash 
 result. To approve it, change the line above to `Status: approved`. The code refuses to open the
 test set without that exact line.
 
+## What changed since the first version, and why
+
+The first version was approved on condition that the test date's inputs passed a check without labels.
+They failed, so the test set stayed shut (`input-check-20261224T135543Z-df954bd`).
+
+| | First version | This version |
+|---|---|---|
+| Accounts judged at | 30 June 2025 | 30 June 2025 |
+| Last payment used | 30 June 2025 | **23 June 2025** |
+| Models, test accounts, labels, lock, deciding number, wording | | Unchanged |
+
+**Why.** Payments fade out from 24 June. The last week had 57% of the normal number, and 30 June had 100
+payments. 91% of accounts looked silent for more than a day, against 9% normally, and that is an input to
+the models. A result on such data could not tell a weak model from broken data.
+
+**How 23 June was chosen.** From payment counts alone (`cutoff-check-20261224T140029Z-58be458`). Each day
+was compared with the same weekday in the four weeks before 16 June, for everyone and outside
+`part_0396`. 23 June is the last normal day in both. The exact rule was written after we had seen
+June's totals, but before we ran it on the earlier snapshots, which all pass.
+
+**No test label or score had been seen** when this was changed. The test set has never been opened, so
+`locked/` holds no log of an opening. Only two things about its labels are known, and both were known
+before: how many mules it has, and how many were flagged late.
+
+**The cost.** The last week before the test date is not used. A bank with a week's delay in its data
+would be in the same position. Account age and days since the last payment are counted to 23 June.
+
 ## The question
 
-At 30 June 2025, which accounts will be flagged as mules in the next six months? The test set has
+At 30 June 2025, using payments up to 23 June, which accounts will be flagged as mules in the next six
+months? The test set has
 23,465 scored accounts and 153 mules, 0.65% (`detection-split-20261224T100615Z-ba3f16a`). None was
 used in training, tuning or validation.
 
@@ -88,13 +116,54 @@ Whatever it shows, it cannot change the cutoff, the models, the deciding number,
 for each outcome. The cutoff was chosen from payment counts alone, without labels
 (`cutoff-check-20261224T140029Z-58be458`).
 
-## Rehearsal
+## Rehearsals on validation
 
-`test-rehearsal-20261224T133922Z-a5a4cf3` ran this whole plan on validation, from building the inputs to
-saving the result. PR-AUC and the mules found in the top 50 to 500 match the published validation results
-for all three models, both versions of the inputs, and both everyone and outside the file.
+**Without the gap**, `test-rehearsal-20261224T133922Z-a5a4cf3` ran everything from building the inputs to
+saving the result. PR-AUC and the mules found in the top 50 to 500 match the published results.
 
-The `open` command was also run on validation dressed up as the test set, with a temporary lock and
-log. It gave the same result, logged the opening and refused a second one. That check was thrown away.
+**With the gap**, `test-rehearsal-20261224T140159Z-0255568` used payments up to 24 December 2024. Every
+interval for the change includes zero, so the missing week makes no clear difference. The rule above
+was committed first, in 0255568, the commit in the run's ID.
 
-The real test set's inputs, for 30 June 2025, have not been built.
+### All rows
+
+| Accounts | Model | PR-AUC, no gap | PR-AUC, gap | Change | Top 100, no gap | Top 100, gap | Change |
+|---|---|---|---|---|---|---|---|
+| Everyone | Rules | 0.020 (0.016-0.027) | 0.019 (0.015-0.026) | -0.001 (-0.004 to +0.002) | 3 (1-8) | 2 (1-7) | -1 (-5 to +2) |
+| Everyone | Logistic regression | 0.121 (0.084-0.183) | 0.123 (0.080-0.185) | +0.001 (-0.013 to +0.015) | 28 (20-38) | 28 (20-38) | +0 (-5 to +4) |
+| Everyone | Trees | 0.195 (0.136-0.268) | 0.194 (0.141-0.263) | -0.001 (-0.028 to +0.021) | 31 (23-41) | 34 (26-44) | +3 (-3 to +10) |
+| Outside the file | Rules | 0.012 (0.008-0.019) | 0.010 (0.007-0.016) | -0.002 (-0.004 to +0.001) | 3 (1-8) | 3 (1-8) | +0 (-4 to +2) |
+| Outside the file | Logistic regression | 0.076 (0.034-0.156) | 0.082 (0.034-0.163) | +0.005 (-0.003 to +0.019) | 15 (9-23) | 14 (8-22) | -1 (-3 to +2) |
+| Outside the file | Trees | 0.152 (0.080-0.244) | 0.141 (0.074-0.239) | -0.011 (-0.038 to +0.024) | 24 (17-33) | 22 (15-31) | -2 (-6 to +3) |
+
+| Trees minus logistic regression, PR-AUC | No gap | Gap |
+|---|---|---|
+| Everyone | +0.074 (+0.031 to +0.121) | +0.071 (+0.029 to +0.120) |
+| Outside the file | +0.076 (+0.018 to +0.142) | +0.059 (+0.003 to +0.126) |
+
+### Ignoring part_0396's rows
+
+The usual warning applies.
+
+| Accounts | Model | PR-AUC, no gap | PR-AUC, gap | Change | Top 100, no gap | Top 100, gap | Change |
+|---|---|---|---|---|---|---|---|
+| Everyone | Rules | 0.026 (0.019-0.044) | 0.027 (0.019-0.041) | +0.000 (-0.009 to +0.007) | 6 (3-12) | 5 (2-11) | -1 (-5 to +2) |
+| Everyone | Logistic regression | 0.224 (0.162-0.303) | 0.209 (0.150-0.286) | -0.015 (-0.045 to +0.017) | 36 (27-46) | 36 (27-46) | +0 (-5 to +4) |
+| Everyone | Trees | 0.253 (0.190-0.334) | 0.247 (0.184-0.327) | -0.006 (-0.037 to +0.026) | 42 (33-52) | 44 (35-54) | +2 (-4 to +5) |
+| Outside the file | Rules | 0.014 (0.009-0.023) | 0.016 (0.009-0.031) | +0.002 (-0.002 to +0.011) | 4 (2-10) | 4 (2-10) | +0 (-2 to +3) |
+| Outside the file | Logistic regression | 0.162 (0.077-0.251) | 0.155 (0.075-0.251) | -0.006 (-0.047 to +0.037) | 21 (14-30) | 20 (13-29) | -1 (-4 to +2) |
+| Outside the file | Trees | 0.193 (0.106-0.297) | 0.179 (0.100-0.286) | -0.014 (-0.062 to +0.043) | 27 (19-36) | 25 (18-34) | -2 (-6 to +2) |
+
+| Trees minus logistic regression, PR-AUC | No gap | Gap |
+|---|---|---|
+| Everyone | +0.029 (-0.017 to +0.078) | +0.038 (-0.003 to +0.078) |
+| Outside the file | +0.031 (-0.026 to +0.101) | +0.023 (-0.028 to +0.081) |
+
+24 validation accounts opened during the gap, so they are scored with an age of 0 and no payments. No
+account in the test set opened between 24 and 30 June.
+
+**The real command.** `open` was run, before the gap was added, on validation dressed up as the test set,
+with a temporary lock and log. It logged the opening and refused a second one. That check was thrown away.
+
+**The real inputs.** Built for 23 June 2025 without labels, they pass the check that the 30 June ones
+failed (`input-check-20261224T140525Z-96e240a`).

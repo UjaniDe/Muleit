@@ -3,6 +3,9 @@
 **Snapshots.** Every account is judged on the same date, using the 180 days before it. The answer is
 whether it was flagged in the next six months.
 
+For the test date, the history stops a week early, on 23 June 2025, because later payments are
+incomplete. See the [final test plan](../final-test-plan.md).
+
 Rejected: cutting each mule's history at its own flag date. Other accounts have no such date, so a
 model could learn how the cutoff was chosen.
 
