@@ -1,0 +1,484 @@
+{
+  "run_id": "amlworld-giveaway-20261224T150031Z-e5ff6df",
+  "commit": "e5ff6df604ee9922b6d3c9f754af7b601da7ee34",
+  "uncommitted_changes": false,
+  "python": "3.12.4",
+  "data_source": "IBM AMLworld HI-Small (synthetic), 1-6 September only",
+  "model": {
+    "objective": "binary:logistic",
+    "tree_method": "hist",
+    "max_depth": 4,
+    "learning_rate": 0.1,
+    "seed": 0,
+    "rounds": 100
+  },
+  "result": {
+    "payments": 3248921,
+    "laundering": 2530,
+    "percent_laundering": 0.0779,
+    "scored_on": {
+      "payments": 964739,
+      "laundering": 1002
+    },
+    "by_day": {
+      "1": {
+        "payments": 1114921,
+        "laundering": 322,
+        "percent_laundering": 0.0289,
+        "percent_of_all_laundering": 12.73
+      },
+      "2": {
+        "payments": 754449,
+        "laundering": 408,
+        "percent_laundering": 0.0541,
+        "percent_of_all_laundering": 16.13
+      },
+      "3": {
+        "payments": 207382,
+        "laundering": 391,
+        "percent_laundering": 0.1885,
+        "percent_of_all_laundering": 15.45
+      },
+      "4": {
+        "payments": 207430,
+        "laundering": 407,
+        "percent_laundering": 0.1962,
+        "percent_of_all_laundering": 16.09
+      },
+      "5": {
+        "payments": 482650,
+        "laundering": 471,
+        "percent_laundering": 0.0976,
+        "percent_of_all_laundering": 18.62
+      },
+      "6": {
+        "payments": 482089,
+        "laundering": 531,
+        "percent_laundering": 0.1101,
+        "percent_of_all_laundering": 20.99
+      }
+    },
+    "by_hour": {
+      "0": {
+        "payments": 502814,
+        "laundering": 107,
+        "percent_laundering": 0.0213,
+        "percent_of_all_laundering": 4.23
+      },
+      "1": {
+        "payments": 119314,
+        "laundering": 94,
+        "percent_laundering": 0.0788,
+        "percent_of_all_laundering": 3.72
+      },
+      "2": {
+        "payments": 119779,
+        "laundering": 81,
+        "percent_laundering": 0.0676,
+        "percent_of_all_laundering": 3.2
+      },
+      "3": {
+        "payments": 119771,
+        "laundering": 71,
+        "percent_laundering": 0.0593,
+        "percent_of_all_laundering": 2.81
+      },
+      "4": {
+        "payments": 119271,
+        "laundering": 76,
+        "percent_laundering": 0.0637,
+        "percent_of_all_laundering": 3.0
+      },
+      "5": {
+        "payments": 119688,
+        "laundering": 83,
+        "percent_laundering": 0.0693,
+        "percent_of_all_laundering": 3.28
+      },
+      "6": {
+        "payments": 120252,
+        "laundering": 107,
+        "percent_laundering": 0.089,
+        "percent_of_all_laundering": 4.23
+      },
+      "7": {
+        "payments": 119662,
+        "laundering": 103,
+        "percent_laundering": 0.0861,
+        "percent_of_all_laundering": 4.07
+      },
+      "8": {
+        "payments": 118425,
+        "laundering": 130,
+        "percent_laundering": 0.1098,
+        "percent_of_all_laundering": 5.14
+      },
+      "9": {
+        "payments": 118604,
+        "laundering": 103,
+        "percent_laundering": 0.0868,
+        "percent_of_all_laundering": 4.07
+      },
+      "10": {
+        "payments": 119723,
+        "laundering": 98,
+        "percent_laundering": 0.0819,
+        "percent_of_all_laundering": 3.87
+      },
+      "11": {
+        "payments": 119739,
+        "laundering": 136,
+        "percent_laundering": 0.1136,
+        "percent_of_all_laundering": 5.38
+      },
+      "12": {
+        "payments": 119167,
+        "laundering": 135,
+        "percent_laundering": 0.1133,
+        "percent_of_all_laundering": 5.34
+      },
+      "13": {
+        "payments": 119467,
+        "laundering": 140,
+        "percent_laundering": 0.1172,
+        "percent_of_all_laundering": 5.53
+      },
+      "14": {
+        "payments": 118821,
+        "laundering": 135,
+        "percent_laundering": 0.1136,
+        "percent_of_all_laundering": 5.34
+      },
+      "15": {
+        "payments": 120461,
+        "laundering": 124,
+        "percent_laundering": 0.1029,
+        "percent_of_all_laundering": 4.9
+      },
+      "16": {
+        "payments": 119324,
+        "laundering": 158,
+        "percent_laundering": 0.1324,
+        "percent_of_all_laundering": 6.25
+      },
+      "17": {
+        "payments": 118700,
+        "laundering": 126,
+        "percent_laundering": 0.1061,
+        "percent_of_all_laundering": 4.98
+      },
+      "18": {
+        "payments": 119054,
+        "laundering": 120,
+        "percent_laundering": 0.1008,
+        "percent_of_all_laundering": 4.74
+      },
+      "19": {
+        "payments": 119460,
+        "laundering": 112,
+        "percent_laundering": 0.0938,
+        "percent_of_all_laundering": 4.43
+      },
+      "20": {
+        "payments": 119772,
+        "laundering": 67,
+        "percent_laundering": 0.0559,
+        "percent_of_all_laundering": 2.65
+      },
+      "21": {
+        "payments": 118887,
+        "laundering": 76,
+        "percent_laundering": 0.0639,
+        "percent_of_all_laundering": 3.0
+      },
+      "22": {
+        "payments": 118836,
+        "laundering": 71,
+        "percent_laundering": 0.0597,
+        "percent_of_all_laundering": 2.81
+      },
+      "23": {
+        "payments": 119930,
+        "laundering": 77,
+        "percent_laundering": 0.0642,
+        "percent_of_all_laundering": 3.04
+      }
+    },
+    "by_value": {
+      "payment_type": {
+        "ACH": {
+          "payments": 363584,
+          "laundering": 2104,
+          "percent_laundering": 0.5787,
+          "percent_of_all_laundering": 83.16
+        },
+        "Bitcoin": {
+          "payments": 93119,
+          "laundering": 34,
+          "percent_laundering": 0.0365,
+          "percent_of_all_laundering": 1.34
+        },
+        "Cash": {
+          "payments": 295797,
+          "laundering": 64,
+          "percent_laundering": 0.0216,
+          "percent_of_all_laundering": 2.53
+        },
+        "Cheque": {
+          "payments": 1120215,
+          "laundering": 205,
+          "percent_laundering": 0.0183,
+          "percent_of_all_laundering": 8.1
+        },
+        "Credit Card": {
+          "payments": 790260,
+          "laundering": 123,
+          "percent_laundering": 0.0156,
+          "percent_of_all_laundering": 4.86
+        },
+        "Reinvestment": {
+          "payments": 481056,
+          "laundering": 0,
+          "percent_laundering": 0.0,
+          "percent_of_all_laundering": 0.0
+        },
+        "Wire": {
+          "payments": 104890,
+          "laundering": 0,
+          "percent_laundering": 0.0,
+          "percent_of_all_laundering": 0.0
+        }
+      },
+      "currency_received": {
+        "Australian Dollar": {
+          "payments": 88515,
+          "laundering": 53,
+          "percent_laundering": 0.0599,
+          "percent_of_all_laundering": 2.09
+        },
+        "Bitcoin": {
+          "payments": 94358,
+          "laundering": 34,
+          "percent_laundering": 0.036,
+          "percent_of_all_laundering": 1.34
+        },
+        "Brazil Real": {
+          "payments": 45566,
+          "laundering": 32,
+          "percent_laundering": 0.0702,
+          "percent_of_all_laundering": 1.26
+        },
+        "Canadian Dollar": {
+          "payments": 90121,
+          "laundering": 80,
+          "percent_laundering": 0.0888,
+          "percent_of_all_laundering": 3.16
+        },
+        "Euro": {
+          "payments": 750874,
+          "laundering": 626,
+          "percent_laundering": 0.0834,
+          "percent_of_all_laundering": 24.74
+        },
+        "Mexican Peso": {
+          "payments": 71275,
+          "laundering": 36,
+          "percent_laundering": 0.0505,
+          "percent_of_all_laundering": 1.42
+        },
+        "Ruble": {
+          "payments": 100541,
+          "laundering": 75,
+          "percent_laundering": 0.0746,
+          "percent_of_all_laundering": 2.96
+        },
+        "Rupee": {
+          "payments": 122917,
+          "laundering": 97,
+          "percent_laundering": 0.0789,
+          "percent_of_all_laundering": 3.83
+        },
+        "Saudi Riyal": {
+          "payments": 57104,
+          "laundering": 157,
+          "percent_laundering": 0.2749,
+          "percent_of_all_laundering": 6.21
+        },
+        "Shekel": {
+          "payments": 124586,
+          "laundering": 56,
+          "percent_laundering": 0.0449,
+          "percent_of_all_laundering": 2.21
+        },
+        "Swiss Franc": {
+          "payments": 152265,
+          "laundering": 100,
+          "percent_laundering": 0.0657,
+          "percent_of_all_laundering": 3.95
+        },
+        "UK Pound": {
+          "payments": 115563,
+          "laundering": 74,
+          "percent_laundering": 0.064,
+          "percent_of_all_laundering": 2.92
+        },
+        "US Dollar": {
+          "payments": 1202657,
+          "laundering": 948,
+          "percent_laundering": 0.0788,
+          "percent_of_all_laundering": 37.47
+        },
+        "Yen": {
+          "payments": 100152,
+          "laundering": 57,
+          "percent_laundering": 0.0569,
+          "percent_of_all_laundering": 2.25
+        },
+        "Yuan": {
+          "payments": 132427,
+          "laundering": 105,
+          "percent_laundering": 0.0793,
+          "percent_of_all_laundering": 4.15
+        }
+      },
+      "currency_paid": {
+        "Australian Dollar": {
+          "payments": 87467,
+          "laundering": 53,
+          "percent_laundering": 0.0606,
+          "percent_of_all_laundering": 2.09
+        },
+        "Bitcoin": {
+          "payments": 93101,
+          "laundering": 34,
+          "percent_laundering": 0.0365,
+          "percent_of_all_laundering": 1.34
+        },
+        "Brazil Real": {
+          "payments": 45059,
+          "laundering": 32,
+          "percent_laundering": 0.071,
+          "percent_of_all_laundering": 1.26
+        },
+        "Canadian Dollar": {
+          "payments": 89342,
+          "laundering": 80,
+          "percent_laundering": 0.0895,
+          "percent_of_all_laundering": 3.16
+        },
+        "Euro": {
+          "payments": 748601,
+          "laundering": 626,
+          "percent_laundering": 0.0836,
+          "percent_of_all_laundering": 24.74
+        },
+        "Mexican Peso": {
+          "payments": 70752,
+          "laundering": 36,
+          "percent_laundering": 0.0509,
+          "percent_of_all_laundering": 1.42
+        },
+        "Ruble": {
+          "payments": 99224,
+          "laundering": 75,
+          "percent_laundering": 0.0756,
+          "percent_of_all_laundering": 2.96
+        },
+        "Rupee": {
+          "payments": 121784,
+          "laundering": 97,
+          "percent_laundering": 0.0796,
+          "percent_of_all_laundering": 3.83
+        },
+        "Saudi Riyal": {
+          "payments": 56522,
+          "laundering": 157,
+          "percent_laundering": 0.2778,
+          "percent_of_all_laundering": 6.21
+        },
+        "Shekel": {
+          "payments": 122892,
+          "laundering": 56,
+          "percent_laundering": 0.0456,
+          "percent_of_all_laundering": 2.21
+        },
+        "Swiss Franc": {
+          "payments": 150448,
+          "laundering": 100,
+          "percent_laundering": 0.0665,
+          "percent_of_all_laundering": 3.95
+        },
+        "UK Pound": {
+          "payments": 115246,
+          "laundering": 74,
+          "percent_laundering": 0.0642,
+          "percent_of_all_laundering": 2.92
+        },
+        "US Dollar": {
+          "payments": 1212221,
+          "laundering": 948,
+          "percent_laundering": 0.0782,
+          "percent_of_all_laundering": 37.47
+        },
+        "Yen": {
+          "payments": 99487,
+          "laundering": 57,
+          "percent_laundering": 0.0573,
+          "percent_of_all_laundering": 2.25
+        },
+        "Yuan": {
+          "payments": 136775,
+          "laundering": 105,
+          "percent_laundering": 0.0768,
+          "percent_of_all_laundering": 4.15
+        }
+      }
+    },
+    "pr_auc": {
+      "chance": 0.0010386228814218146,
+      "all_columns": 0.04477945648214437,
+      "one_column_alone": {
+        "amount_received": 0.0023794455518215607,
+        "amount_paid": 0.0023597365622544113,
+        "currency_received": 0.0013611447957119667,
+        "currency_paid": 0.0013604631280589256,
+        "payment_type": 0.006608681452291626,
+        "hour": 0.0013190607659698522,
+        "same_bank": 0.001064447116802772
+      },
+      "shortcut": 0.38372837034859925,
+      "one_shortcut_alone": {
+        "from_account": 0.0016583254098802703,
+        "to_account": 0.0018293097415025398,
+        "from_bank": 0.0014343772372329238,
+        "to_bank": 0.0015871381382136828,
+        "row": 0.15916417524075516,
+        "place_in_minute": 0.03477730356208369,
+        "day": 0.0010386229259893298,
+        "minute_of_day": 0.001241967521914783
+      }
+    },
+    "extra_pr_auc": {
+      "all_columns_except": {
+        "amount_received": 0.048868828737783976,
+        "amount_paid": 0.050201948648387465,
+        "currency_received": 0.049939490886879746,
+        "currency_paid": 0.05304503559930527,
+        "payment_type": 0.004851820050171995,
+        "hour": 0.04091132923088922,
+        "same_bank": 0.047344999959505606
+      },
+      "trained_without_Reinvestment": 0.04973744604868184
+    },
+    "flagged": {
+      "days": [],
+      "columns": [],
+      "shortcut": true,
+      "values": [
+        "payment_type: ACH",
+        "payment_type: Reinvestment",
+        "payment_type: Wire"
+      ]
+    }
+  }
+}
