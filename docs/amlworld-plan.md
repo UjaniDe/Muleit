@@ -1,12 +1,12 @@
 # Plan: the graph model on AMLworld
 
-Status: step 3 done, waiting for approval of step 4
+Status: step 4 stopped by the disk rule before a timing run could be saved
 
 Approved on 24 December 2026: the M1 gate wording and step 1. Later steps need approval one at a time.
 The rules below were committed in `a51edf8`, before anything was downloaded. Since then the results
 of each step have been added. Details the rules left open, such as the tree settings and the sampler's
-choice of payments, were each fixed before the results they affect. PyTorch isn't installed, and
-the graph network isn't built. Our own figures name their run; the rest are published by others, with a source, or marked as estimates.
+choice of payments, were each fixed before the results they affect. The graph network
+is built and tested, but not trained. Our own figures name their run; the rest are published by others, with a source, or marked as estimates.
 
 ## The question
 
@@ -59,6 +59,8 @@ is higher than my first guess of 5 to 13, because the stronger design does more 
 - We sample 15 and 10 neighbours, not 100 and 100. We train on every laundering payment and 100 ordinary
   payments for each one.
 - That is 16 runs: 6 settings, 5 seeds with real links and 5 with shuffled links.
+- **Timing: TBD.** On 24 December 2026 free disk space fell below 5 GB during the short run, so it stopped before
+  anything was saved. It has to be repeated.
 - We time one short run before any validation result exists. **If the forecast is over 12 hours, I stop
   and ask you.** Any change to make it faster, such as fewer neighbours, is made then or not at all, and
   applies to real and shuffled links alike.
@@ -345,6 +347,23 @@ pass before any training:
 - `test_an_account_reached_from_both_ends_is_one_node`.
 
 If any can't be made to pass with this sampler, I stop and ask you before writing our own.
+
+**Done in step 4: all pass**, in `tests/models/test_amlworld_graph.py`. They also caught a mistake in my first
+version. The sampler sorts its own copy of the links and returns places in that copy, not our payment numbers.
+Used directly, they point to the wrong payments. The code now converts them, and a test checks that every link
+joins the right accounts.
+
+#### Details fixed in step 4, before any validation score
+
+- **Each payment's inputs** are the same seven the simpler models see, plus its partner number and how long before
+  the scored payment it happened. The time gap replaces the authors' plain timestamp, which would mean new values on
+  later days.
+- **The scored payment is not a link in its own graph.** Its inputs join at the end and are updated like any
+  other payment's. The authors' code leaves it in the graph; our time rule doesn't allow that.
+- **Scaling** uses training payments only. Amounts, partner numbers and time gaps are put on a log scale first.
+- **Links whose results are never read are skipped** in the second layer. A test shows the scores are the same.
+  One small difference remains: in training, that layer's normalisation uses only the scored accounts.
+- Two directions, averaged, each with its own weights, as in the authors' code.
 
 **Nothing is added, removed or swapped after a validation result is seen.** If it does badly, that is the
 result. A bug may be fixed only if a failing test shows it, and the report must say so.

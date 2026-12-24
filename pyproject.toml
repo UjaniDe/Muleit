@@ -6,7 +6,11 @@ readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "pyarrow>=27.0.0",
+    "pyg-lib==0.10.0",
     "scikit-learn>=1.10.0",
+    # Pinned: pyg-lib, the graph sampler, has no build for a newer PyTorch on a Mac.
+    "torch==2.15.0",
+    "torch-geometric==2.8.1",
     "xgboost>=3.5.0",
 ]
 
@@ -16,6 +20,28 @@ dev = ["hypothesis>=6.177", "pytest>=9.2", "ruff>=0.17"]
 [build-system]
 requires = ["uv_build>=0.14,<0.15"]
 build-backend = "uv_build"
+
+[tool.uv]
+environments = [
+    "sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
+
+[tool.uv.sources]
+pyg-lib = { index = "pyg" }
+# On Linux the default PyTorch download brings gigabytes of GPU libraries that CI can't use.
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pyg"
+url = "https://data.pyg.org/whl/torch-2.15.0+cpu.html"
+format = "flat"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
