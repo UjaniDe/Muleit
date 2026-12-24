@@ -1,0 +1,31 @@
+# Datasets
+
+Raw data stays outside this repo. Git ignores data files, and a test fails if one is tracked.
+
+## RBIH-NFPC-Phase-2
+
+| | |
+|---|---|
+| Source | https://www.kaggle.com/datasets/abhyudayrbih/rbih-nfpc-phase-2, released by RBIH |
+| Kaggle's subtitle | "Labeled Mule Account Synthetic Dataset Based on Real-world Mule patterns" |
+| Real or synthetic | Unclear; see SPEC section 2 |
+| Licence shown | CC BY-NC-SA 4.0, checked 24 December 2026 |
+| Allowed builds | `portfolio` only. Never ship weights trained on it in `commercial` |
+| Location | `~/muleit-data/rbih` |
+
+The approved columns are listed in `src/muleit/data/rbih.py`. Anything else is refused.
+
+**Not downloaded**
+
+| File | Reason |
+|---|---|
+| `demographics.parquet` | Names, phone numbers, addresses |
+| `customers.parquet` | Dates of birth, home PIN codes |
+| `customer_account_linkage.parquet` | Links accounts to customers |
+| `transactions_additional/` | IP addresses, locations |
+
+**Not read**
+
+- `counterparty_id`: it might contain phone numbers or UPI IDs. Check this in M1, before the graph
+  model needs it.
+- `branch_pin`, and account columns M0 doesn't need.

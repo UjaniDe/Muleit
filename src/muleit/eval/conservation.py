@@ -5,20 +5,17 @@
 
 import argparse
 import hashlib
-import json
-import platform
 import random
-import subprocess
 import sys
 import time
 from collections import Counter
 from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict, dataclass
-from datetime import UTC, datetime
 from functools import partial
 from pathlib import Path
 
+from muleit.eval.runs import save_run, start_run
 from muleit.ledger import Ledger, LedgerError
 from muleit.sim.events import (
     Deposit,
@@ -153,10 +150,6 @@ def run_all(runs: int, seed: int, workers: int) -> dict:
     }
 
 
-def git(*args: str) -> str:
-    return subprocess.run(["git", *args], check=True, capture_output=True, text=True).stdout.strip()
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--runs", type=int, default=10_000)
@@ -165,29 +158,20 @@ def main() -> int:
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
 
-    commit = git("rev-parse", "HEAD")
-    uncommitted = bool(git("status", "--porcelain"))
-    started = datetime.now(UTC)
+    run = start_run("m0-conservation")
     clock = time.perf_counter()
     result = run_all(args.runs, args.seed, args.workers)
     seconds = round(time.perf_counter() - clock, 1)
-
-    run_id = f"m0-conservation-{started:%Y%m%dT%H%M%SZ}-{commit[:7]}"
-    record = {
-        "run_id": run_id,
-        "data_source": "random ledger operations; no real or simulated customers",
-        "commit": commit,
-        "uncommitted_changes": uncommitted,
-        "python": platform.python_version(),
-        "workers": args.workers,
-        "seconds": seconds,
-        "result": result,
-    }
-    args.out.mkdir(parents=True, exist_ok=True)
-    path = args.out / f"{run_id}.json"
-    with path.open("x") as file:  # never overwrite a saved run
-        json.dump(record, file, indent=2)
-        file.write("\n")
+    path = save_run(
+        args.out,
+        run
+        | {
+            "data_source": "random ledger operations; no real or simulated customers",
+            "workers": args.workers,
+            "seconds": seconds,
+            "result": result,
+        },
+    )
     status = "PASSED" if result["passed"] else "FAILED"
     print(f"{status}: {args.runs} runs, {result['failed_runs']} failed, {seconds}s, saved {path}")
     return 0 if result["passed"] else 1
