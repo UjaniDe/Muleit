@@ -45,3 +45,23 @@ file does not always hold an account's whole history.
 
 - `transaction_id`: not needed.
 - `branch_pin`, and account columns M0 doesn't need.
+
+## IBM AMLworld, HI-Small
+
+| | |
+|---|---|
+| Source | https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml, version 8 |
+| Real or synthetic | **Synthetic** |
+| Licence shown | Community Data License Agreement, Sharing 1.0, checked 24 December 2026 |
+| Allowed builds | The licence allows commercial use, but we don't ship weights trained on it: see `docs/amlworld-plan.md` |
+| Location | `~/muleit-data/amlworld` |
+| Downloaded | `HI-Small_Trans.csv` only, 476 MB, 24 December 2026. Its SHA-256 is in run `amlworld-days-20261224T145506Z-f990ba2` |
+
+```bash
+uv run python -m muleit.data.amlworld --data ~/muleit-data/amlworld
+```
+
+`load` skips the label column. 11-18 September are excluded as incomplete (same run).
+
+**Not downloaded:** `HI-Small_accounts.csv` (account and owner details, not needed), `HI-Small_Patterns.txt`
+(lists laundering payments), and all Medium, Large and LI files.

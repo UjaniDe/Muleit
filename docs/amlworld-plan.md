@@ -1,10 +1,11 @@
 # Plan: the graph model on AMLworld
 
-Status: approved for step 1 only
+Status: step 1 done, waiting for approval of step 2
 
 Approved on 24 December 2026: the M1 gate wording and step 1. Later steps need approval one at a time.
-This version was committed before anything was downloaded, installed or trained. Every figure below is
-either published by someone else, with its source, or marked as an estimate.
+The rules below were committed in `a51edf8`, before anything was downloaded. Since then only step 1's results
+have been added, and no rule has changed. Nothing has been installed or trained. Our own figures name run
+`amlworld-days-20261224T145506Z-f990ba2`; the rest are published by others, with a source, or marked as estimates.
 
 ## The question
 
@@ -33,11 +34,15 @@ IBM AMLworld, file set **HI-Small** only. It is fully synthetic, so results say 
 
 | | Size | Basis |
 |---|---|---|
-| Raw file | 0.48 GB | Kaggle's listing |
+| Raw file | 0.48 GB | Downloaded |
 | Prepared tables | about 0.3 GB | Estimate |
 | PyTorch, PyTorch Geometric and its sampler | about 0.6 GB (PyTorch's download is 125 MB) | Estimate |
 | Models, scores and runs | about 0.2 GB | Estimate |
 | **Total** | **about 1.6 GB, leaving about 7 GB** | |
+
+**Space is tighter than planned.** After the download, 6.6 GB was free, not the 8.1 GB I expected. The extra
+1.5 GB or so went mostly to two new 1 GB swap files that macOS made because memory was full. The remaining
+steps need about 1.1 GB, which would leave about 5.5 GB.
 
 **Disk rule:** before each download, install or large write, the size is checked first. If it would leave
 less than 5 GB free, the step stops and I ask you. The download code enforces this.
@@ -141,6 +146,42 @@ The check reads times, accounts and payment types, **never the label column**:
 11-18 September are excluded whatever the check says. If it fails any day from 1 to 10 September, I stop
 and show you before splitting.
 
+#### Result: 1-10 September pass, 11-18 September fail
+
+Run `amlworld-days-20261224T145506Z-f990ba2`. The label column was never loaded. "Normal" is the median of 1-6
+September, for weekdays or weekends.
+
+| Day | Payments | Payments, % of normal | Active accounts, % of normal | Hours with payments | Result |
+|---|---|---|---|---|---|
+| Thu 1 | 1,114,921 | 180% | 151% | 24 | Pass, but see below |
+| Fri 2 | 754,449 | 122% | 122% | 24 | Pass |
+| Sat 3 | 207,382 | 100% | 100% | 24 | Pass |
+| Sun 4 | 207,430 | 100% | 100% | 24 | Pass |
+| Mon 5 | 482,650 | 78% | 78% | 24 | Pass |
+| Tue 6 | 482,089 | 78% | 78% | 24 | Pass |
+| Wed 7 | 482,751 | 78% | 78% | 24 | Pass |
+| Thu 8 | 482,773 | 78% | 78% | 24 | Pass |
+| Fri 9 | 654,467 | 106% | 120% | 24 | Pass |
+| Sat 10 | 208,325 | 100% | 101% | 24 | Pass |
+| **11-18** | **1,108 in total** | **0.2% or less** | **0.2% or less** | 7-24 | **Fail, excluded** |
+
+- **The split stands.** No day from 1 to 10 September is cut off. The totals match the published ones [3].
+- **The last days look different without any label.** All 1,108 payments are ACH, against 8-15% on other days.
+  So ACH may be a giveaway too. Check B will show that on training days.
+- **1 September is not a normal day, though it passes.** 43% of its payments, about 481,000, are of a type
+  called "Reinvestment" that never appears again. It looks like the generator starting up. It also lifts the
+  weekday median, which is why ordinary weekdays show 78%.
+- **The file is not in time order**, so it must be sorted. `earlier` refuses unsorted payments.
+- **15.4% of payments (781,953) share a minute** with another payment of the same sender or receiver, so
+  that much nearby history is hidden by the same-minute rule. In only 0.6% (29,918) did the sender also
+  receive money in that minute, which is the case that matters most for money passed straight on.
+- 591,212 payments, 11.6%, go from an account to itself.
+- There are no blank values and 9 exact copies. The copies stay: two equal payments in one minute can be
+  real, and copies always fall in the same set.
+
+**Question for step 2: what to do with "Reinvestment"?** My suggestion is to leave it in for check B, which
+will show whether it affects laundering on training days, and decide then. Removing it now would be a guess.
+
 ### B. Days or columns that give the answer away: training days only
 
 Uses labels from 1-6 September. Trains on days 1-4 and scores days 5-6.
@@ -162,10 +203,10 @@ IDs, row number, date and day number are never inputs. Hour of day is, if it pas
 
 | Set | Days | Payments | Used for |
 |---|---|---|---|
-| Training | 1-6 September | TBD | Fitting |
-| Validation | 7-8 September | TBD | Settings, when to stop, choosing the best simpler model |
-| **Test, locked** | **9-10 September** | 862,792 [3] | Opened once |
-| Excluded | 11-18 September | 1,108 [3] | Described after the test, never scored |
+| Training | 1-6 September | 3,248,921 | Fitting |
+| Validation | 7-8 September | 965,524 | Settings, when to stop, choosing the best simpler model |
+| **Test, locked** | **9-10 September** | 862,792 | Opened once |
+| Excluded | 11-18 September | 1,108 | Described after the test, never scored |
 
 - One script reads the raw file and writes the test labels to a separate file. It prints no laundering
   count for the test days.
@@ -322,7 +363,7 @@ winning one.
 
 ## 8. Steps, stopping after each
 
-1. Download the one file and run check A. No labels. **Approved.**
+1. Download the one file and run check A. No labels. **Done.**
 2. Split, lock the test days, run check B on training days. **You decide on flagged columns.**
 3. Models 1-3 on validation.
 4. Install PyTorch 2.15 and PyTorch Geometric. Build the network, test that it can't see later payments,

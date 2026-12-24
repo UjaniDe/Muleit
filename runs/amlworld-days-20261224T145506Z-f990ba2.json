@@ -1,0 +1,344 @@
+{
+  "run_id": "amlworld-days-20261224T145506Z-f990ba2",
+  "commit": "f990ba29b3752d575945b03a70e836a270dfc85d",
+  "uncommitted_changes": false,
+  "python": "3.12.4",
+  "data_source": "IBM AMLworld HI-Small (synthetic)",
+  "file": {
+    "name": "HI-Small_Trans.csv",
+    "bytes": 475664283,
+    "sha256": "b19d39f515523373f991b689c07e11e7b0b95c17a2c27a87d91584ae16c5b040"
+  },
+  "labels_used": false,
+  "limits": {
+    "lowest": 0.5,
+    "highest": 2.0,
+    "compared_with": [
+      "2022-09-01",
+      "2022-09-02",
+      "2022-09-03",
+      "2022-09-04",
+      "2022-09-05",
+      "2022-09-06"
+    ]
+  },
+  "whole_file": {
+    "payments": 5078345,
+    "accounts": 515088,
+    "first": "2022-09-01 00:00:00",
+    "last": "2022-09-18 16:18:00",
+    "in_time_order": false,
+    "extra_copies": 9,
+    "blank_values": {},
+    "to_oneself": 591212,
+    "share_a_minute": {
+      "payments": 781953,
+      "in_and_out": 29918
+    }
+  },
+  "days": {
+    "2022-09-01": {
+      "payments": 1114921,
+      "active_accounts": 437073,
+      "hours": 24,
+      "payment_type_percent": {
+        "ACH": 7.76,
+        "Bitcoin": 2.82,
+        "Cash": 6.0,
+        "Cheque": 23.03,
+        "Credit Card": 14.96,
+        "Reinvestment": 43.15,
+        "Wire": 2.28
+      },
+      "ratio_to_normal": {
+        "payments": 1.8025,
+        "active_accounts": 1.5111
+      },
+      "complete": true,
+      "unusually_busy": false
+    },
+    "2022-09-02": {
+      "payments": 754449,
+      "active_accounts": 353448,
+      "hours": 24,
+      "payment_type_percent": {
+        "ACH": 13.46,
+        "Bitcoin": 2.8,
+        "Cash": 11.26,
+        "Cheque": 40.76,
+        "Credit Card": 27.96,
+        "Wire": 3.75
+      },
+      "ratio_to_normal": {
+        "payments": 1.2197,
+        "active_accounts": 1.222
+      },
+      "complete": true,
+      "unusually_busy": false
+    },
+    "2022-09-03": {
+      "payments": 207382,
+      "active_accounts": 147077,
+      "hours": 24,
+      "payment_type_percent": {
+        "ACH": 14.2,
+        "Bitcoin": 2.96,
+        "Cash": 9.77,
+        "Cheque": 38.3,
+        "Credit Card": 31.26,
+        "Wire": 3.49
+      },
+      "ratio_to_normal": {
+        "payments": 0.9999,
+        "active_accounts": 0.9997
+      },
+      "complete": true,
+      "unusually_busy": false
+    },
+    "2022-09-04": {
+      "payments": 207430,
+      "active_accounts": 147157,
+      "hours": 24,
+      "payment_type_percent": {
+        "ACH": 14.24,
+        "Bitcoin": 2.96,
+        "Cash": 9.77,
+        "Cheque": 38.27,
+        "Credit Card": 31.26,
+        "Wire": 3.5
+      },
+      "ratio_to_normal": {
+        "payments": 1.0001,
+        "active_accounts": 1.0003
+      },
+      "complete": true,
+      "unusually_busy": false
+    },
+    "2022-09-05": {
+      "payments": 482650,
+      "active_accounts": 225040,
+      "hours": 24,
+      "payment_type_percent": {
+        "ACH": 12.12,
+        "Bitcoin": 2.93,
+        "Cash": 10.71,
+        "Cheque": 41.14,
+        "Credit Card": 29.3,
+        "Wire": 3.8
+      },
+      "ratio_to_normal": {
+        "payments": 0.7803,
+        "active_accounts": 0.778
+      },
+      "complete": true,
+      "unusually_busy": false
+    },
+    "2022-09-06": {
+      "payments": 482089,
+      "active_accounts": 224616,
+      "hours": 24,
+      "payment_type_percent": {
+        "ACH": 12.03,
+        "Bitcoin": 2.92,
+        "Cash": 10.72,
+        "Cheque": 41.19,
+        "Credit Card": 29.33,
+        "Wire": 3.8
+      },
+      "ratio_to_normal": {
+        "payments": 0.7794,
+        "active_accounts": 0.7766
+      },
+      "complete": true,
+      "unusually_busy": false
+    },
+    "2022-09-07": {
+      "payments": 482751,
+      "active_accounts": 225074,
+      "hours": 24,
+      "payment_type_percent": {
+        "ACH": 12.11,
+        "Bitcoin": 2.96,
+        "Cash": 10.71,
+        "Cheque": 41.13,
+        "Credit Card": 29.29,
+        "Wire": 3.8
+      },
+      "ratio_to_normal": {
+        "payments": 0.7805,
+        "active_accounts": 0.7781
+      },
+      "complete": true,
+      "unusually_busy": false
+    },
+    "2022-09-08": {
+      "payments": 482773,
+      "active_accounts": 225170,
+      "hours": 24,
+      "payment_type_percent": {
+        "ACH": 12.1,
+        "Bitcoin": 2.97,
+        "Cash": 10.7,
+        "Cheque": 41.13,
+        "Credit Card": 29.29,
+        "Wire": 3.8
+      },
+      "ratio_to_normal": {
+        "payments": 0.7805,
+        "active_accounts": 0.7785
+      },
+      "complete": true,
+      "unusually_busy": false
+    },
+    "2022-09-09": {
+      "payments": 654467,
+      "active_accounts": 346684,
+      "hours": 24,
+      "payment_type_percent": {
+        "ACH": 13.57,
+        "Bitcoin": 2.78,
+        "Cash": 10.92,
+        "Cheque": 40.88,
+        "Credit Card": 28.33,
+        "Wire": 3.52
+      },
+      "ratio_to_normal": {
+        "payments": 1.0581,
+        "active_accounts": 1.1986
+      },
+      "complete": true,
+      "unusually_busy": false
+    },
+    "2022-09-10": {
+      "payments": 208325,
+      "active_accounts": 148023,
+      "hours": 24,
+      "payment_type_percent": {
+        "ACH": 14.6,
+        "Bitcoin": 2.94,
+        "Cash": 9.73,
+        "Cheque": 38.13,
+        "Credit Card": 31.12,
+        "Wire": 3.48
+      },
+      "ratio_to_normal": {
+        "payments": 1.0044,
+        "active_accounts": 1.0062
+      },
+      "complete": true,
+      "unusually_busy": false
+    },
+    "2022-09-11": {
+      "payments": 396,
+      "active_accounts": 339,
+      "hours": 24,
+      "payment_type_percent": {
+        "ACH": 100.0
+      },
+      "ratio_to_normal": {
+        "payments": 0.0019,
+        "active_accounts": 0.0023
+      },
+      "complete": false,
+      "unusually_busy": false
+    },
+    "2022-09-12": {
+      "payments": 281,
+      "active_accounts": 239,
+      "hours": 24,
+      "payment_type_percent": {
+        "ACH": 100.0
+      },
+      "ratio_to_normal": {
+        "payments": 0.0005,
+        "active_accounts": 0.0008
+      },
+      "complete": false,
+      "unusually_busy": false
+    },
+    "2022-09-13": {
+      "payments": 184,
+      "active_accounts": 146,
+      "hours": 22,
+      "payment_type_percent": {
+        "ACH": 100.0
+      },
+      "ratio_to_normal": {
+        "payments": 0.0003,
+        "active_accounts": 0.0005
+      },
+      "complete": false,
+      "unusually_busy": false
+    },
+    "2022-09-14": {
+      "payments": 121,
+      "active_accounts": 95,
+      "hours": 20,
+      "payment_type_percent": {
+        "ACH": 100.0
+      },
+      "ratio_to_normal": {
+        "payments": 0.0002,
+        "active_accounts": 0.0003
+      },
+      "complete": false,
+      "unusually_busy": false
+    },
+    "2022-09-15": {
+      "payments": 46,
+      "active_accounts": 38,
+      "hours": 16,
+      "payment_type_percent": {
+        "ACH": 100.0
+      },
+      "ratio_to_normal": {
+        "payments": 0.0001,
+        "active_accounts": 0.0001
+      },
+      "complete": false,
+      "unusually_busy": false
+    },
+    "2022-09-16": {
+      "payments": 46,
+      "active_accounts": 35,
+      "hours": 17,
+      "payment_type_percent": {
+        "ACH": 100.0
+      },
+      "ratio_to_normal": {
+        "payments": 0.0001,
+        "active_accounts": 0.0001
+      },
+      "complete": false,
+      "unusually_busy": false
+    },
+    "2022-09-17": {
+      "payments": 23,
+      "active_accounts": 21,
+      "hours": 15,
+      "payment_type_percent": {
+        "ACH": 100.0
+      },
+      "ratio_to_normal": {
+        "payments": 0.0001,
+        "active_accounts": 0.0001
+      },
+      "complete": false,
+      "unusually_busy": false
+    },
+    "2022-09-18": {
+      "payments": 11,
+      "active_accounts": 10,
+      "hours": 7,
+      "payment_type_percent": {
+        "ACH": 100.0
+      },
+      "ratio_to_normal": {
+        "payments": 0.0001,
+        "active_accounts": 0.0001
+      },
+      "complete": false,
+      "unusually_busy": false
+    }
+  }
+}

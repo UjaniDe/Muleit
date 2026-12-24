@@ -51,11 +51,12 @@ def check_space(needed: int, free: int) -> None:
 
 def download(folder: Path) -> Path:
     path = folder / FILE
-    if path.exists():
+    # Kaggle's tool gives a half-finished download its final name, so check the size too.
+    if path.exists() and path.stat().st_size == FILE_BYTES:
         return path
     folder.mkdir(parents=True, exist_ok=True)
     # Kaggle may send a zip, which sits beside the unpacked file for a moment.
-    check_space(2 * FILE_BYTES, shutil.disk_usage(folder).free)
+    check_space(needed=2 * FILE_BYTES, free=shutil.disk_usage(folder).free)
     command = ["uvx", "kaggle", "datasets", "download", DATASET, "-f", FILE, "-p", str(folder)]
     subprocess.run(command, check=True)
     packed = folder / f"{FILE}.zip"

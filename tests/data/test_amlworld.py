@@ -64,6 +64,17 @@ def test_a_download_that_would_leave_under_5_gb_is_refused() -> None:
         amlworld.check_space(needed=10**9 + 1, free=6 * 10**9)
 
 
+def test_a_half_finished_download_is_not_accepted(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    path = tmp_path / amlworld.FILE
+    path.write_text("half")
+    monkeypatch.setattr(amlworld, "FILE_BYTES", 8)
+    monkeypatch.setattr(amlworld, "check_space", lambda **_: None)
+    monkeypatch.setattr(amlworld.subprocess, "run", lambda *_, **__: path.write_text("finished"))
+    assert amlworld.download(tmp_path).read_text() == "finished"
+
+
 def day(payments: int = 100, accounts: int = 50, hours: int = 24) -> dict:
     return {"payments": payments, "active_accounts": accounts, "hours": hours}
 
