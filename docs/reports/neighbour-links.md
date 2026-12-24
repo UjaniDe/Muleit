@@ -41,6 +41,19 @@ the same held-out accounts, so all scores are slightly optimistic. Trees average
 - **The trees find none of the group mules in the top 100.** The groups only become visible in 2024, so there
   are very few examples to learn from.
 
+## Is 38 to 45 outside the file clear?
+
+No. It could be luck. From `outside-gain-20261224T133517Z-7491dde`: 50,592 accounts and 358 mules outside
+`part_0396`, 2,000 paired resamples. Nothing was retuned because of it.
+
+| Trees, outside the file | Top 100 | PR-AUC |
+|---|---|---|
+| Real links minus no links | +7 (-3 to +14) | -0.009 (-0.031 to +0.016) |
+| Real links minus shuffled links | +7 (-1 to +15) | +0.010 (-0.014 to +0.036) |
+| Real minus no links, ignoring the file's rows | +0 (-8 to +10) | +0.007 (-0.017 to +0.028) |
+
+The gain is also one of many comparisons, and it vanishes when the file's rows are ignored.
+
 ## Ignoring part_0396's rows
 
 The warning in the validation report applies here too.
