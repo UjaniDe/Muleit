@@ -91,20 +91,38 @@ def test_totals_are_right(data):
     assert moves["period"] == ["2023-01", "2024-06"]
     assert moves["different_periods_across_files"] == 2
     assert moves["years"] == {"2023": 80, "2024": 80}
+    assert moves["mules_seen"] == 20
     # Only the second file is after the flag date.
-    assert (moves["by_mules"], moves["by_mules_after_flag_date"]) == (40, 20)
+    assert (moves["by_mules"], moves["by_mules_since_flag_date"]) == (40, 20)
     assert (moves["negative_amounts"], moves["amounts_not_whole_paise"]) == (20, "<10")
     assert moves["amounts_in_rupees"]["0 to under 100"] == 42
     assert moves["amounts_in_rupees"]["1,000 to under 10,000"] == 98
 
 
 @pytest.mark.parametrize(("removed", "after_flag"), [("batch-1", 20), ("batch-2", 0)])
-def test_mule_payments_after_the_flag_date(data, removed, after_flag):
+def test_mule_payments_since_the_flag_date(data, removed, after_flag):
     # One file at a time: with both, a reversed comparison gives the same count.
     for path in (data / "transactions" / removed).iterdir():
         path.unlink()
     moves = inspect(data)["transactions"]
-    assert (moves["by_mules"], moves["by_mules_after_flag_date"]) == (20, after_flag)
+    assert (moves["by_mules"], moves["by_mules_since_flag_date"]) == (20, after_flag)
+
+
+def test_the_flag_day_itself_counts(data):
+    (data / "transactions/batch-2/part_0101.parquet").unlink()
+    path = data / "transactions/batch-1/part_0001.parquet"
+    moves = pq.read_table(path)
+    midnight = pa.array(["2024-06-01T00:00:00"] * len(moves))
+    pq.write_table(moves.set_column(2, "transaction_timestamp", midnight), path)
+    assert inspect(data)["transactions"]["by_mules_since_flag_date"] == 20
+
+
+def test_unrecorded_reasons_are_labelled(data):
+    path = data / "train_labels.parquet"
+    labels = pq.read_table(path)
+    reasons = pa.array([None] * MULES + [""] * OTHERS, pa.string())
+    pq.write_table(labels.set_column(3, "alert_reason", reasons), path)
+    assert inspect(data)["train_labels"]["alert_reasons"] == {"(not recorded)": 20}
 
 
 def test_blank_text_counts_as_missing(data):

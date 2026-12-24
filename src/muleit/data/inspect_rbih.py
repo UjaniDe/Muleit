@@ -36,7 +36,11 @@ def shown(count: int) -> int | str:
 
 def groups(counts: Counter) -> dict[str, int | str]:
     """Largest first, with small groups combined so their names aren't published either."""
-    large = {str(key): n for key, n in counts.most_common() if n >= MIN_GROUP}
+    large = {
+        "(not recorded)" if key in (None, "") else str(key): n
+        for key, n in counts.most_common()
+        if n >= MIN_GROUP
+    }
     small = sum(n for n in counts.values() if n < MIN_GROUP)
     return large | ({"(groups under 10)": shown(small)} if small else {})
 
@@ -130,6 +134,7 @@ def inspect_transactions(data_dir: Path) -> dict:
     labels = rbih.read(data_dir, "train_labels", ["account_id", "is_mule", "mule_flag_date"])
     mules = labels.filter(pc.equal(pc.cast(labels["is_mule"], pa.int64()), 1))
     mule_ids = mules["account_id"].combine_chunks()
+    mule_names = set(mule_ids.to_pylist())
     flag_dates = as_time(mules["mule_flag_date"]).combine_chunks()
 
     names = list(rbih.COLUMNS["transactions"])
@@ -174,8 +179,9 @@ def inspect_transactions(data_dir: Path) -> dict:
 
             position = pc.index_in(batch["account_id"], value_set=mule_ids)
             count["by_mules"] += len(position) - position.null_count
-            after = pc.greater(times, pc.take(flag_dates, position))
-            count["by_mules_after_flag"] += pc.sum(after).as_py() or 0
+            # Flag dates have no time of day, so the flag day itself is included.
+            since = pc.greater_equal(times, pc.take(flag_dates, position))
+            count["by_mules_since_flag"] += pc.sum(since).as_py() or 0
         files_per_account.update(in_file)
         ends += file_ends
         months_per_file.append(month_range(file_ends))
@@ -184,6 +190,7 @@ def inspect_transactions(data_dir: Path) -> dict:
         "files": [str(path.relative_to(data_dir)) for path in paths],
         "rows": count["rows"],
         "accounts_seen": shown(len(files_per_account)),
+        "mules_seen": shown(len(mule_names & files_per_account.keys())),
         "accounts_in_more_than_one_file": shown(sum(n > 1 for n in files_per_account.values())),
         "period": month_range(ends),
         "different_periods_across_files": len({tuple(m) for m in months_per_file if m}),
@@ -194,7 +201,7 @@ def inspect_transactions(data_dir: Path) -> dict:
         "amounts_not_whole_paise": shown(count["not_whole_paise"]),
         "amounts_in_rupees": {label: shown(n) for label, n in sizes.items()},
         "by_mules": shown(count["by_mules"]),
-        "by_mules_after_flag_date": shown(count["by_mules_after_flag"]),
+        "by_mules_since_flag_date": shown(count["by_mules_since_flag"]),
         "columns": {
             name: {
                 "type": types[name],
@@ -279,11 +286,12 @@ These are known only after an investigation, so models never see them.
 {pairs("Measure", "Value", {
     "Transactions": moves["rows"],
     "Accounts seen": moves["accounts_seen"],
+    "Mules seen": moves["mules_seen"],
     "Accounts in more than one sampled file": moves["accounts_in_more_than_one_file"],
     "Between": moves["period"] and " and ".join(moves["period"]),
     "Different date ranges across files": moves["different_periods_across_files"],
     "By mules": moves["by_mules"],
-    "By mules, after their flag date": moves["by_mules_after_flag_date"],
+    "By mules, on or after their flag date": moves["by_mules_since_flag_date"],
     "Negative amounts (reversals)": moves["negative_amounts"],
     "Amounts that aren't whole paise": moves["amounts_not_whole_paise"],
 })}

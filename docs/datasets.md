@@ -15,6 +15,14 @@ Raw data stays outside this repo. Git ignores data files, and a test fails if on
 
 The approved columns are listed in `src/muleit/data/rbih.py`. Anything else is refused.
 
+**Downloaded for M0** (22 files, 440 MB): `accounts.parquet`, `train_labels.parquet`, and transaction
+parts 1, 21, 41, 61 and 81 of each batch. Kaggle's tool recreates the batch folders itself:
+
+```bash
+uvx kaggle datasets download abhyudayrbih/rbih-nfpc-phase-2 \
+    -f transactions/batch-1/part_0001.parquet -p ~/muleit-data/rbih
+```
+
 **Not downloaded**
 
 | File | Reason |
