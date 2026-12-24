@@ -88,3 +88,30 @@ def test_it_is_fast_enough_for_the_real_data():
     start = time.perf_counter()
     shuffle_links(accounts, before, np.random.default_rng(1))
     assert time.perf_counter() - start < 10
+
+
+def test_no_links_gives_a_clear_error():
+    empty = np.array([], dtype=int)
+    with pytest.raises(ValueError, match="no links"):
+        shuffle_links(empty, empty, np.random.default_rng(1))
+
+
+def test_it_gives_up_instead_of_running_for_ever():
+    """One account deals with every counterparty, so mixing keeps making new repeats."""
+    accounts, before = links(each=5)
+    accounts = np.concatenate([accounts, np.full(1_500, 2_000)])
+    before = np.concatenate([before, np.arange(1_500)])
+    copy = before.copy()
+    with pytest.raises(RuntimeError, match="after 100 rounds"):
+        shuffle_links(accounts, before, np.random.default_rng(1))
+    assert (before == copy).all()
+
+
+def test_the_limit_counts_rounds_of_mixing():
+    accounts, before = links()
+    with pytest.raises(RuntimeError, match="after 0 rounds"):
+        shuffle_links(accounts, before, np.random.default_rng(1), most_rounds=0)
+    # With no repeats to fix, no rounds are needed.
+    alone = np.arange(5)
+    after = shuffle_links(alone, alone, np.random.default_rng(1), most_rounds=0)
+    assert sorted(after) == alone.tolist()

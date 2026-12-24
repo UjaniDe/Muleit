@@ -112,3 +112,13 @@ def test_weighted_auc_matches_repeating_the_rows():
     counts = rng.integers(0, 3, 200)
     repeated = area(np.repeat(scores, counts), np.repeat(labels, counts))["auc"]
     assert weighted_auc(scores, labels, counts) == pytest.approx(repeated, abs=0.0006)
+
+
+def test_comparison_works_when_everyone_is_outside_the_file():
+    rows = people(12)
+    outside = rows.only(~rows.in_file)
+    noise = np.random.default_rng(2).random(len(outside.labels))
+    result = compare(outside.column("through"), noise, outside, np.random.default_rng(1), draws=50)
+    gap = weighted_auc(outside.column("through"), outside.labels, np.ones(len(noise)))
+    gap -= weighted_auc(noise, outside.labels, np.ones(len(noise)))
+    assert result["average_of_both_file_groups"]["difference"] == pytest.approx(gap, abs=0.001)

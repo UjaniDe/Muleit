@@ -124,12 +124,18 @@ def evaluate(scores: np.ndarray, rows) -> dict:
     return result
 
 
-def compare(first: np.ndarray, second: np.ndarray, rows, rng: np.random.Generator) -> dict:
-    """How much better the first set of scores is, on the same accounts, with 95% intervals."""
+def compare(
+    first: np.ndarray, second: np.ndarray, rows, rng: np.random.Generator, draws: int = 500
+) -> dict:
+    """How much better the first set of scores is, on the same accounts, with 95% intervals.
+
+    When every account is on the same side of part_0396, the average AUC is just their AUC.
+    """
     size = len(rows.labels)
+    sides = [side for side in (rows.in_file, ~rows.in_file) if side.any()]
     ranked = [ranking(scores, rows.accounts) for scores in (first, second)]
     differences = {"mules_in_top_100": [], "average_of_both_file_groups": [], "pr_auc": []}
-    for draw in range(501):  # the first draw is the data as it is
+    for draw in range(draws + 1):  # the first draw is the data as it is
         counts = np.ones(size) if draw == 0 else rng.multinomial(size, np.full(size, 1 / size))
         found, areas, precisions = [], [], []
         for scores, order in zip((first, second), ranked, strict=True):
@@ -141,7 +147,7 @@ def compare(first: np.ndarray, second: np.ndarray, rows, rng: np.random.Generato
                 np.mean(
                     [
                         weighted_auc(scores[g], rows.labels[g], counts[g])
-                        for g in (rows.in_file, ~rows.in_file)
+                        for g in sides
                     ]
                 )
             )

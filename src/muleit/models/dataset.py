@@ -1,4 +1,4 @@
-"""Rows of numbers for training and validation, never for the test set.
+"""Rows of numbers for the models. `load` gives training and validation, never the test set.
 
 There are two versions of every row: one uses all transactions, the other ignores `part_0396`, the
 file added to the dataset afterwards. Being in that file predicts mules, so it is never an input.
@@ -13,7 +13,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from muleit.data import rbih
-from muleit.eval.snapshots import TRAIN, VALIDATION, load_labelled
+from muleit.eval.snapshots import TRAIN, VALIDATION, Examples, load_labelled
 from muleit.eval.splits import development_examples
 from muleit.models.features import WINDOWS, WITHOUT, ZERO_WHEN_QUIET, accounts_in
 
@@ -93,31 +93,32 @@ def fill(accounts: list[str], table: pa.Table) -> tuple[list[str], np.ndarray]:
     return with_ratios(names, np.column_stack(columns))
 
 
+def rows_for(found: Examples, day: date, folder: Path, opened: dict, in_file: set[str]) -> Rows:
+    accounts = sorted(found.labels)
+    names, values = fill(accounts, pq.read_table(folder / f"features-{day}.parquet"))
+    age = [(day - opened[account]).days for account in accounts]
+    return Rows(
+        day,
+        np.array(accounts),
+        (*names, "account_age"),
+        np.column_stack([values, age]).astype(np.float32),
+        np.array([found.labels[account] for account in accounts]),
+        np.array([account in in_file for account in accounts]),
+        found.late,
+    )
+
+
 def load(data_dir: Path, derived: Path, name: str, version: str) -> list[Rows]:
     """`train` gives one item per snapshot; `validation` gives one."""
     in_file = last_file_accounts(data_dir)
     opened = {a.account_id: a.opened for a in load_labelled(data_dir)}
-    loaded = []
+    folder = derived / VERSIONS[version]
     snapshots = TRAIN if name == "train" else (VALIDATION,)
-    for snapshot, found in zip(
-        snapshots, development_examples(data_dir, derived, name), strict=True
-    ):
-        accounts = sorted(found.labels)
-        path = derived / VERSIONS[version] / f"features-{snapshot.day}.parquet"
-        names, values = fill(accounts, pq.read_table(path))
-        age = [(snapshot.day - opened[account]).days for account in accounts]
-        loaded.append(
-            Rows(
-                snapshot.day,
-                np.array(accounts),
-                (*names, "account_age"),
-                np.column_stack([values, age]).astype(np.float32),
-                np.array([found.labels[account] for account in accounts]),
-                np.array([account in in_file for account in accounts]),
-                found.late,
-            )
-        )
-    return loaded
+    found = development_examples(data_dir, derived, name)
+    return [
+        rows_for(each, snapshot.day, folder, opened, in_file)
+        for snapshot, each in zip(snapshots, found, strict=True)
+    ]
 
 
 def balance(in_file: np.ndarray, labels: np.ndarray) -> dict[tuple[bool, int], float]:
