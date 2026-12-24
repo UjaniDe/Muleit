@@ -1,0 +1,17 @@
+# Environments and caches
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.DS_Store
+
+# Datasets never go into git (anchored so src/muleit/data/ stays tracked)
+/data/
+*.parquet
+*.csv
+*.zip
+
+# Secrets
+.env*
+kaggle.json
