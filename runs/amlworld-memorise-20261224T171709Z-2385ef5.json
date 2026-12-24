@@ -1,0 +1,41 @@
+{
+  "run_id": "amlworld-memorise-20261224T171709Z-2385ef5",
+  "commit": "2385ef57ad078dcd271b51b4a5020f3f29186cce",
+  "uncommitted_changes": false,
+  "python": "3.12.4",
+  "data_source": "IBM AMLworld HI-Small (synthetic), 1-6 September only",
+  "rules": {
+    "laundering": 32,
+    "normal": 224,
+    "steps": 400,
+    "rate": 0.002,
+    "pass_mark": 0.99
+  },
+  "by_width": {
+    "20": {
+      "steps": [
+        {
+          "step": 25,
+          "loss": 0.10116317123174667,
+          "pr_auc": 0.9552290625870228
+        },
+        {
+          "step": 50,
+          "loss": 0.0003414562961552292,
+          "pr_auc": 1.0
+        }
+      ],
+      "passed": true
+    },
+    "40": {
+      "steps": [
+        {
+          "step": 25,
+          "loss": 0.005475946702063084,
+          "pr_auc": 1.0
+        }
+      ],
+      "passed": true
+    }
+  }
+}
