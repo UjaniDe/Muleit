@@ -1,0 +1,81 @@
+{
+  "run_id": "graph-checks-20261224T110327Z-38d2a2d",
+  "commit": "38d2a2df755435cbfda4bd7d80c35c60b3485bfd",
+  "uncommitted_changes": false,
+  "python": "3.12.4",
+  "data_source": "RBIH-NFPC-Phase-2",
+  "scored_on": "training",
+  "result": {
+    "tight_group_means_at_least": 5,
+    "groups_from_the_full_history": {
+      "training_accounts": 83,
+      "ever_flagged": 71,
+      "flagged_by_the_snapshot": 17,
+      "scored_at_the_last_snapshot": 56,
+      "mules_to_find": 26,
+      "in_part_0396": 44
+    },
+    "groups_from_payments_up_to_the_last_snapshot": {
+      "training_accounts": 79,
+      "ever_flagged": 67,
+      "flagged_by_the_snapshot": 17,
+      "scored_at_the_last_snapshot": 62,
+      "mules_to_find": 24,
+      "in_part_0396": 48
+    },
+    "groups_by_date": {
+      "2022-12-31": {
+        "accounts_in_the_graph": 55617,
+        "accounts_in_tight_groups": 0,
+        "group_sizes": []
+      },
+      "2023-06-30": {
+        "accounts_in_the_graph": 97777,
+        "accounts_in_tight_groups": 0,
+        "group_sizes": []
+      },
+      "2023-12-31": {
+        "accounts_in_the_graph": 139322,
+        "accounts_in_tight_groups": 0,
+        "group_sizes": []
+      },
+      "2024-06-30": {
+        "accounts_in_the_graph": 145788,
+        "accounts_in_tight_groups": 23,
+        "group_sizes": [
+          8,
+          5,
+          5,
+          5
+        ]
+      },
+      "2024-12-31": {
+        "accounts_in_the_graph": 151829,
+        "accounts_in_tight_groups": 209,
+        "group_sizes": [
+          34,
+          33,
+          27,
+          26,
+          25,
+          24,
+          23,
+          17
+        ]
+      }
+    },
+    "mules_to_find_in_total": 757,
+    "auc_of_links_to_known_mules": {
+      "auc": 0.539,
+      "low": 0.519,
+      "high": 0.559
+    },
+    "accounts_in_the_last_graph_by_set": {
+      "no label": 60736,
+      "train": 54583,
+      "validation": 13798,
+      "test": 22714
+    },
+    "links_in_the_last_graph": 2602152
+  }
+}
