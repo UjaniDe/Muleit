@@ -1,9 +1,11 @@
 import random
 
+import pyarrow as pa
+import pyarrow.parquet as pq
 import pytest
 
 from muleit.eval.snapshots import TRAIN
-from muleit.models.shortcut import BinnedModel, auc, measure
+from muleit.models.shortcut import BinnedModel, auc, file_positions, measure
 
 
 def test_auc_at_its_extremes():
@@ -44,3 +46,16 @@ def test_a_planted_leak_is_found_and_no_leak_is_not(leaks):
     train = [people("t", 3_000) for _ in TRAIN]
     result = measure(lambda a, day: (int(a.split("_")[1]),), train, people("v", 3_000))
     assert (result["low"] > 0.5) == leaks
+
+
+def test_file_positions_notice_the_last_file(tmp_path):
+    (tmp_path / "transactions/batch-1").mkdir(parents=True)
+    for number, accounts in enumerate([["a", "a", "b"], ["c"], ["d", "b"]], 1):
+        path = tmp_path / f"transactions/batch-1/part_000{number}.parquet"
+        pq.write_table(pa.table({"account_id": accounts}), path)
+    assert file_positions(tmp_path) == {
+        "a": (0, 0, 1, 0),
+        "b": (0, 1, 2, 2),
+        "c": (1, 0, 1, 1),
+        "d": (2, 0, 1, 2),
+    }

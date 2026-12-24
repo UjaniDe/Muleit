@@ -108,10 +108,16 @@ def write(folder, name, rows):
     return path
 
 
-def test_build_joins_files_and_refuses_a_split_history(tmp_path):
-    first = write(tmp_path, "1.parquet", [r for r in HISTORY if r[0] == "a"])
-    second = write(tmp_path, "2.parquet", [r for r in HISTORY if r[0] == "b"])
-    assert build([first, second], (DAY,), tmp_path, 2) == {"2024-06-30": 2}
-    assert len(pq.read_table(tmp_path / "features-2024-06-30.parquet")) == 2
-    with pytest.raises(ValueError, match="several files"):
-        build([first, first], (DAY,), tmp_path, 2)
+def built(folder, *parts):
+    folder.mkdir()
+    paths = [write(folder, f"{n}.parquet", rows) for n, rows in enumerate(parts)]
+    build(paths, (DAY,), folder, 2)
+    return pq.read_table(folder / "features-2024-06-30.parquet").sort_by("account_id")
+
+
+def test_a_history_spread_over_files_gives_the_same_features(tmp_path):
+    expected = features(moves(HISTORY), DAY)
+    a, b = [r for r in HISTORY if r[0] == "a"], [r for r in HISTORY if r[0] == "b"]
+    assert built(tmp_path / "one", HISTORY).equals(expected)
+    assert built(tmp_path / "separate", a, b).equals(expected)
+    assert built(tmp_path / "spread", a[:1], b + a[1:3], a[3:]).equals(expected)

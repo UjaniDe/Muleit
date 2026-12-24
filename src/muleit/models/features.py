@@ -157,22 +157,74 @@ def features(moves: pa.Table, day: date) -> pa.Table:
     return result.sort_by("account_id")
 
 
-def file_features(days: tuple[date, ...], path: Path) -> list[pa.Table]:
+def accounts_in(path: Path) -> list[str]:
+    found: set[str] = set()
+    for batch in rbih.batches(path, "transactions", ["account_id"]):
+        found.update(pc.unique(batch["account_id"]).to_pylist())
+    return sorted(found)
+
+
+def rows_away_from_home(homes: pa.Table, item: tuple[int, Path]) -> pa.Table:
+    """Rows in this file for accounts whose history starts in an earlier file."""
+    index, path = item
+    away = homes.filter(pc.and_(pc.equal(homes["file"], index), pc.less(homes["home"], index)))
+    if not len(away):
+        return pa.table({})
+    names = away["account_id"].combine_chunks()
+    parts = [
+        batch.filter(pc.is_in(batch["account_id"], names))
+        for batch in rbih.batches(path, "transactions", READ)
+    ]
+    rows = pa.Table.from_batches(parts)
+    home = pc.take(away["home"].combine_chunks(), pc.index_in(rows["account_id"], names))
+    return rows.append_column("home", home).append_column("file", pa.array([index] * len(rows)))
+
+
+def no_rows_away(path: Path) -> pa.Table:
+    """An empty table with the right columns, for data where every account has one file."""
+    schema = pq.read_schema(path)
+    columns = {name: pa.array([], schema.field(name).type) for name in READ}
+    return pa.table(columns | {"home": pa.array([], pa.int64()), "file": pa.array([], pa.int64())})
+
+
+def file_features(days: tuple[date, ...], elsewhere: Path, item: tuple[int, Path]) -> list:
+    """Features for the accounts whose history starts in this file, using all of their rows."""
+    index, path = item
     moves = pa.Table.from_batches(rbih.batches(path, "transactions", READ))
+    away = pq.read_table(elsewhere)
+    not_ours = pc.unique(away.filter(pc.equal(away["file"], index))["account_id"])
+    moves = moves.filter(pc.invert(pc.is_in(moves["account_id"], not_ours)))
+    more = away.filter(pc.equal(away["home"], index)).select(READ)
+    moves = pa.concat_tables([moves, more])
     return [features(moves, day) for day in days]
 
 
 def build(paths: list[Path], days: tuple[date, ...], folder: Path, workers: int) -> dict[str, int]:
-    """Save one file of features for each day. Returns how many accounts each one has."""
+    """Save one file of features for each day. Returns how many accounts each one has.
+
+    Most accounts sit in one file, but the last file holds extra rows for thousands of accounts from
+    earlier ones. Those rows are gathered first, so that no account's history is cut short.
+    """
+    folder.mkdir(parents=True, exist_ok=True)
+    files = list(enumerate(paths))
     # Two threads each, so four workers fill the machine's eight cores without fighting.
     with ProcessPoolExecutor(workers, initializer=pa.set_cpu_count, initargs=(2,)) as pool:
-        parts = list(pool.map(partial(file_features, days), paths))
-    folder.mkdir(parents=True, exist_ok=True)
+        home: dict[str, int] = {}
+        found = []
+        for index, names in enumerate(pool.map(accounts_in, paths)):
+            found += [(name, index, home.setdefault(name, index)) for name in names]
+        columns = zip(*found, strict=True)
+        homes = pa.table(dict(zip(["account_id", "file", "home"], map(list, columns), strict=True)))
+        homes = homes.filter(pc.not_equal(homes["file"], homes["home"]))
+        away = [t for t in pool.map(partial(rows_away_from_home, homes), files) if len(t)]
+        elsewhere = folder / "rows-away-from-home.parquet"
+        pq.write_table(pa.concat_tables(away) if away else no_rows_away(paths[0]), elsewhere)
+        parts = list(pool.map(partial(file_features, days, elsewhere), files))
     sizes = {}
     for day, tables in zip(days, zip(*parts, strict=True), strict=True):
         table = pa.concat_tables(tables)
         if pc.count_distinct(table["account_id"]).as_py() != len(table):
-            raise ValueError("An account's history is spread over several files")
+            raise ValueError("An account appears twice in the features")
         pq.write_table(table, folder / f"features-{day}.parquet")
         sizes[str(day)] = len(table)
     return sizes

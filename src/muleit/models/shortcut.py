@@ -77,15 +77,19 @@ class BinnedModel:
         )
 
 
-def file_positions(data_dir: Path) -> dict[str, tuple[int, int]]:
-    """Which transaction file each account is in, and where in that file it first appears."""
-    positions = {}
+def file_positions(data_dir: Path) -> dict[str, tuple[int, int, int, int]]:
+    """Each account's first file, its place there, how many files it is in, and its last file.
+
+    The last file of the dataset was added separately, so being in it could give a mule away.
+    """
+    positions: dict[str, tuple[int, int, int, int]] = {}
     for number, path in enumerate(rbih.files(data_dir, "transactions")):
         order = []
         for batch in rbih.batches(path, "transactions", ["account_id"]):
             order += pc.unique(batch["account_id"]).to_pylist()
         for place, account in enumerate(dict.fromkeys(order)):
-            positions[account] = (number, place)
+            first, start, count, _ = positions.get(account, (number, place, 0, number))
+            positions[account] = (first, start, count + 1, number)
     return positions
 
 
@@ -107,7 +111,7 @@ def build_inputs(data_dir: Path, derived: Path) -> dict[str, dict]:
 
     def order(account: str, day: date) -> tuple:
         number = int(account.rsplit("_", 1)[1])
-        return number, row_order[account], *positions.get(account, (-1, -1))
+        return number, row_order[account], *positions.get(account, (-1, -1, 0, -1))
 
     return {
         "order": order,
