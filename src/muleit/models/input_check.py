@@ -53,6 +53,12 @@ def by_week(counts: Counter, day: date) -> list[int]:
     ]
 
 
+def by_day(counts: Counter, day: date) -> dict[str, int]:
+    """The last three weeks, so that a slow fade can be seen as well as a sudden stop."""
+    days = [day - timedelta(days=n) for n in reversed(range(21))]
+    return {f"{d} {d:%a}": counts[d] for d in days}
+
+
 def describe(accounts: list[str], table: pa.Table) -> dict:
     """Every account that was open, including those with no recent transactions."""
     names, values = fill(accounts, table)
@@ -64,6 +70,9 @@ def describe(accounts: list[str], table: pa.Table) -> dict:
             f"{days}d": {"accounts": int(q.sum()), "percent": round(100 * float(q.mean()), 2)}
             for days, q in quiet.items()
         },
+        "last_transaction_more_than_a_day_ago_percent": round(
+            100 * float((column["days_since_last"] > 1).mean()), 2
+        ),
         "missing_percent": {
             name: round(100 * float(np.isnan(found).mean()), 2) for name, found in column.items()
         },
@@ -95,14 +104,16 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--derived", type=Path, required=True)
+    parser.add_argument("--built", type=Path, help="inputs already built by an earlier check")
     parser.add_argument("--runs", type=Path, default=Path("runs"))
     args = parser.parse_args()
     data, derived = args.data.expanduser(), args.derived.expanduser()
     run = start_run("input-check")
     paths = rbih.all_transactions(data)
-    folder = derived / "input-check" / run["run_id"]
-    for version, used in zip(VERSIONS, (paths, paths[:-1]), strict=True):
-        features.build(used, (DAYS["test"],), folder / VERSIONS[version], 4)
+    folder = (args.built or derived / "input-check" / run["run_id"]).expanduser()
+    if not args.built:
+        for version, used in zip(VERSIONS, (paths, paths[:-1]), strict=True):
+            features.build(used, (DAYS["test"],), folder / VERSIONS[version], 4)
     with ProcessPoolExecutor(4, initializer=pa.set_cpu_count, initargs=(2,)) as pool:
         each = list(pool.map(per_day, paths))
 
@@ -124,6 +135,7 @@ def main() -> int:
                 "day": str(day),
                 "last_transaction": str(max(d for d in counts if d <= day)),
                 "transactions_per_week": by_week(counts, day),
+                "transactions_per_day": by_day(counts, day),
             }
         wrong = problems(
             DAYS["test"],
@@ -138,7 +150,12 @@ def main() -> int:
         "most_points_quieter": MOST_QUIETER,
         "most_points_missing": MOST_MISSING,
     }
-    record = {"data_source": "RBIH-NFPC-Phase-2", "labels_used": False, "limits": limits}
+    record = {
+        "data_source": "RBIH-NFPC-Phase-2",
+        "labels_used": False,
+        "inputs_from": folder.name,
+        "limits": limits,
+    }
     print(save_run(args.runs, run | record | {"result": result}))
     return 0
 
