@@ -1,6 +1,7 @@
 # Mule detectors on validation
 
-Written from saved runs. The test set has not been opened. Brackets are 95% intervals. Scoring is strict:
+Written from saved runs, before the test set was opened. **The [final test](mule-detector-test.md) did not
+confirm the trees' lead over logistic regression shown here.** Brackets are 95% intervals. Scoring is strict:
 a mule flagged after the window counts as a false alarm.
 
 Main comparison: `baselines-validation-20261224T103854Z-2c5bb2b`. Trees: `detectors-validation-20261224T102723Z-6a02214`.
@@ -30,7 +31,8 @@ everyone and 0.006 outside the file. Top 50 to 500 are mules found in that many 
 
 - The trees beat logistic regression on PR-AUC, but not clearly in the top 100.
 - On held-out training accounts the two were level: 0.720 for trees and 0.720 for logistic regression, on the
-  average of the AUCs inside and outside the file. So the lead on validation needs confirming.
+  average of the AUCs inside and outside the file. So the lead on validation needed confirming, and the test did
+  not confirm it.
 - The rules are better than guessing but weak. The signs they kept are in the run; all 13 candidates are in
   `src/muleit/models/rules.py`.
 

@@ -7,32 +7,40 @@ See [SPEC.md](SPEC.md) for the full specification.
 
 ## Status
 
-**M1, the mule detector, is in progress.** Rules, logistic regression and boosted trees are trained and
-compared on validation. The final test set is locked and has not been opened; the
-[test plan](docs/final-test-plan.md) is waiting for approval.
+**M1, the mule detector, is in progress.** Rules, logistic regression and boosted trees are trained, and
+the final test on the first dataset is done. Still to do in M1: a graph model on a second dataset.
 
 Built: ledger, event queue, dataset checks, detectors, links between accounts.
 Not built yet: graph neural network, simulator, hold recommendations, explanation checker, demo.
 
 ## Results
 
-Every number names its saved run ID and data source. All of it uses RBIH-NFPC-Phase-2, which is
-described as synthetic, so it says nothing yet about accuracy at a bank.
+Every number names its saved run ID and data source. All model results use RBIH-NFPC-Phase-2, which
+is described as synthetic, so they say nothing yet about accuracy at a bank.
 
-### Mules found on validation
+### Final test
 
-14,038 accounts, 156 of them mules (1.11%). Brackets are 95% intervals. One file in the dataset,
-`part_0396`, gives mules away, so results without its accounts sit beside the headline.
-Run: [`baselines-validation-20261224T103854Z-2c5bb2b`](runs/baselines-validation-20261224T103854Z-2c5bb2b.json)
+**The test did not show that the boosted trees are better than logistic regression**, so we recommend
+logistic regression, the simpler model. The deciding number was fixed in the
+[test plan](docs/final-test-plan.md) beforehand: PR-AUC, trees minus logistic regression, -0.035 (-0.082 to
++0.012).
 
-| Model | PR-AUC (guessing: 0.011) | Mules in top 100 alerts | Top 100, outside that file |
+23,465 accounts that no model had seen, 153 of them mules (0.65%). Brackets are 95% intervals. One file in
+the dataset, `part_0396`, gives mules away, so results without its accounts sit beside the headline.
+Run: [`final-test-20261224T141204Z-654c9b1`](runs/final-test-20261224T141204Z-654c9b1.json)
+
+| Model | PR-AUC (guessing: 0.0065) | Mules in top 100 alerts | Top 100, outside that file |
 |---|---|---|---|
-| Rules | 0.020 (0.016-0.027) | 3 (1-8) | 3 (1-8) |
-| Logistic regression | 0.121 (0.084-0.183) | 28 (20-38) | 15 (9-23) |
-| **Boosted trees** | 0.195 (0.136-0.268) | **31 (23-41)** | **24 (17-33)** |
+| Rules | 0.015 (0.011-0.024) | 3 (1-8) | 0 (0-4) |
+| **Logistic regression** | 0.166 (0.114-0.235) | **39 (30-49)** | 22 (15-31) |
+| Boosted trees | 0.132 (0.090-0.189) | 25 (18-34) | 25 (18-34) |
 
-The trees lead on PR-AUC, but the two trained models tied in cross-validation, so the lead is not
-confirmed. More in the [validation report](docs/reports/mule-detector-validation.md).
+Both trained models clearly beat the rules, which are our own list and not a bank's. All results are in the
+[test report](docs/reports/mule-detector-test.md).
+
+On validation the trees had looked better: 31 mules in the top 100 against 28, and a higher PR-AUC
+([validation report](docs/reports/mule-detector-validation.md),
+[`baselines-validation-20261224T103854Z-2c5bb2b`](runs/baselines-validation-20261224T103854Z-2c5bb2b.json)).
 
 ### Do links between accounts help?
 
