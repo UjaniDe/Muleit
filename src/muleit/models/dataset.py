@@ -37,6 +37,17 @@ class Rows:
         parts = {n: getattr(self, n)[chosen] for n in ("accounts", "values", "labels", "in_file")}
         return replace(self, **parts)
 
+    def adding(self, table: pa.Table, missing: dict[str, float]) -> "Rows":
+        """Add more inputs. `missing` gives the value for accounts that the table doesn't have."""
+        place = {name: i for i, name in enumerate(table["account_id"].to_pylist())}
+        found = np.array([place.get(account, -1) for account in self.accounts])
+        extra = [
+            np.where(found >= 0, table[name].to_numpy().astype(float)[found], value)
+            for name, value in missing.items()
+        ]
+        values = np.column_stack([self.values, *extra]).astype(np.float32)
+        return replace(self, names=(*self.names, *missing), values=values)
+
     def without(self, names: tuple[str, ...]) -> "Rows":
         missing = set(names) - set(self.names)
         if missing:

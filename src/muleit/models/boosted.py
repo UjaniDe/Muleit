@@ -45,7 +45,12 @@ def train(
 
 
 def held_out_scores(
-    parts: list[Rows], settings: dict, rounds: tuple[int, ...], seeds: list[int], threads: int = 0
+    parts: list[Rows],
+    settings: dict,
+    rounds: tuple[int, ...],
+    seeds: list[int],
+    threads: int = 0,
+    groups: dict[str, str] | None = None,
 ) -> dict[int, np.ndarray]:
     """For each number of rounds, scores for the last snapshot.
 
@@ -53,7 +58,7 @@ def held_out_scores(
     """
     last = parts[-1]
     scores = {number: np.zeros(len(last.labels)) for number in rounds}
-    where = [fold(rows.accounts) for rows in parts]
+    where = [fold(rows.accounts, groups) for rows in parts]
     for part in range(FOLDS):
         kept = [rows.only(w != part) for rows, w in zip(parts, where, strict=True)]
         chosen = where[-1] == part
@@ -66,11 +71,14 @@ def held_out_scores(
     return scores
 
 
-def tune(parts: list[Rows], seed: int, threads: int = 0) -> list[dict]:
+def tune(
+    parts: list[Rows], seed: int, threads: int = 0, groups: dict[str, str] | None = None
+) -> list[dict]:
     """The held-out score of every setting, best first."""
     tried = []
     for setting in SETTINGS:
-        for rounds, scores in held_out_scores(parts, setting, ROUNDS, [seed], threads).items():
+        found = held_out_scores(parts, setting, ROUNDS, [seed], threads, groups)
+        for rounds, scores in found.items():
             tried.append({**setting, "rounds": rounds, "score": group_score(scores, parts[-1])})
     return sorted(tried, key=lambda t: -t["score"])
 

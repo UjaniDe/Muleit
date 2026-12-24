@@ -85,8 +85,12 @@ def at_least(pairs: pa.Table, number: int) -> pa.Table:
     return pairs.filter(pc.greater_equal(pairs["counterparty_count"], number))
 
 
-def possible_rings(pairs: pa.Table, rng: random.Random) -> tuple[dict[str, str], dict]:
-    """A group name for every account, and the evidence for where the line was drawn."""
+def tight_links(pairs: pa.Table, rng: random.Random) -> tuple[pa.Array, pa.Table, dict]:
+    """Pairs of accounts that share more counterparties than chance explains.
+
+    Returns the account names, the pairs as positions in those names, and the evidence for where
+    the line was drawn.
+    """
     kept = without_hubs(pairs)
     names = pc.unique(pairs["account_id"]).sort()
     accounts = pc.index_in(kept["account_id"], names).combine_chunks()
@@ -106,7 +110,11 @@ def possible_rings(pairs: pa.Table, rng: random.Random) -> tuple[dict[str, str],
         if threshold is None and found and expected <= MAX_BY_CHANCE * found:
             threshold = number
     links = at_least(real, threshold) if threshold else real.slice(0, 0)
+    return names, links, {"shared_counterparties_needed": threshold, "evidence": evidence}
 
+
+def grouped(names: pa.Array, links: pa.Table) -> dict[str, str]:
+    """A group name for every account. Accounts joined by any chain of links share a group."""
     parent = list(range(len(names)))
 
     def root(node: int) -> int:
@@ -118,11 +126,16 @@ def possible_rings(pairs: pa.Table, rng: random.Random) -> tuple[dict[str, str],
     for a, b in zip(links["a"].to_pylist(), links["b"].to_pylist(), strict=True):
         parent[max(root(a), root(b))] = min(root(a), root(b))
     names = names.to_pylist()
-    groups = {name: names[root(node)] for node, name in enumerate(names)}
+    return {name: names[root(node)] for node, name in enumerate(names)}
+
+
+def possible_rings(pairs: pa.Table, rng: random.Random) -> tuple[dict[str, str], dict]:
+    """A group name for every account, and the evidence for where the line was drawn."""
+    names, links, report = tight_links(pairs, rng)
+    groups = grouped(names, links)
     sizes = Counter(Counter(groups.values()).values())
     return groups, {
-        "shared_counterparties_needed": threshold,
-        "evidence": evidence,
+        **report,
         "group_sizes": {str(size): n for size, n in sorted(sizes.items())},
     }
 

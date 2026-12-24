@@ -59,6 +59,7 @@ SIGNS: dict[str, Callable] = {
     "payments at night": plain("night_share_{days}d"),
     "cash withdrawals": plain("cash_out_share_{days}d"),
     "account gone quiet": plain("days_since_last"),
+    "in a tight group": plain("group_size"),  # only when neighbour features are given
 }
 
 SETTINGS = tuple(
@@ -89,8 +90,13 @@ class Rules:
     def fit(cls, parts: list[Rows], days: int, levels: tuple[float, ...], most: int) -> "Rules":
         """Add the most helpful sign, one at a time, until none helps or there are `most`."""
         rows = parts[-1]  # the latest period, which has most of the mules
+        signs = {
+            name: sign
+            for name, sign in SIGNS.items()
+            if name != "in a tight group" or "group_size" in rows.names
+        }
         limits, points = {}, {}
-        for name, sign in SIGNS.items():
+        for name, sign in signs.items():
             strength = sign(rows, days)
             limits[name] = tuple(float(v) for v in np.nanquantile(strength, levels))
             points[name] = cls._points(strength, limits[name])
@@ -98,7 +104,7 @@ class Rules:
         total, best = np.zeros(len(rows.labels)), 0.5
         while len(kept) < most:
             tried = {
-                name: usefulness(total + points[name], rows) for name in SIGNS if name not in kept
+                name: usefulness(total + points[name], rows) for name in signs if name not in kept
             }
             name = max(tried, key=tried.get, default=None)
             if name is None or tried[name] <= best + 0.001:
