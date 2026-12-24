@@ -1,0 +1,35 @@
+{
+  "run_id": "counterparty-check-20261224T100410Z-15b46ed",
+  "commit": "15b46ed3b34e7d9097f976fda0a9ee118ca4a4da",
+  "uncommitted_changes": false,
+  "python": "3.12.4",
+  "data_source": "RBIH-NFPC-Phase-2",
+  "result": {
+    "files": 396,
+    "rows": 397875323,
+    "missing": 0,
+    "distinct_values": 140957,
+    "shapes_of_distinct_values": {
+      "A_9x6": 138386,
+      "A_A_9x5": 1514,
+      "A_A_9x4": 1000,
+      "A_A9x4_9x3": 56,
+      "(groups under 10)": "<10"
+    },
+    "looks_personal": {
+      "phone number": 0,
+      "UPI ID or email": 0,
+      "contains a space, like a name": 0,
+      "letters only, like a name": 0,
+      "PAN": 0
+    },
+    "matches_account_id": {
+      "distinct_values_matching": 27446,
+      "distinct_match_percent": 19.47,
+      "transactions_matching": 31006,
+      "transaction_match_percent": 0.01,
+      "digits_only_match_percent": 77.5,
+      "digits_only_by_chance_percent": 77.51
+    }
+  }
+}

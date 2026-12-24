@@ -32,8 +32,14 @@ uvx kaggle datasets download abhyudayrbih/rbih-nfpc-phase-2 \
 | `customer_account_linkage.parquet` | Links accounts to customers |
 | `transactions_additional/` | IP addresses, locations |
 
-**Checked before use:** `counterparty_id`. A sample of 20 files held only coded values, with no phone
-numbers, UPI IDs or names (run `counterparty-check-20261224T082753Z-b126f54`).
+**Checked before use:** `counterparty_id`. All 396 files hold only coded values, with no phone numbers,
+UPI IDs or names (run `counterparty-check-20261224T100410Z-15b46ed`).
+
+**Account-to-account payments are very rare.** 0.01% of transactions name another account as the
+counterparty (same run). All of them are in the last file, `part_0396`.
+
+**The last file is different.** Most of the accounts in it also have history in other files, so one
+file does not always hold an account's whole history.
 
 **Not read**
 

@@ -55,7 +55,7 @@ COLUMNS: dict[str, dict[str, Use]] = {
         "channel": Use.CANDIDATE,
         "amount": Use.CANDIDATE,
         "txn_type": Use.CANDIDATE,
-        # Checked first: coded values only (run counterparty-check-20261224T082753Z-b126f54).
+        # Checked first: coded values only (run counterparty-check-20261224T100410Z-15b46ed).
         "counterparty_id": Use.ID,
     },
 }
