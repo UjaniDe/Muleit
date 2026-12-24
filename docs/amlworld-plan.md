@@ -1,11 +1,12 @@
 # Plan: the graph model on AMLworld
 
-Status: step 3 approved and running
+Status: step 3 done, waiting for approval of step 4
 
 Approved on 24 December 2026: the M1 gate wording and step 1. Later steps need approval one at a time.
-The rules below were committed in `a51edf8`, before anything was downloaded. Since then only step 1's
-and step 2's results have been added, and no rule has changed. PyTorch isn't installed, and only small checking
-models have been trained. Our own figures name their run; the rest are published by others, with a source, or marked as estimates.
+The rules below were committed in `a51edf8`, before anything was downloaded. Since then the results
+of each step have been added. Details the rules left open, such as the tree settings and the sampler's
+choice of payments, were each fixed before the results they affect. PyTorch isn't installed, and
+the graph network isn't built. Our own figures name their run; the rest are published by others, with a source, or marked as estimates.
 
 ## The question
 
@@ -481,7 +482,8 @@ instead of being built up from GraphSAGE (section 5).
 
 1. Download the one file and run check A. No labels. **Done.**
 2. Split, lock the test days, run check B on training days. **Done. You decide on flagged columns.**
-3. Models 1-3 on validation.
+3. Models 1-3 on validation. **Done.** The model to beat is boosted trees with link features: PR-AUC 0.545
+   (0.461 to 0.619) on validation, run `amlworld-simple-20261224T153556Z-da66881`. See `docs/reports/amlworld-validation.md`.
 4. Install PyTorch 2.15 and PyTorch Geometric. Build the network, test that it can't see later payments,
    and time a short run.
 5. Train with real and shuffled links. Report validation.

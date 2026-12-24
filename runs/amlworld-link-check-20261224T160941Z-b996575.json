@@ -1,0 +1,103 @@
+{
+  "run_id": "amlworld-link-check-20261224T160941Z-b996575",
+  "commit": "b9965757c0110218dfbbc5dd9e5849c9347cb8eb",
+  "uncommitted_changes": true,
+  "python": "3.12.4",
+  "data_source": "IBM AMLworld HI-Small (synthetic), 1-6 September only",
+  "seed": 20261224,
+  "by_hand": {
+    "payments_checked": 530,
+    "with_earlier_links": 446,
+    "differences": 0
+  },
+  "percent_with_at_most_15_earlier_payments": {
+    "sender_sent": 60.6,
+    "sender_received": 86.6,
+    "receiver_sent": 90.0,
+    "receiver_received": 88.7,
+    "all four": 54.7
+  },
+  "what_matters": {
+    "chance": 0.0010386228814218146,
+    "all_inputs": 0.178185697253537,
+    "payment_only": 0.05590185171575777,
+    "without": {
+      "ACH counts": 0.3275989993421174,
+      "time since last payment": 0.33118187794195625,
+      "two steps away": 0.3033771809450598,
+      "amounts": 0.33876517095982633,
+      "counts and partners": 0.3746167140952357,
+      "the pair": 0.11732853161711641
+    },
+    "payment_and_only": {
+      "ACH counts": 0.15429911742629113,
+      "time since last payment": 0.1473622802122693,
+      "two steps away": 0.12498954594540677,
+      "amounts": 0.14092998370741397,
+      "counts and partners": 0.2020607316066041,
+      "the pair": 0.20797817436623517
+    },
+    "percent_of_gain": {
+      "sender_ach_received": 12.7,
+      "payment_type": 9.8,
+      "since_pair": 9.4,
+      "sender_partners_paid": 6.8,
+      "receiver_since_received": 6.4,
+      "receiver_payers_sent": 5.1,
+      "amount_received": 5.0,
+      "receiver_received": 4.2,
+      "sender_received": 3.3,
+      "receiver_mean_received": 2.6,
+      "sender_since_received": 2.6,
+      "sender_mean_received": 2.4
+    },
+    "groups": {
+      "ACH counts": [
+        "sender_ach_sent",
+        "sender_ach_received",
+        "receiver_ach_sent",
+        "receiver_ach_received"
+      ],
+      "time since last payment": [
+        "sender_since_sent",
+        "sender_since_received",
+        "receiver_since_sent",
+        "receiver_since_received",
+        "since_pair"
+      ],
+      "two steps away": [
+        "sender_payers_sent",
+        "sender_payers_received",
+        "sender_payees_received",
+        "receiver_payers_sent",
+        "receiver_payers_received",
+        "receiver_payees_received"
+      ],
+      "amounts": [
+        "sender_mean_sent",
+        "sender_mean_received",
+        "receiver_mean_sent",
+        "receiver_mean_received",
+        "money_in_24h_over_amount"
+      ],
+      "counts and partners": [
+        "sender_sent",
+        "sender_received",
+        "sender_sent_24h",
+        "sender_received_24h",
+        "sender_partners_paid",
+        "sender_partners_paying",
+        "receiver_sent",
+        "receiver_received",
+        "receiver_sent_24h",
+        "receiver_received_24h",
+        "receiver_partners_paid",
+        "receiver_partners_paying"
+      ],
+      "the pair": [
+        "pair_before",
+        "pair_returned"
+      ]
+    }
+  }
+}

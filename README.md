@@ -8,14 +8,16 @@ See [SPEC.md](SPEC.md) for the full specification.
 ## Status
 
 **M1, the mule detector, is in progress.** Rules, logistic regression and boosted trees are trained, and
-the final test on the first dataset is done. Still to do in M1: a graph model on a second dataset.
+the final test on the first dataset is done. On a second dataset, IBM's synthetic AMLworld, three simpler
+models are trained and scored on [validation only](docs/reports/amlworld-validation.md). Still to do in M1: a
+graph network to compare with them.
 
 Built: ledger, event queue, dataset checks, detectors, links between accounts.
 Not built yet: graph neural network, simulator, hold recommendations, explanation checker, demo.
 
 ## Results
 
-Every number names its saved run ID and data source. All model results use RBIH-NFPC-Phase-2, which
+Every number names its saved run ID and data source. All model results below use RBIH-NFPC-Phase-2, which
 is described as synthetic, so they say nothing yet about accuracy at a bank.
 
 ### Final test

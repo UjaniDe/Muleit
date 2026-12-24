@@ -1,0 +1,17 @@
+{
+  "model": "boosted trees with links",
+  "run_id": "amlworld-simple-20261224T153556Z-da66881",
+  "settings": {
+    "max_depth": 8,
+    "eta": 0.05
+  },
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "file": "boosted-trees-with-links.joblib",
+  "sha256": "dbcb24d8796ad1711fca30f0a057a7663bad6e9dd644405988fbef008a3ff860"
+}
