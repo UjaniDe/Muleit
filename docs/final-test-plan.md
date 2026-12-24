@@ -27,8 +27,8 @@ was compared with the same weekday in the four weeks before 16 June, for everyon
 June's totals, but before we ran it on the earlier snapshots, which all pass.
 
 **No test label or score had been seen** when this was changed. The test set has never been opened, so
-`locked/` holds no log of an opening. Only two things about its labels are known, and both were known
-before: how many mules it has, and how many were flagged late.
+`locked/` holds no log of an opening. All we know about its labels is the counts shown before it was
+locked, such as 153 mules and 34 flagged late (`detection-split-20261224T100615Z-ba3f16a`).
 
 **The cost.** The last week before the test date is not used. A bank with a week's delay in its data
 would be in the same position. Account age and days since the last payment are counted to 23 June.
@@ -36,9 +36,8 @@ would be in the same position. Account age and days since the last payment are c
 ## The question
 
 At 30 June 2025, using payments up to 23 June, which accounts will be flagged as mules in the next six
-months? The test set has
-23,465 scored accounts and 153 mules, 0.65% (`detection-split-20261224T100615Z-ba3f16a`). None was
-used in training, tuning or validation.
+months? The test set has 23,465 scored accounts and 153 mules, 0.65%
+(`detection-split-20261224T100615Z-ba3f16a`). None was used in training, tuning or validation.
 
 ## The models, frozen
 
@@ -160,10 +159,11 @@ The usual warning applies.
 | Outside the file | +0.031 (-0.026 to +0.101) | +0.023 (-0.028 to +0.081) |
 
 24 validation accounts opened during the gap, so they are scored with an age of 0 and no payments. No
-account in the test set opened between 24 and 30 June.
+account at all opened between 24 and 30 June 2025 (`input-check-20261224T140525Z-96e240a`).
 
-**The real command.** `open` was run, before the gap was added, on validation dressed up as the test set,
-with a temporary lock and log. It logged the opening and refused a second one. That check was thrown away.
+**The real command.** `open` was run, with the gap, on validation dressed up as the test set, with a
+temporary lock and log. It gave the same result, logged the opening and refused a second one. That
+check was thrown away.
 
 **The real inputs.** Built for 23 June 2025 without labels, they pass the check that the 30 June ones
 failed (`input-check-20261224T140525Z-96e240a`).
