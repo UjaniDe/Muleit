@@ -37,7 +37,9 @@ def together(groupings: list[dict[str, str]]) -> dict[str, str]:
     return {account: root(account) for account in accounts}
 
 
-def held_out(parts: list[Rows], fit: Callable, groups: dict[str, str] | None = None) -> np.ndarray:
+def held_out(
+    parts: list[Rows], fit: Callable, groups: dict[str, str] | None = None
+) -> np.ndarray:
     """Scores for the last snapshot, each from a model that never saw that account.
 
     `fit` takes the training rows and returns something with a `score` method.
@@ -61,6 +63,8 @@ def tune(
     """The held-out score of every setting, best first."""
     tried = []
     for setting in settings:
-        scores = held_out(parts, lambda kept, setting=setting: model.fit(kept, **setting), groups)
+        scores = held_out(
+            parts, lambda kept, setting=setting: model.fit(kept, **setting), groups
+        )
         tried.append({**setting, "score": group_score(scores, parts[-1])})
     return sorted(tried, key=lambda t: -t["score"])

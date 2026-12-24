@@ -51,21 +51,25 @@ less than 5 GB free, the step stops and I ask you. The download code enforces th
 The sampler `pyg-lib` 0.10.0 has a Mac version for PyTorch 2.15, but not for 2.16. So we pin 2.15 and
 try it on a ten-payment example first.
 
-**Training time: my guess was 10 to 25 hours in total. It was far too low, see the timing below.** This
-is higher than my first guess of 5 to 13, because the stronger design does more work for each payment.
+**Training time: my guess was 10 to 25 hours in total. The timing below replaces it.** The guess
+was higher than my first guess of 5 to 13, because the stronger design does more work for each payment.
 
 - The authors' simpler network took 12,510 seconds on an RTX 3090 GPU just to read links both ways.
   Copying that setup here would take days, so we don't.
 - We sample 15 and 10 neighbours, not 100 and 100. We train on every laundering payment and 100 ordinary
   payments for each one.
-- That is 16 runs: 6 settings, 5 seeds with real links and 5 with shuffled links.
-- **Timed on 24 December 2026: 83 to 665 hours for step 5, far over the limit.** Run `amlworld-timing-20261224T170302Z-113b476`.
-  One batch takes 1.4 seconds at width 20 and 3.3 at width 40, and reads about 95,000 links. The low figure is 4
-  passes for every training run, the high one 20. The Mac's graphics chip was slower: 127 to 969 hours, run
-  `amlworld-timing-20261224T170401Z-113b476`. An earlier attempt stopped at the disk limit and saved nothing.
-- **Proposed, not decided:** each pass uses all 2,530 laundering payments and 100,000 normal ones, drawn fresh each
-  time and weighted back to their real share. From the same timings, that is about 6 to 33 hours. The network would
-  see fewer normal payments than the trees did, and the report would say so.
+- That is 15 runs: 6 settings, 4 more seeds with real links and 5 with shuffled links. The best setting's own run
+  counts as the first seed, as it did for the trees.
+- **Timed on 24 December 2026: 9 to 52 hours for step 5, over the limit.** Run `amlworld-timing-20261224T170624Z-bbbba35`.
+  A pass is 255,530 payments, about 250 batches. One batch takes 1.3 seconds at width 20 and 2.4 at width 40, and
+  reads about 95,000 links. The low figure is 4 passes for every training run, the high one 20.
+- The Mac's graphics chip took longer for each batch, run `amlworld-timing-20261224T170401Z-113b476`.
+- **A mistake, corrected:** that run and `amlworld-timing-20261224T170302Z-113b476` forecast far more hours, because my script used all 2.77 million
+  payments in each pass and ignored the limit above. Their batch times are right, their totals are not.
+- **Proposed, not decided:** 40 normal payments for each laundering one instead of 100. From the same timings, that
+  is about 5 to 25 hours.
+- **Proposed, not decided:** the normal payments are drawn fresh for each pass and weighted back to their real share,
+  so the rule that laundering counts 7 times means the same in every model.
 - We time one short run before any validation result exists. **If the forecast is over 12 hours, I stop
   and ask you.** Any change to make it faster, such as fewer neighbours, is made then or not at all, and
   applies to real and shuffled links alike.
