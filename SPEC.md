@@ -155,7 +155,7 @@ Never report accuracy for mule detection. With mules this rare, "nobody is a mul
 
 ### Graph detector
 
-PyTorch Geometric, on a graph with time-stamped directed payments. Start with GraphSAGE. Add reverse edges and edge features. Then try attention. Keep only what improves validation results. Calibrate the scores, because the policy uses them as probabilities.
+PyTorch Geometric, on a graph with time-stamped directed payments. One published design, Multi-PNA with edge updates, reads links both ways and is fixed before any result: see `docs/amlworld-plan.md`. Nothing is added after seeing validation results. Calibrate the scores, because the policy uses them as probabilities.
 
 ### Hold policy
 
@@ -244,7 +244,8 @@ For the "later" features. Kept in a versioned config file, never hard-coded: pro
 - Report mean and 95% interval over at least 5 training seeds, using the same scenarios for every method.
 - Give the rules and XGBoost a fair tuning budget too.
 - Train a "shortcut" model on account ID, creation order and timestamp alone. If it does well, the data leaks. Fix that first.
-- Test the graph model on RBIH, for groups sharing counterparties, and on IBM AMLworld, for account-to-account payments. A 2026 audit reports an undocumented time artefact in AMLworld's HI-Small set, so check for it first.
+- Test the graph network on IBM AMLworld, for account-to-account payments. On RBIH, compare link features with shuffled links instead: real links did no better there, so no graph network is trained on it.
+- AMLworld's HI-Small set has a time artefact: after 10 September 2022 most payments are laundering. Kaggle's page mentions it and a 2026 audit measured it. Those days are left out.
 - Test on TransXion second, as well as our own simulator. Check each licence before use.
 - Label every result with its data source. Simulated results say nothing about real-world accuracy.
 

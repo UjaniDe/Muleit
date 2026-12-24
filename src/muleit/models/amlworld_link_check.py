@@ -136,6 +136,15 @@ def compare(table: pa.Table, payments: inputs.Payments, places: np.ndarray) -> d
     return {"payments_checked": checked, "with_earlier_links": with_past, "differences": 0}
 
 
+def fits_in(payments: inputs.Payments, size: int = 15) -> dict[str, float]:
+    """How often the network's first step would see an account's whole past. Uses no labels."""
+    links = inputs.links(payments)
+    names = [f"{end}_{way}" for end in ("sender", "receiver") for way in ("sent", "received")]
+    whole = {name: links[name] <= size for name in names}
+    whole["all four"] = np.logical_and.reduce(list(whole.values()))
+    return {name: round(100 * float(found.mean()), 1) for name, found in whole.items()}
+
+
 def group_of(name: str) -> str:
     return next(group for group, marks in GROUPS.items() if any(m in name for m in marks))
 
@@ -188,6 +197,7 @@ def main() -> int:
         "data_source": "IBM AMLworld HI-Small (synthetic), 1-6 September only",
         "seed": args.seed,
         "by_hand": compare(split.payments(folder, "train"), payments, places),
+        "percent_with_at_most_15_earlier_payments": fits_in(payments),
         "what_matters": matter(payments, labels),
     }
     print(save_run(args.runs, run | record).read_text())

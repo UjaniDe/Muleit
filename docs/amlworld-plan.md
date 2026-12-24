@@ -301,6 +301,50 @@ claim gains over it; I haven't checked those on HI-Small under the same split.
 **Port numbers follow the same time rule.** A partner's number is one more than the number of different
 partners first seen in earlier minutes. Partners first seen in the same minute share a number.
 
+#### Which earlier payments it samples, fixed now
+
+**The most recent ones,** in both directions and at both steps: for each account, the last 15 payments in and
+the last 15 out, then 10 and 10 for each account one step away (`temporal_strategy="last"`).
+
+- **Why:** money being laundered usually moves on quickly, so the latest payments are the ones most likely to
+  belong to the same scheme. It also gives the same sample every time, so a score can be repeated.
+- **Rejected:** a random sample of all earlier payments, as the authors do. It would show more of a busy
+  account's past, but most of it would be old, and scores would change from one run to the next.
+- **The cost:** for a very busy account, 15 payments may cover only a few minutes. The boosted trees with link
+  features see totals over the whole history, so they have an advantage there. We don't add those totals to the
+  network, because the design is fixed.
+- When the cut-off falls inside a minute, which payments are kept depends on the seeded random order, never
+  on the file's order.
+
+#### PyTorch Geometric's time rule is not ours
+
+Checked in the source of `pyg-lib` 0.10.0 (`neighbor_kernel.cpp`) and PyTorch Geometric 2.8.1, without installing
+them. **The sampler keeps neighbours with an equal time.** It uses `upper_bound`, and one help text says
+"earlier or equal". Left alone, a payment could see others in its own minute, and itself.
+
+| Rule | How it is enforced |
+|---|---|
+| Strictly earlier minutes | Times are whole minutes, and the sampler is asked for payments up to **one minute before** the payment being scored. "Equal or earlier" than that is strictly earlier than the payment |
+| The same at the second step | The sampler compares both steps with the time of the payment being scored, so the shift covers both. A second-step payment may be later than the first-step one it hangs from, but never as late as the scored payment |
+| Never its own neighbour | Follows from the first rule, but is tested separately by payment number |
+| One copy of each account | With time rules on, the sampler builds separate samples for the sender and the receiver, so an account in both appears twice and a loop looks broken. We merge copies within each scored payment, drop repeated payments, and mark ego IDs after merging |
+
+**A second guard:** after every batch, the code checks that all sampled payments are earlier than the one being
+scored, and stops if any isn't.
+
+**Tests, all through the real sampler and not a stand-in.** They are the first thing written in step 4, and must
+pass before any training:
+
+- `test_the_sampler_keeps_equal_times_unless_shifted`: shows the problem is real, and warns us if a new version
+  changes it.
+- `test_no_same_minute_payment_one_step_away` and `test_no_same_minute_payment_two_steps_away`, in both directions.
+- `test_a_payment_is_never_its_own_neighbour`, including when an identical payment is made in the same minute.
+- `test_changing_a_later_payment_changes_no_sample`.
+- `test_the_sampler_takes_the_most_recent_payments`.
+- `test_an_account_reached_from_both_ends_is_one_node`.
+
+If any can't be made to pass with this sampler, I stop and ask you before writing our own.
+
 **Nothing is added, removed or swapped after a validation result is seen.** If it does badly, that is the
 result. A bug may be fixed only if a failing test shows it, and the report must say so.
 
@@ -429,11 +473,9 @@ Approved and applied to SPEC.md.
 because real links did no better than shuffled ones there. The new wording rewards an honest answer, not a
 winning one.
 
-**Not applied yet**, because you approved only the gate wording. Three other lines in SPEC no longer match:
-
-- Section 7 calls the last-days problem undocumented, but Kaggle's page mentions it.
-- Section 7 still says to test the graph model on RBIH.
-- Section 5 says to start with GraphSAGE and keep whatever improves validation. This plan fixes one design.
+Three other lines in SPEC were out of date and have been corrected: Kaggle's page does mention the last-days
+problem (section 7), the graph network isn't tested on RBIH (section 7), and its design is fixed in this plan
+instead of being built up from GraphSAGE (section 5).
 
 ## 8. Steps, stopping after each
 
