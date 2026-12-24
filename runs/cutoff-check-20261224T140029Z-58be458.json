@@ -1,0 +1,1097 @@
+{
+  "run_id": "cutoff-check-20261224T140029Z-58be458",
+  "commit": "58be4584946eb1789fce9a935abbc72b3ba8a9b2",
+  "uncommitted_changes": false,
+  "python": "3.12.4",
+  "data_source": "RBIH-NFPC-Phase-2",
+  "labels_used": false,
+  "weeks_compared": 26,
+  "lowest_ordinary_ratio_monday_to_sunday": {
+    "everyone": {
+      "payments": [
+        0.885,
+        0.885,
+        0.862,
+        0.874,
+        0.836,
+        0.849,
+        0.702
+      ],
+      "active": [
+        0.917,
+        0.92,
+        0.898,
+        0.906,
+        0.873,
+        0.882,
+        0.73
+      ]
+    },
+    "outside the file": {
+      "payments": [
+        0.887,
+        0.886,
+        0.862,
+        0.874,
+        0.837,
+        0.856,
+        0.721
+      ],
+      "active": [
+        0.92,
+        0.92,
+        0.9,
+        0.91,
+        0.874,
+        0.89,
+        0.746
+      ]
+    }
+  },
+  "result": {
+    "2022-12-31": {
+      "days": {
+        "2022-12-17 Sat": {
+          "payments, everyone": 1.023,
+          "active, everyone": 1.018,
+          "payments, outside the file": 1.025,
+          "active, outside the file": 1.017,
+          "normal": true
+        },
+        "2022-12-18 Sun": {
+          "payments, everyone": 1.023,
+          "active, everyone": 1.01,
+          "payments, outside the file": 1.023,
+          "active, outside the file": 1.01,
+          "normal": true
+        },
+        "2022-12-19 Mon": {
+          "payments, everyone": 0.913,
+          "active, everyone": 0.94,
+          "payments, outside the file": 0.913,
+          "active, outside the file": 0.94,
+          "normal": true
+        },
+        "2022-12-20 Tue": {
+          "payments, everyone": 1.018,
+          "active, everyone": 1.013,
+          "payments, outside the file": 1.019,
+          "active, outside the file": 1.014,
+          "normal": true
+        },
+        "2022-12-21 Wed": {
+          "payments, everyone": 1.014,
+          "active, everyone": 1.01,
+          "payments, outside the file": 1.015,
+          "active, outside the file": 1.011,
+          "normal": true
+        },
+        "2022-12-22 Thu": {
+          "payments, everyone": 1.025,
+          "active, everyone": 1.016,
+          "payments, outside the file": 1.026,
+          "active, outside the file": 1.016,
+          "normal": true
+        },
+        "2022-12-23 Fri": {
+          "payments, everyone": 1.022,
+          "active, everyone": 1.021,
+          "payments, outside the file": 1.023,
+          "active, outside the file": 1.021,
+          "normal": true
+        },
+        "2022-12-24 Sat": {
+          "payments, everyone": 1.029,
+          "active, everyone": 1.017,
+          "payments, outside the file": 1.031,
+          "active, outside the file": 1.017,
+          "normal": true
+        },
+        "2022-12-25 Sun": {
+          "payments, everyone": 1.025,
+          "active, everyone": 1.02,
+          "payments, outside the file": 1.025,
+          "active, outside the file": 1.021,
+          "normal": true
+        },
+        "2022-12-26 Mon": {
+          "payments, everyone": 0.927,
+          "active, everyone": 0.95,
+          "payments, outside the file": 0.927,
+          "active, outside the file": 0.95,
+          "normal": true
+        },
+        "2022-12-27 Tue": {
+          "payments, everyone": 1.029,
+          "active, everyone": 1.019,
+          "payments, outside the file": 1.031,
+          "active, outside the file": 1.019,
+          "normal": true
+        },
+        "2022-12-28 Wed": {
+          "payments, everyone": 1.582,
+          "active, everyone": 1.419,
+          "payments, outside the file": 1.584,
+          "active, outside the file": 1.42,
+          "normal": true
+        },
+        "2022-12-29 Thu": {
+          "payments, everyone": 1.028,
+          "active, everyone": 1.021,
+          "payments, outside the file": 1.029,
+          "active, outside the file": 1.022,
+          "normal": true
+        },
+        "2022-12-30 Fri": {
+          "payments, everyone": 1.026,
+          "active, everyone": 1.019,
+          "payments, outside the file": 1.025,
+          "active, outside the file": 1.019,
+          "normal": true
+        },
+        "2022-12-31 Sat": {
+          "payments, everyone": 1.039,
+          "active, everyone": 1.023,
+          "payments, outside the file": 1.04,
+          "active, outside the file": 1.023,
+          "normal": true
+        }
+      },
+      "last_normal_day": "2022-12-31",
+      "last_week_share_of_normal": 1.172,
+      "passes": true,
+      "outside the file": {
+        "steady_accounts": 14538,
+        "percent_active": {
+          "2022-12-22": 96.4,
+          "2022-12-23": 92.7,
+          "2022-12-24": 94.5,
+          "2022-12-25": 69.0,
+          "2022-12-26": 95.3,
+          "2022-12-27": 94.8,
+          "2022-12-28": 99.9,
+          "2022-12-29": 93.4,
+          "2022-12-30": 87.7,
+          "2022-12-31": 90.7
+        },
+        "percent_with_last_payment_on": {
+          "2022-12-22": 0.0,
+          "2022-12-23": 0.0,
+          "2022-12-24": 0.0,
+          "2022-12-25": 0.0,
+          "2022-12-26": 0.0,
+          "2022-12-27": 0.0,
+          "2022-12-28": 0.3,
+          "2022-12-29": 1.6,
+          "2022-12-30": 7.3,
+          "2022-12-31": 90.7
+        },
+        "percent_of_silent_accounts_back_next_day": {
+          "2022-12-26": 87.0,
+          "2022-12-27": 99.2
+        }
+      },
+      "in the file": {
+        "steady_accounts": 1080,
+        "percent_active": {
+          "2022-12-22": 95.8,
+          "2022-12-23": 92.8,
+          "2022-12-24": 93.0,
+          "2022-12-25": 69.8,
+          "2022-12-26": 95.6,
+          "2022-12-27": 94.0,
+          "2022-12-28": 100.0,
+          "2022-12-29": 92.5,
+          "2022-12-30": 89.5,
+          "2022-12-31": 89.4
+        },
+        "percent_with_last_payment_on": {
+          "2022-12-22": 0.0,
+          "2022-12-23": 0.0,
+          "2022-12-24": 0.0,
+          "2022-12-25": 0.0,
+          "2022-12-26": 0.0,
+          "2022-12-27": 0.0,
+          "2022-12-28": 0.3,
+          "2022-12-29": 1.4,
+          "2022-12-30": 9.0,
+          "2022-12-31": 89.4
+        },
+        "percent_of_silent_accounts_back_next_day": {
+          "2022-12-26": 89.4,
+          "2022-12-27": 100.0
+        }
+      }
+    },
+    "2023-06-30": {
+      "days": {
+        "2023-06-16 Fri": {
+          "payments, everyone": 1.071,
+          "active, everyone": 1.052,
+          "payments, outside the file": 1.071,
+          "active, outside the file": 1.052,
+          "normal": true
+        },
+        "2023-06-17 Sat": {
+          "payments, everyone": 1.068,
+          "active, everyone": 1.05,
+          "payments, outside the file": 1.068,
+          "active, outside the file": 1.05,
+          "normal": true
+        },
+        "2023-06-18 Sun": {
+          "payments, everyone": 0.863,
+          "active, everyone": 0.872,
+          "payments, outside the file": 0.863,
+          "active, outside the file": 0.872,
+          "normal": true
+        },
+        "2023-06-19 Mon": {
+          "payments, everyone": 1.067,
+          "active, everyone": 1.05,
+          "payments, outside the file": 1.067,
+          "active, outside the file": 1.049,
+          "normal": true
+        },
+        "2023-06-20 Tue": {
+          "payments, everyone": 1.07,
+          "active, everyone": 1.051,
+          "payments, outside the file": 1.071,
+          "active, outside the file": 1.051,
+          "normal": true
+        },
+        "2023-06-21 Wed": {
+          "payments, everyone": 1.069,
+          "active, everyone": 1.052,
+          "payments, outside the file": 1.069,
+          "active, outside the file": 1.052,
+          "normal": true
+        },
+        "2023-06-22 Thu": {
+          "payments, everyone": 1.067,
+          "active, everyone": 1.05,
+          "payments, outside the file": 1.067,
+          "active, outside the file": 1.05,
+          "normal": true
+        },
+        "2023-06-23 Fri": {
+          "payments, everyone": 1.098,
+          "active, everyone": 1.075,
+          "payments, outside the file": 1.099,
+          "active, outside the file": 1.074,
+          "normal": true
+        },
+        "2023-06-24 Sat": {
+          "payments, everyone": 1.096,
+          "active, everyone": 1.072,
+          "payments, outside the file": 1.096,
+          "active, outside the file": 1.071,
+          "normal": true
+        },
+        "2023-06-25 Sun": {
+          "payments, everyone": 0.883,
+          "active, everyone": 0.889,
+          "payments, outside the file": 0.882,
+          "active, outside the file": 0.888,
+          "normal": true
+        },
+        "2023-06-26 Mon": {
+          "payments, everyone": 1.095,
+          "active, everyone": 1.069,
+          "payments, outside the file": 1.095,
+          "active, outside the file": 1.069,
+          "normal": true
+        },
+        "2023-06-27 Tue": {
+          "payments, everyone": 1.096,
+          "active, everyone": 1.073,
+          "payments, outside the file": 1.098,
+          "active, outside the file": 1.074,
+          "normal": true
+        },
+        "2023-06-28 Wed": {
+          "payments, everyone": 1.51,
+          "active, everyone": 1.362,
+          "payments, outside the file": 1.51,
+          "active, outside the file": 1.361,
+          "normal": true
+        },
+        "2023-06-29 Thu": {
+          "payments, everyone": 1.094,
+          "active, everyone": 1.07,
+          "payments, outside the file": 1.094,
+          "active, outside the file": 1.071,
+          "normal": true
+        },
+        "2023-06-30 Fri": {
+          "payments, everyone": 1.13,
+          "active, everyone": 1.098,
+          "payments, outside the file": 1.131,
+          "active, outside the file": 1.097,
+          "normal": true
+        }
+      },
+      "last_normal_day": "2023-06-30",
+      "last_week_share_of_normal": 1.515,
+      "passes": true,
+      "outside the file": {
+        "steady_accounts": 35612,
+        "percent_active": {
+          "2023-06-21": 96.5,
+          "2023-06-22": 97.0,
+          "2023-06-23": 93.7,
+          "2023-06-24": 92.8,
+          "2023-06-25": 73.4,
+          "2023-06-26": 96.3,
+          "2023-06-27": 96.1,
+          "2023-06-28": 99.9,
+          "2023-06-29": 95.1,
+          "2023-06-30": 90.5
+        },
+        "percent_with_last_payment_on": {
+          "2023-06-21": 0.0,
+          "2023-06-22": 0.0,
+          "2023-06-23": 0.0,
+          "2023-06-24": 0.0,
+          "2023-06-25": 0.0,
+          "2023-06-26": 0.0,
+          "2023-06-27": 0.0,
+          "2023-06-28": 1.0,
+          "2023-06-29": 8.5,
+          "2023-06-30": 90.5
+        },
+        "percent_of_silent_accounts_back_next_day": {
+          "2023-06-25": 94.2,
+          "2023-06-26": 87.3
+        }
+      },
+      "in the file": {
+        "steady_accounts": 2648,
+        "percent_active": {
+          "2023-06-21": 96.5,
+          "2023-06-22": 97.2,
+          "2023-06-23": 93.7,
+          "2023-06-24": 93.2,
+          "2023-06-25": 75.2,
+          "2023-06-26": 96.3,
+          "2023-06-27": 95.5,
+          "2023-06-28": 100.0,
+          "2023-06-29": 94.8,
+          "2023-06-30": 90.7
+        },
+        "percent_with_last_payment_on": {
+          "2023-06-21": 0.0,
+          "2023-06-22": 0.0,
+          "2023-06-23": 0.0,
+          "2023-06-24": 0.0,
+          "2023-06-25": 0.0,
+          "2023-06-26": 0.0,
+          "2023-06-27": 0.0,
+          "2023-06-28": 1.2,
+          "2023-06-29": 8.1,
+          "2023-06-30": 90.7
+        },
+        "percent_of_silent_accounts_back_next_day": {
+          "2023-06-25": 94.7,
+          "2023-06-26": 84.8
+        }
+      }
+    },
+    "2023-12-31": {
+      "days": {
+        "2023-12-17 Sun": {
+          "payments, everyone": 1.054,
+          "active, everyone": 1.041,
+          "payments, outside the file": 1.055,
+          "active, outside the file": 1.043,
+          "normal": true
+        },
+        "2023-12-18 Mon": {
+          "payments, everyone": 1.051,
+          "active, everyone": 1.036,
+          "payments, outside the file": 1.051,
+          "active, outside the file": 1.035,
+          "normal": true
+        },
+        "2023-12-19 Tue": {
+          "payments, everyone": 0.983,
+          "active, everyone": 0.991,
+          "payments, outside the file": 0.983,
+          "active, outside the file": 0.991,
+          "normal": true
+        },
+        "2023-12-20 Wed": {
+          "payments, everyone": 1.051,
+          "active, everyone": 1.036,
+          "payments, outside the file": 1.051,
+          "active, outside the file": 1.035,
+          "normal": true
+        },
+        "2023-12-21 Thu": {
+          "payments, everyone": 1.052,
+          "active, everyone": 1.035,
+          "payments, outside the file": 1.052,
+          "active, outside the file": 1.035,
+          "normal": true
+        },
+        "2023-12-22 Fri": {
+          "payments, everyone": 1.049,
+          "active, everyone": 1.034,
+          "payments, outside the file": 1.048,
+          "active, outside the file": 1.034,
+          "normal": true
+        },
+        "2023-12-23 Sat": {
+          "payments, everyone": 1.046,
+          "active, everyone": 1.033,
+          "payments, outside the file": 1.046,
+          "active, outside the file": 1.034,
+          "normal": true
+        },
+        "2023-12-24 Sun": {
+          "payments, everyone": 1.072,
+          "active, everyone": 1.058,
+          "payments, outside the file": 1.073,
+          "active, outside the file": 1.059,
+          "normal": true
+        },
+        "2023-12-25 Mon": {
+          "payments, everyone": 1.069,
+          "active, everyone": 1.05,
+          "payments, outside the file": 1.069,
+          "active, outside the file": 1.05,
+          "normal": true
+        },
+        "2023-12-26 Tue": {
+          "payments, everyone": 1.002,
+          "active, everyone": 1.004,
+          "payments, outside the file": 1.001,
+          "active, outside the file": 1.004,
+          "normal": true
+        },
+        "2023-12-27 Wed": {
+          "payments, everyone": 1.073,
+          "active, everyone": 1.051,
+          "payments, outside the file": 1.072,
+          "active, outside the file": 1.05,
+          "normal": true
+        },
+        "2023-12-28 Thu": {
+          "payments, everyone": 1.386,
+          "active, everyone": 1.25,
+          "payments, outside the file": 1.386,
+          "active, outside the file": 1.249,
+          "normal": true
+        },
+        "2023-12-29 Fri": {
+          "payments, everyone": 1.071,
+          "active, everyone": 1.05,
+          "payments, outside the file": 1.07,
+          "active, outside the file": 1.05,
+          "normal": true
+        },
+        "2023-12-30 Sat": {
+          "payments, everyone": 1.073,
+          "active, everyone": 1.052,
+          "payments, outside the file": 1.073,
+          "active, outside the file": 1.052,
+          "normal": true
+        },
+        "2023-12-31 Sun": {
+          "payments, everyone": 1.09,
+          "active, everyone": 1.071,
+          "payments, outside the file": 1.09,
+          "active, outside the file": 1.07,
+          "normal": true
+        }
+      },
+      "last_normal_day": "2023-12-31",
+      "last_week_share_of_normal": 1.344,
+      "passes": true,
+      "outside the file": {
+        "steady_accounts": 64111,
+        "percent_active": {
+          "2023-12-22": 94.3,
+          "2023-12-23": 95.8,
+          "2023-12-24": 80.4,
+          "2023-12-25": 97.1,
+          "2023-12-26": 96.8,
+          "2023-12-27": 95.2,
+          "2023-12-28": 99.9,
+          "2023-12-29": 92.0,
+          "2023-12-30": 94.1,
+          "2023-12-31": 76.7
+        },
+        "percent_with_last_payment_on": {
+          "2023-12-22": 0.0,
+          "2023-12-23": 0.0,
+          "2023-12-24": 0.0,
+          "2023-12-25": 0.0,
+          "2023-12-26": 0.0,
+          "2023-12-27": 0.0,
+          "2023-12-28": 0.4,
+          "2023-12-29": 1.8,
+          "2023-12-30": 21.0,
+          "2023-12-31": 76.7
+        },
+        "percent_of_silent_accounts_back_next_day": {
+          "2023-12-26": 87.8,
+          "2023-12-27": 99.5
+        }
+      },
+      "in the file": {
+        "steady_accounts": 4689,
+        "percent_active": {
+          "2023-12-22": 94.8,
+          "2023-12-23": 96.1,
+          "2023-12-24": 81.6,
+          "2023-12-25": 96.8,
+          "2023-12-26": 97.4,
+          "2023-12-27": 95.2,
+          "2023-12-28": 100.0,
+          "2023-12-29": 92.4,
+          "2023-12-30": 94.5,
+          "2023-12-31": 76.3
+        },
+        "percent_with_last_payment_on": {
+          "2023-12-22": 0.0,
+          "2023-12-23": 0.0,
+          "2023-12-24": 0.0,
+          "2023-12-25": 0.0,
+          "2023-12-26": 0.0,
+          "2023-12-27": 0.0,
+          "2023-12-28": 0.4,
+          "2023-12-29": 1.7,
+          "2023-12-30": 21.5,
+          "2023-12-31": 76.3
+        },
+        "percent_of_silent_accounts_back_next_day": {
+          "2023-12-26": 92.6,
+          "2023-12-27": 99.1
+        }
+      }
+    },
+    "2024-06-30": {
+      "days": {
+        "2024-06-16 Sun": {
+          "payments, everyone": 1.015,
+          "active, everyone": 1.004,
+          "payments, outside the file": 1.015,
+          "active, outside the file": 1.005,
+          "normal": true
+        },
+        "2024-06-17 Mon": {
+          "payments, everyone": 1.011,
+          "active, everyone": 1.005,
+          "payments, outside the file": 1.012,
+          "active, outside the file": 1.004,
+          "normal": true
+        },
+        "2024-06-18 Tue": {
+          "payments, everyone": 0.949,
+          "active, everyone": 0.966,
+          "payments, outside the file": 0.949,
+          "active, outside the file": 0.966,
+          "normal": true
+        },
+        "2024-06-19 Wed": {
+          "payments, everyone": 1.011,
+          "active, everyone": 1.004,
+          "payments, outside the file": 1.011,
+          "active, outside the file": 1.004,
+          "normal": true
+        },
+        "2024-06-20 Thu": {
+          "payments, everyone": 1.012,
+          "active, everyone": 1.005,
+          "payments, outside the file": 1.012,
+          "active, outside the file": 1.005,
+          "normal": true
+        },
+        "2024-06-21 Fri": {
+          "payments, everyone": 1.01,
+          "active, everyone": 1.005,
+          "payments, outside the file": 1.01,
+          "active, outside the file": 1.005,
+          "normal": true
+        },
+        "2024-06-22 Sat": {
+          "payments, everyone": 1.012,
+          "active, everyone": 1.005,
+          "payments, outside the file": 1.013,
+          "active, outside the file": 1.005,
+          "normal": true
+        },
+        "2024-06-23 Sun": {
+          "payments, everyone": 1.02,
+          "active, everyone": 1.007,
+          "payments, outside the file": 1.018,
+          "active, outside the file": 1.006,
+          "normal": true
+        },
+        "2024-06-24 Mon": {
+          "payments, everyone": 1.016,
+          "active, everyone": 1.006,
+          "payments, outside the file": 1.016,
+          "active, outside the file": 1.006,
+          "normal": true
+        },
+        "2024-06-25 Tue": {
+          "payments, everyone": 0.951,
+          "active, everyone": 0.966,
+          "payments, outside the file": 0.951,
+          "active, outside the file": 0.967,
+          "normal": true
+        },
+        "2024-06-26 Wed": {
+          "payments, everyone": 1.016,
+          "active, everyone": 1.008,
+          "payments, outside the file": 1.015,
+          "active, outside the file": 1.008,
+          "normal": true
+        },
+        "2024-06-27 Thu": {
+          "payments, everyone": 1.018,
+          "active, everyone": 1.008,
+          "payments, outside the file": 1.018,
+          "active, outside the file": 1.007,
+          "normal": true
+        },
+        "2024-06-28 Fri": {
+          "payments, everyone": 1.413,
+          "active, everyone": 1.292,
+          "payments, outside the file": 1.411,
+          "active, outside the file": 1.291,
+          "normal": true
+        },
+        "2024-06-29 Sat": {
+          "payments, everyone": 1.012,
+          "active, everyone": 1.005,
+          "payments, outside the file": 1.011,
+          "active, outside the file": 1.004,
+          "normal": true
+        },
+        "2024-06-30 Sun": {
+          "payments, everyone": 1.02,
+          "active, everyone": 1.009,
+          "payments, outside the file": 1.02,
+          "active, outside the file": 1.009,
+          "normal": true
+        }
+      },
+      "last_normal_day": "2024-06-30",
+      "last_week_share_of_normal": 1.089,
+      "passes": true,
+      "outside the file": {
+        "steady_accounts": 72841,
+        "percent_active": {
+          "2024-06-21": 94.6,
+          "2024-06-22": 96.1,
+          "2024-06-23": 81.1,
+          "2024-06-24": 97.1,
+          "2024-06-25": 97.0,
+          "2024-06-26": 95.5,
+          "2024-06-27": 96.2,
+          "2024-06-28": 99.9,
+          "2024-06-29": 94.1,
+          "2024-06-30": 77.3
+        },
+        "percent_with_last_payment_on": {
+          "2024-06-21": 0.0,
+          "2024-06-22": 0.0,
+          "2024-06-23": 0.0,
+          "2024-06-24": 0.0,
+          "2024-06-25": 0.0,
+          "2024-06-26": 0.0,
+          "2024-06-27": 0.0,
+          "2024-06-28": 2.2,
+          "2024-06-29": 20.4,
+          "2024-06-30": 77.3
+        },
+        "percent_of_silent_accounts_back_next_day": {
+          "2024-06-25": 87.2,
+          "2024-06-26": 89.6
+        }
+      },
+      "in the file": {
+        "steady_accounts": 5337,
+        "percent_active": {
+          "2024-06-21": 94.5,
+          "2024-06-22": 96.4,
+          "2024-06-23": 81.9,
+          "2024-06-24": 97.1,
+          "2024-06-25": 96.8,
+          "2024-06-26": 95.7,
+          "2024-06-27": 96.6,
+          "2024-06-28": 100.0,
+          "2024-06-29": 94.8,
+          "2024-06-30": 77.7
+        },
+        "percent_with_last_payment_on": {
+          "2024-06-21": 0.0,
+          "2024-06-22": 0.0,
+          "2024-06-23": 0.0,
+          "2024-06-24": 0.0,
+          "2024-06-25": 0.0,
+          "2024-06-26": 0.0,
+          "2024-06-27": 0.0,
+          "2024-06-28": 1.9,
+          "2024-06-29": 20.3,
+          "2024-06-30": 77.7
+        },
+        "percent_of_silent_accounts_back_next_day": {
+          "2024-06-25": 87.2,
+          "2024-06-26": 88.8
+        }
+      }
+    },
+    "2024-12-31": {
+      "days": {
+        "2024-12-17 Tue": {
+          "payments, everyone": 1.015,
+          "active, everyone": 1.004,
+          "payments, outside the file": 1.016,
+          "active, outside the file": 1.005,
+          "normal": true
+        },
+        "2024-12-18 Wed": {
+          "payments, everyone": 1.017,
+          "active, everyone": 1.005,
+          "payments, outside the file": 1.018,
+          "active, outside the file": 1.006,
+          "normal": true
+        },
+        "2024-12-19 Thu": {
+          "payments, everyone": 0.955,
+          "active, everyone": 0.963,
+          "payments, outside the file": 0.955,
+          "active, outside the file": 0.963,
+          "normal": true
+        },
+        "2024-12-20 Fri": {
+          "payments, everyone": 1.018,
+          "active, everyone": 1.005,
+          "payments, outside the file": 1.017,
+          "active, outside the file": 1.005,
+          "normal": true
+        },
+        "2024-12-21 Sat": {
+          "payments, everyone": 1.017,
+          "active, everyone": 1.003,
+          "payments, outside the file": 1.018,
+          "active, outside the file": 1.004,
+          "normal": true
+        },
+        "2024-12-22 Sun": {
+          "payments, everyone": 1.014,
+          "active, everyone": 1.005,
+          "payments, outside the file": 1.013,
+          "active, outside the file": 1.005,
+          "normal": true
+        },
+        "2024-12-23 Mon": {
+          "payments, everyone": 1.015,
+          "active, everyone": 1.004,
+          "payments, outside the file": 1.016,
+          "active, outside the file": 1.004,
+          "normal": true
+        },
+        "2024-12-24 Tue": {
+          "payments, everyone": 1.025,
+          "active, everyone": 1.005,
+          "payments, outside the file": 1.026,
+          "active, outside the file": 1.005,
+          "normal": true
+        },
+        "2024-12-25 Wed": {
+          "payments, everyone": 1.024,
+          "active, everyone": 1.007,
+          "payments, outside the file": 1.024,
+          "active, outside the file": 1.008,
+          "normal": true
+        },
+        "2024-12-26 Thu": {
+          "payments, everyone": 0.96,
+          "active, everyone": 0.963,
+          "payments, outside the file": 0.96,
+          "active, outside the file": 0.964,
+          "normal": true
+        },
+        "2024-12-27 Fri": {
+          "payments, everyone": 1.029,
+          "active, everyone": 1.012,
+          "payments, outside the file": 1.028,
+          "active, outside the file": 1.012,
+          "normal": true
+        },
+        "2024-12-28 Sat": {
+          "payments, everyone": 1.34,
+          "active, everyone": 1.23,
+          "payments, outside the file": 1.341,
+          "active, outside the file": 1.23,
+          "normal": true
+        },
+        "2024-12-29 Sun": {
+          "payments, everyone": 1.024,
+          "active, everyone": 1.007,
+          "payments, outside the file": 1.023,
+          "active, outside the file": 1.008,
+          "normal": true
+        },
+        "2024-12-30 Mon": {
+          "payments, everyone": 1.026,
+          "active, everyone": 1.006,
+          "payments, outside the file": 1.027,
+          "active, outside the file": 1.007,
+          "normal": true
+        },
+        "2024-12-31 Tue": {
+          "payments, everyone": 1.034,
+          "active, everyone": 1.009,
+          "payments, outside the file": 1.034,
+          "active, outside the file": 1.009,
+          "normal": true
+        }
+      },
+      "last_normal_day": "2024-12-31",
+      "last_week_share_of_normal": 1.118,
+      "passes": true,
+      "outside the file": {
+        "steady_accounts": 78599,
+        "percent_active": {
+          "2024-12-22": 81.8,
+          "2024-12-23": 98.4,
+          "2024-12-24": 98.2,
+          "2024-12-25": 95.7,
+          "2024-12-26": 96.4,
+          "2024-12-27": 92.9,
+          "2024-12-28": 100.0,
+          "2024-12-29": 78.3,
+          "2024-12-30": 97.4,
+          "2024-12-31": 97.2
+        },
+        "percent_with_last_payment_on": {
+          "2024-12-22": 0.0,
+          "2024-12-23": 0.0,
+          "2024-12-24": 0.0,
+          "2024-12-25": 0.0,
+          "2024-12-26": 0.0,
+          "2024-12-27": 0.0,
+          "2024-12-28": 0.1,
+          "2024-12-29": 0.1,
+          "2024-12-30": 2.5,
+          "2024-12-31": 97.2
+        },
+        "percent_of_silent_accounts_back_next_day": {
+          "2024-12-26": 82.5,
+          "2024-12-27": 99.6
+        }
+      },
+      "in the file": {
+        "steady_accounts": 5706,
+        "percent_active": {
+          "2024-12-22": 82.1,
+          "2024-12-23": 98.3,
+          "2024-12-24": 98.2,
+          "2024-12-25": 95.8,
+          "2024-12-26": 95.7,
+          "2024-12-27": 93.1,
+          "2024-12-28": 99.7,
+          "2024-12-29": 78.4,
+          "2024-12-30": 97.2,
+          "2024-12-31": 96.7
+        },
+        "percent_with_last_payment_on": {
+          "2024-12-22": 0.0,
+          "2024-12-23": 0.0,
+          "2024-12-24": 0.1,
+          "2024-12-25": 0.1,
+          "2024-12-26": 0.0,
+          "2024-12-27": 0.0,
+          "2024-12-28": 0.2,
+          "2024-12-29": 0.1,
+          "2024-12-30": 2.7,
+          "2024-12-31": 96.7
+        },
+        "percent_of_silent_accounts_back_next_day": {
+          "2024-12-26": 76.4,
+          "2024-12-27": 96.7
+        }
+      }
+    },
+    "2025-06-30": {
+      "days": {
+        "2025-06-16 Mon": {
+          "payments, everyone": 1.039,
+          "active, everyone": 1.002,
+          "payments, outside the file": 1.035,
+          "active, outside the file": 1.001,
+          "normal": true
+        },
+        "2025-06-17 Tue": {
+          "payments, everyone": 1.045,
+          "active, everyone": 1.003,
+          "payments, outside the file": 1.04,
+          "active, outside the file": 1.002,
+          "normal": true
+        },
+        "2025-06-18 Wed": {
+          "payments, everyone": 0.993,
+          "active, everyone": 0.958,
+          "payments, outside the file": 0.984,
+          "active, outside the file": 0.957,
+          "normal": true
+        },
+        "2025-06-19 Thu": {
+          "payments, everyone": 1.049,
+          "active, everyone": 1.003,
+          "payments, outside the file": 1.04,
+          "active, outside the file": 1.002,
+          "normal": true
+        },
+        "2025-06-20 Fri": {
+          "payments, everyone": 1.05,
+          "active, everyone": 1.002,
+          "payments, outside the file": 1.041,
+          "active, outside the file": 1.0,
+          "normal": true
+        },
+        "2025-06-21 Sat": {
+          "payments, everyone": 1.047,
+          "active, everyone": 1.002,
+          "payments, outside the file": 1.039,
+          "active, outside the file": 1.001,
+          "normal": true
+        },
+        "2025-06-22 Sun": {
+          "payments, everyone": 1.044,
+          "active, everyone": 1.0,
+          "payments, outside the file": 1.036,
+          "active, outside the file": 0.998,
+          "normal": true
+        },
+        "2025-06-23 Mon": {
+          "payments, everyone": 1.065,
+          "active, everyone": 1.004,
+          "payments, outside the file": 1.055,
+          "active, outside the file": 1.002,
+          "normal": true
+        },
+        "2025-06-24 Tue": {
+          "payments, everyone": 0.918,
+          "active, everyone": 0.883,
+          "payments, outside the file": 0.909,
+          "active, outside the file": 0.882,
+          "normal": false
+        },
+        "2025-06-25 Wed": {
+          "payments, everyone": 0.667,
+          "active, everyone": 0.591,
+          "payments, outside the file": 0.662,
+          "active, outside the file": 0.588,
+          "normal": false
+        },
+        "2025-06-26 Thu": {
+          "payments, everyone": 0.552,
+          "active, everyone": 0.493,
+          "payments, outside the file": 0.549,
+          "active, outside the file": 0.49,
+          "normal": false
+        },
+        "2025-06-27 Fri": {
+          "payments, everyone": 0.405,
+          "active, everyone": 0.376,
+          "payments, outside the file": 0.402,
+          "active, outside the file": 0.373,
+          "normal": false
+        },
+        "2025-06-28 Sat": {
+          "payments, everyone": 0.525,
+          "active, everyone": 1.22,
+          "payments, outside the file": 0.519,
+          "active, outside the file": 1.213,
+          "normal": false
+        },
+        "2025-06-29 Sun": {
+          "payments, everyone": 0.153,
+          "active, everyone": 0.144,
+          "payments, outside the file": 0.136,
+          "active, outside the file": 0.129,
+          "normal": false
+        },
+        "2025-06-30 Mon": {
+          "payments, everyone": 0.0,
+          "active, everyone": 0.0,
+          "payments, outside the file": 0.0,
+          "active, outside the file": 0.0,
+          "normal": false
+        }
+      },
+      "last_normal_day": "2025-06-23",
+      "last_week_share_of_normal": 0.554,
+      "passes": false,
+      "outside the file": {
+        "steady_accounts": 83451,
+        "percent_active": {
+          "2025-06-21": 96.5,
+          "2025-06-22": 82.6,
+          "2025-06-23": 98.5,
+          "2025-06-24": 84.7,
+          "2025-06-25": 64.1,
+          "2025-06-26": 51.6,
+          "2025-06-27": 37.4,
+          "2025-06-28": 100.0,
+          "2025-06-29": 10.9,
+          "2025-06-30": 0.0
+        },
+        "percent_with_last_payment_on": {
+          "2025-06-21": 0.0,
+          "2025-06-22": 0.0,
+          "2025-06-23": 0.0,
+          "2025-06-24": 0.0,
+          "2025-06-25": 0.0,
+          "2025-06-26": 0.0,
+          "2025-06-27": 0.0,
+          "2025-06-28": 89.1,
+          "2025-06-29": 10.9,
+          "2025-06-30": 0.0
+        },
+        "percent_of_silent_accounts_back_next_day": {
+          "2025-06-25": 5.1,
+          "2025-06-26": 2.3
+        }
+      },
+      "in the file": {
+        "steady_accounts": 5951,
+        "percent_active": {
+          "2025-06-21": 95.9,
+          "2025-06-22": 83.6,
+          "2025-06-23": 98.7,
+          "2025-06-24": 85.3,
+          "2025-06-25": 66.3,
+          "2025-06-26": 54.2,
+          "2025-06-27": 40.2,
+          "2025-06-28": 100.0,
+          "2025-06-29": 20.2,
+          "2025-06-30": 0.5
+        },
+        "percent_with_last_payment_on": {
+          "2025-06-21": 0.0,
+          "2025-06-22": 0.0,
+          "2025-06-23": 0.0,
+          "2025-06-24": 0.0,
+          "2025-06-25": 0.0,
+          "2025-06-26": 0.0,
+          "2025-06-27": 0.0,
+          "2025-06-28": 79.7,
+          "2025-06-29": 19.7,
+          "2025-06-30": 0.5
+        },
+        "percent_of_silent_accounts_back_next_day": {
+          "2025-06-25": 8.0,
+          "2025-06-26": 4.5
+        }
+      }
+    }
+  }
+}
