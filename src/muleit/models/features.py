@@ -27,6 +27,7 @@ WINDOWS = (30, 90, 180)  # days
 CASH_OUT = ["ATW", "SCW"]
 CASH_IN = ["CSD", "OCD"]
 UPI = ["UPC", "UPD"]
+WITHOUT = "without-last-file"  # folder for features that ignore the added file
 DAY = 86_400_000_000  # microseconds
 # Just under the Rs 50,000 level at which Indian banks ask for a PAN. ASSUMPTION: 10% below it.
 NEAR_LIMIT = (4_500_000, 5_000_000)  # paise
@@ -235,12 +236,16 @@ def main() -> int:
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--derived", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--without-last-file", action="store_true")
     args = parser.parse_args()
     paths = rbih.all_transactions(args.data.expanduser())
+    folder = args.derived.expanduser()
+    if args.without_last_file:
+        paths, folder = paths[:-1], folder / WITHOUT
     clock = time.perf_counter()
     # The test date is left out on purpose, until the test set is opened.
     days = tuple(snapshot.day for snapshot in TRAIN)
-    sizes = build(paths, days, args.derived.expanduser(), args.workers)
+    sizes = build(paths, days, folder, args.workers)
     print(f"{len(paths)} files in {time.perf_counter() - clock:.0f}s: {sizes}")
     return 0
 
