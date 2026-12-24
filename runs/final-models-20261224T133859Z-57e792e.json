@@ -1,0 +1,105 @@
+{
+  "run_id": "final-models-20261224T133859Z-57e792e",
+  "commit": "57e792e27f211221cb28fa5a396010dd06557d6f",
+  "uncommitted_changes": false,
+  "python": "3.12.4",
+  "data_source": "RBIH-NFPC-Phase-2",
+  "trees_from": "detectors-validation-20261224T102723Z-6a02214",
+  "settings_from": "baselines-validation-20261224T103854Z-2c5bb2b",
+  "result": {
+    "files": {
+      "all-rows-logistic.pickle": "6bc12570cb5e0bacbb1fc996fc02c200db3fdd5f9547e2206f45b9aac9cc9eeb",
+      "all-rows-seed-1.ubj": "f69fa15a601d077a49d51ba24b229c63f9ea82145e687dd58e1edefe48e61de1",
+      "all-rows-seed-2.ubj": "84be5a1b6af6a19e59c5d8e32527a61198f04696dc15f35c2d4b6ec93af98561",
+      "all-rows-seed-3.ubj": "b8f85287a9067926f2eaebb0f30dc1581bc8ced5b447f09161851815577ba9b5",
+      "all-rows-seed-4.ubj": "9a66f731c65d4cec3683ecb35045d2c2e2fd8d5219faa085c57e40b4356ba7f6",
+      "all-rows-seed-5.ubj": "d84e665494c4d3a3d0a529acb7db86e604f6c26dee72963fffdc15876b78c671",
+      "without-part_0396-logistic.pickle": "af2a06beb942b8fda418cc73a577e43d40ccb2aa5c1b99bcdc53d5954164dd59",
+      "without-part_0396-seed-1.ubj": "6162ede9d23f47a0290e7fe1b3f805af56e7e33ca813c21df32d5d9e5055463c",
+      "without-part_0396-seed-2.ubj": "a1937719b82d558cbf8ea0912515b563dcf02f6a2f5da313883a1c9b2b3583ae",
+      "without-part_0396-seed-3.ubj": "4703f3476d6b19e2e71b425008f4cb6c21d279255dec77c182b2a8a92b4f3aab",
+      "without-part_0396-seed-4.ubj": "521bb1b163cf15ec89681c07114851d0b9e9edb85069e18388cdc1830ff4e3b7",
+      "without-part_0396-seed-5.ubj": "13ead9901b4125b6efe96e57b87b637322e75d64e591cef58b8358627778b882"
+    },
+    "rules": {
+      "all rows": {
+        "days": 90,
+        "levels": {
+          "account gone quiet": [
+            1.0,
+            180.0
+          ],
+          "payments just under the PAN limit": [
+            0.01315789483487606,
+            0.02985074557363987
+          ],
+          "payments mostly to or from strangers": [
+            0.2571428716182709,
+            0.5526315569877625
+          ],
+          "money leaves the day it arrives": [
+            0.27455805838108066,
+            0.4835676687955863
+          ],
+          "new account receiving large sums": [
+            0.0,
+            1539591415.0399988
+          ],
+          "cash withdrawals": [
+            0.014925372786819935,
+            0.030204454995691618
+          ]
+        }
+      },
+      "without part_0396": {
+        "days": 90,
+        "levels": {
+          "account gone quiet": [
+            1.0,
+            180.0
+          ],
+          "payments just under the PAN limit": [
+            0.012820512987673283,
+            0.027027027681469917
+          ],
+          "sudden rise in payments": [
+            1.2132352590560913,
+            4.747824640274021
+          ],
+          "many counterparties": [
+            27.0,
+            30.0
+          ],
+          "payments mostly to or from strangers": [
+            0.25508203208446534,
+            0.5454545617103577
+          ],
+          "money leaves the day it arrives": [
+            0.2742928326129914,
+            0.48297252058982854
+          ]
+        }
+      }
+    },
+    "calibration": {
+      "all rows": {
+        "slope": 1.010257841893536,
+        "shift": 0.9709936170562605
+      },
+      "without part_0396": {
+        "slope": 1.0587698739334752,
+        "shift": 1.1996763723858332
+      }
+    },
+    "logistic regression": {
+      "all rows": {
+        "scale": "log",
+        "penalty": 10.0
+      },
+      "without part_0396": {
+        "scale": "rank",
+        "penalty": 10.0
+      }
+    }
+  }
+}
