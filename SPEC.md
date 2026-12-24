@@ -293,7 +293,7 @@ The ML starts in week 2. A milestone is finished only when its gate passes.
 | | Weeks | Build | Gate |
 |---|---|---|---|
 | **M0** | 1 | Repo, CI, ledger, event queue; load and inspect the RBIH data | Money-conservation test passes on 10,000 random runs |
-| **M1** | 2-5 | **Mule detector:** simple rules, boosted trees, then a graph neural network on sampled neighbourhoods, with reasons for each alert | Q1 answered on held-out accounts, 5 seeds; shortcut test clean. Graph model compared with boosted trees on both datasets, reported separately. **Add to resume** |
+| **M1** | 2-5 | **Mule detector:** simple rules, boosted trees, then a graph neural network on sampled neighbourhoods, with reasons for each alert | **RBIH:** Q1 answered once on locked accounts, 5 seeds, shortcut test clean, and links checked against shuffled links. **AMLworld:** a graph network compared once with the best simpler model on locked later days, 5 seeds, with a shuffled-links control. The two are reported separately. A win, draw or loss passes if the plan was fixed first and the result is published with its run ID. An unfixed leak, a test opened twice or a missing control does not pass. **Add to resume** |
 | **M2** | 6-7 | Simulator, scripted criminals, simple hold rules, oracle; basic case screen | Oracle beats the best rule by 15+ points at equal harm. If not, fix the simulator before any RL. **5 conversations** with bank staff done |
 | **M3** | 8-10 | **Learned hold policy and learned criminal**, trained against pools of past opponents; stress-test report | Q2 and Q3 answered, either way |
 | **M4** | 11-12 | **Explanation checker:** agent, retrieval, claim checker, attack set | Q4 answered; no unchecked claim shown |

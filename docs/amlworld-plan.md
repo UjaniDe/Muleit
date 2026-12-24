@@ -1,0 +1,344 @@
+# Plan: the graph model on AMLworld
+
+Status: approved for step 1 only
+
+Approved on 24 December 2026: the M1 gate wording and step 1. Later steps need approval one at a time.
+This version was committed before anything was downloaded, installed or trained. Every figure below is
+either published by someone else, with its source, or marked as an estimate.
+
+## The question
+
+Does a graph neural network find laundering payments better than the best simpler model, and is that
+because it uses who pays whom?
+
+**What to expect.** It could go either way, and a draw is likely. In the published results, one graph
+network beats boosted trees with link features, 68% against 63% F1, but it trained on a large GPU with
+100 neighbours at each step. We use the same design with far fewer neighbours, on a laptop, and without
+letting it see later payments.
+
+## 1. The data
+
+IBM AMLworld, file set **HI-Small** only. It is fully synthetic, so results say nothing about real banks.
+
+| | |
+|---|---|
+| Source | Kaggle, `ealtman2019/ibm-transactions-for-anti-money-laundering-aml`, version 8 |
+| Licence | Community Data License Agreement, Sharing 1.0. It allows commercial use. Anyone who republishes the data must do so under the same licence |
+| Trained models | The licence puts no conditions on "Results". I read that as covering trained weights, but that is not legal advice. We won't ship them anyway: they learned an invented world |
+| Download | `HI-Small_Trans.csv`, 476 MB. One file |
+| Not downloaded | `HI-Small_accounts.csv` (account and owner details, not needed), `HI-Small_Patterns.txt` (it lists laundering payments, so it is an answer sheet), and all Medium and Large files (up to 17 GB each) |
+| Size | 5,078,345 payments, about 515,000 accounts, 5,177 laundering payments: 0.10% |
+
+### Cost on this Mac (M1, 8 GB memory, 8.6 GB disk free)
+
+| | Size | Basis |
+|---|---|---|
+| Raw file | 0.48 GB | Kaggle's listing |
+| Prepared tables | about 0.3 GB | Estimate |
+| PyTorch, PyTorch Geometric and its sampler | about 0.6 GB (PyTorch's download is 125 MB) | Estimate |
+| Models, scores and runs | about 0.2 GB | Estimate |
+| **Total** | **about 1.6 GB, leaving about 7 GB** | |
+
+**Disk rule:** before each download, install or large write, the size is checked first. If it would leave
+less than 5 GB free, the step stops and I ask you. The download code enforces this.
+
+The sampler `pyg-lib` 0.10.0 has a Mac version for PyTorch 2.15, but not for 2.16. So we pin 2.15 and
+try it on a ten-payment example first.
+
+**Training time: roughly 10 to 25 hours in total, run in the background. `ASSUMPTION` until timed.** This
+is higher than my first guess of 5 to 13, because the stronger design does more work for each payment.
+
+- The authors' simpler network took 12,510 seconds on an RTX 3090 GPU just to read links both ways.
+  Copying that setup here would take days, so we don't.
+- We sample 15 and 10 neighbours, not 100 and 100. We train on every laundering payment and 100 ordinary
+  payments for each one.
+- That is 16 runs: 6 settings, 5 seeds with real links and 5 with shuffled links.
+- We time one short run before any validation result exists. **If the forecast is over 12 hours, I stop
+  and ask you.** Any change to make it faster, such as fewer neighbours, is made then or not at all, and
+  applies to real and shuffled links alike.
+
+## 2. What is predicted
+
+**Payments, not accounts.** Each payment is laundering or not. The labels are on payments, and the
+published results use them that way. This is a different task from RBIH, so the two are never averaged or
+put in one table.
+
+**When it is judged:** as the payment arrives. A model may use that payment itself, and other payments from
+**earlier minutes** only.
+
+### Payments with the same timestamp
+
+Times in the file are to the minute, so we can't tell which of two payments in one minute came first. **They
+don't see each other.** This holds even for the same two accounts, and row order is never used to break
+the tie, because the order of rows could itself give something away.
+
+- Every model gets its history from one shared function, `earlier`, so the rule can't differ between them.
+- The cost: when money arrives and leaves within one minute, we miss the link. Step 1 counts how often
+  payments share a minute with another payment of the same account.
+- **Tests:** `test_payments_in_the_same_minute_do_not_see_each_other` and
+  `test_changing_a_later_payment_changes_nothing_earlier`, written in step 1 for the shared function. The
+  link features and the graph sampler each get the same two tests when they are built.
+
+### Label delay
+
+A bank wouldn't know straight away that yesterday's payment was laundering. It may take weeks or months.
+
+- **Past labels are never an input**, for the account, its partners or the payment itself. This covers
+  things built from labels too, such as "share of this account's earlier payments that were laundering".
+  A test changes every label and checks that no input changes.
+- Labels are used only to train, on 1-6 September, and to choose settings, on 7-8 September. Models are not
+  updated during the test days.
+- **What this doesn't solve:** training on 6 September's labels and scoring 7 September assumes the bank
+  learned them overnight. Ten days of data can't imitate a delay of weeks. Every report must say that a real
+  bank would probably do worse.
+- As a small check, deciding nothing, the best simpler model is also trained on 1-4 September only and scored
+  on validation. That shows what two more days of delay cost.
+
+### Published results on HI-Small
+
+F1 on laundering payments, in percent.
+
+| Model | F1 | Source |
+|---|---|---|
+| Plain graph network (GIN) | 28.7 ± 1.1 | [1], [2] |
+| GIN reading links both ways | 46.8 ± 5.0 | [2] |
+| PNA, a stronger graph network | 56.8 ± 2.4 | [1], [2] |
+| LightGBM with link features | 62.9 ± 0.3 | [1] |
+| **XGBoost with link features** | **63.2 ± 0.2** | [1] |
+| Multi-GIN: GIN with both-way links, port numbers and ego IDs | 57.2 ± 5.0 | [2] |
+| Multi-GIN with edge updates | 64.8 ± 1.2 | [2] |
+| **Multi-PNA with edge updates, the best in [2]** | **68.2 ± 2.7** | [2] |
+
+**We can't compare ourselves with these directly**, for two reasons:
+
+1. **Their test period appears to include the broken last days.** The authors' code splits by whole days
+   and doesn't remove the end. From the published daily totals, I infer that their test set is 9 September
+   onwards. An independent study found this raised F1 by 20-35% [4].
+2. **Their graph networks can see later payments.** Their test graph holds every payment, including those
+   after the one being judged.
+
+We report F1 beside theirs for context, with this warning next to it. It decides nothing.
+
+## 3. Checks before any model
+
+### A. Cut-off or incomplete days: no labels
+
+**What you heard is right.** 99.98% of payments fall on 1-10 September. The other 1,108 run from 11 to 18
+September, and 57-73% of them are laundering each day [3]. A second study found 59-60% overall [4].
+Ordinary payments stop, while laundering already under way runs on. That is 0.02% of the payments but
+about 12-16% of all laundering, by my arithmetic. "It's after 10 September" would be almost enough to win.
+
+SPEC calls this undocumented. That's not quite right: Kaggle's own page mentions it, and says those
+payments are *all* laundering. The two studies disagree, so we measure it ourselves, after the test is open.
+
+The check reads times, accounts and payment types, **never the label column**:
+
+- Compare each day with the median of 1-6 September, weekdays and weekends separately.
+- Count payments, active accounts, hours covered and the mix of payment types.
+- **Below 50% of normal, or with hours missing: the day is excluded.** Above 200%: reported to you, not removed.
+- Also count exact duplicates, blank values and payments from an account to itself.
+
+11-18 September are excluded whatever the check says. If it fails any day from 1 to 10 September, I stop
+and show you before splitting.
+
+### B. Days or columns that give the answer away: training days only
+
+Uses labels from 1-6 September. Trains on days 1-4 and scores days 5-6.
+
+| Check | Stop and ask you if |
+|---|---|
+| Laundering rate for each day and hour | Any day is over 3 times, or under a third of, the training average |
+| One small model per column | A single column reaches half the PR-AUC of all columns together |
+| Shortcut model: account ID, bank ID, row number and time only | It beats random by more than 5 times |
+| Each payment type and currency | A type has 1,000+ payments and no laundering, or holds over half of all laundering |
+
+I expect payment type to be flagged. It is something a bank would really know, so it may be fair to keep.
+But if so, part of any score comes from how IBM's generator works, and the report must say that. **You
+decide before any graph training, and every model gets the same columns.**
+
+IDs, row number, date and day number are never inputs. Hour of day is, if it passes.
+
+## 4. The split
+
+| Set | Days | Payments | Used for |
+|---|---|---|---|
+| Training | 1-6 September | TBD | Fitting |
+| Validation | 7-8 September | TBD | Settings, when to stop, choosing the best simpler model |
+| **Test, locked** | **9-10 September** | 862,792 [3] | Opened once |
+| Excluded | 11-18 September | 1,108 [3] | Described after the test, never scored |
+
+- One script reads the raw file and writes the test labels to a separate file. It prints no laundering
+  count for the test days.
+- Its hash goes in `locked/`, with an opening log, as for RBIH. The loader refuses to open it until the
+  final plan is approved and committed.
+- Payments on days 7-10 can still use earlier payments as history, as they would in a bank. They can't use
+  earlier labels.
+
+**Limits.** Ten days is short. Payments on day 1 have almost no history. Many accounts appear in both
+training and test, so this tests later days, not new customers.
+
+## 5. The comparison
+
+| Model | What it sees |
+|---|---|
+| 1. Logistic regression | The payment: amount, currencies, type, hour, same bank or not |
+| 2. Boosted trees | The same |
+| 3. Boosted trees with link features | Also the history of both accounts: payments in and out, different partners, amounts, time since last payment, whether this pair has paid before, money passed straight on, and averages over their partners |
+| 4. Graph network | The payment, plus sampled earlier payments up to two steps away |
+| 5. Graph network, **shuffled links** | The same design, settings, seeds and training, with false connections |
+
+**Keeping it fair**
+
+- Models 3 and 4 both look two steps out, and only at earlier minutes.
+- **The best simpler model** is whichever of models 1-3 has the highest validation PR-AUC. It is frozen
+  before the test, so the network must beat our strongest simple model, not a weak one.
+- The list of link features is committed before model 3 is scored, and nothing is added after.
+
+### The graph network, fixed now
+
+The most accurate design in the authors' two papers, Multi-PNA with edge updates [2]. Two layers. Newer papers
+claim gains over it; I haven't checked those on HI-Small under the same split.
+
+| Part | Included? | What it does, and why |
+|---|---|---|
+| PNA layers | Yes | Each account summarises its payments by mean, smallest, largest and spread, not just a sum. PNA scored 56.8 against 28.7 for plain GIN |
+| Reverse message passing | **Yes** | Lets an account see money it sent as well as money it received. Without it, fan-out is nearly invisible. GIN rose from 28.7 to 46.8 |
+| Port numbering | **Yes** | Numbers each account's partners by when they first appeared. This separates ten payments to one partner from one payment each to ten. GIN with both-way links rose from 46.8 to 56.9 |
+| Ego IDs | **Yes** | Marks the two accounts in the payment being scored, so the network can tell when money comes back to them in a loop. In the authors' made-up pattern tests this helped most with loops and with money that spreads out and comes back together. On HI-Small it added almost nothing on top of ports (56.9 to 57.2). It costs one yes/no input, so I include it for a complete match with the published design |
+| Edge updates | **Yes** | Updates what is known about each payment, not only each account. We are scoring payments. Multi-GIN rose from 57.2 to 64.8 |
+| Attention | No | Not in the best published design. The attention version has no published HI-Small score in [2] |
+| Account IDs | No | It would memorise accounts |
+
+**Port numbers follow the same time rule.** A partner's number is one more than the number of different
+partners first seen in earlier minutes. Partners first seen in the same minute share a number.
+
+**Nothing is added, removed or swapped after a validation result is seen.** If it does badly, that is the
+result. A bug may be fixed only if a failing test shows it, and the report must say so.
+
+### Tuning budget, fixed now
+
+| Model | Settings tried: 6 each | Final seeds |
+|---|---|---|
+| Logistic regression | Strength of regularisation, C: 0.001, 0.01, 0.1, 1, 10, 100 | 1; the fit has no randomness |
+| Boosted trees | Depth 4, 6 or 8, with learning rate 0.05 or 0.1 | 5 |
+| Boosted trees with link features | The same six | 5 |
+| Graph network | Width 20 or 40, with learning rate 0.0003, 0.0006 or 0.002 | 5 |
+| Shuffled links | None. It takes the network's chosen settings | 5 |
+
+- Each setting is tried once with the same seed, fitted on 1-6 September and scored by PR-AUC on 7-8
+  September. The highest wins.
+- Trees may grow to 1,000 rounds and the network may train for 20 passes. Both stop early on the same
+  validation sample: after 50 rounds, or 3 passes, without improvement.
+- Everything else is fixed: 15 and 10 neighbours, 1,024 payments a batch, dropout 0.1, and laundering
+  payments weighted 7 times. The network's values sit inside the ranges the authors searched [1], or close
+  to their chosen ones.
+- **Equal tries, not equal time.** The network will use far more computing than the others, and the report
+  gives the time for each.
+- Giving shuffled links the settings chosen for real links could slightly favour real links. The report says so.
+- Five seeds is above your minimum of three, and matches the M1 gate.
+
+### Shuffled links
+
+Within each hour and payment type, the receivers are swapped between payments. Each
+account still makes and receives the same number of payments, and every payment keeps its sender, amount,
+time and label. Only the pairing of sender and receiver is false. If the network scores the same with false
+links, it wasn't using the real ones. Payments to oneself are left alone. Port numbers and ego IDs are
+rebuilt from the false links, so no trace of the real ones is left. This runs on training and
+validation first, and is scored on the test in the same single opening.
+
+## 6. What decides it
+
+**One number: PR-AUC of the graph network minus PR-AUC of the best simpler model, on 9-10 September.**
+
+PR-AUC, because laundering is rare and F1 depends on a chosen threshold. It is averaged over the seeds.
+
+### The 95% interval
+
+Payments in one laundering scheme are found or missed together. Treating them as separate would make us
+look more certain than we are. So **payments are resampled in groups, never one by one.**
+
+1. **Laundering groups.** Take the laundering payments in the days being scored. Two belong to the same
+   group if they share an account, as sender or receiver. This repeats, so if A pays B and B pays C, all
+   are one group. An account's ID includes its bank.
+2. **Normal payments** go with the account that sent them. If that account is in a laundering group, its
+   normal payments move with that group. Otherwise, all payments from one sender form their own group.
+3. So every payment is in exactly one group. Groups are drawn with replacement, as many as there are, 2,000
+   times. If a group is drawn twice, all its payments count twice.
+4. Each draw also picks training seeds with replacement, so the interval covers luck in training too.
+5. Both models are scored on the same draw, and we keep the difference. The interval is the middle 95%.
+
+The groups come from the real links, also when scoring shuffled links. Labels are used here only to measure
+a finished score, never as an input.
+
+**Limits.** A scheme that spreads over unconnected accounts is split into several groups, and two schemes
+that share a busy account are joined. Normal payments are grouped by sender only, not by receiver too:
+joining both would link almost everyone into one group. **If one group holds over 20% of the laundering
+in validation, I stop and ask**, because the interval could then rest on one scheme. The report gives the
+number of groups and the largest one.
+
+| Result | Rule | Wording, fixed now |
+|---|---|---|
+| **Win** | Whole interval above 0 | "On synthetic AMLworld data, our graph network ranked laundering payments better than [best simpler model]: PR-AUC higher by X (low to high)." |
+| **Draw** | Interval includes 0 | "On synthetic AMLworld data, we could not show that our graph network was better or worse than [best simpler model]: difference X (low to high). We recommend the simpler model." |
+| **Loss** | Whole interval below 0 | "On synthetic AMLworld data, our graph network was worse than [best simpler model]: PR-AUC lower by X (low to high). We recommend the simpler model." |
+
+**A second sentence is always added**, from real links minus shuffled links, using the same kind of interval:
+
+- Whole interval above 0: "It did use who pays whom: with shuffled links it scored lower by Y."
+- Otherwise: "We could not show that it used who pays whom." **After a win, this means we may not say that
+  links were the reason.**
+
+Also reported, but deciding nothing: laundering found in the top 100 and top 1,000 payments, F1 at a
+threshold chosen on validation, results for each day and seed, and the training time.
+
+**After the test:** no retuning, no second network and no other file set, whatever the result.
+
+## 7. The M1 gate
+
+Approved and applied to SPEC.md.
+
+**Before:**
+
+> Q1 answered on held-out accounts, 5 seeds; shortcut test clean. Graph model compared with boosted trees
+> on both datasets, reported separately. **Add to resume**
+
+**Now:**
+
+> **RBIH:** Q1 answered once on locked accounts, 5 seeds, shortcut test clean, and links checked against
+> shuffled links. **AMLworld:** a graph network compared once with the best simpler model on locked later
+> days, 5 seeds, with a shuffled-links control. The two are reported separately. **A win, draw or loss
+> passes if the plan was fixed first and the result is published with its run ID.** An unfixed leak, a test
+> opened twice or a missing control does not pass. **Add to resume**
+
+**Why.** The current gate asks for a graph model on both datasets. We agreed not to train one on RBIH,
+because real links did no better than shuffled ones there. The new wording rewards an honest answer, not a
+winning one.
+
+**Not applied yet**, because you approved only the gate wording. Three other lines in SPEC no longer match:
+
+- Section 7 calls the last-days problem undocumented, but Kaggle's page mentions it.
+- Section 7 still says to test the graph model on RBIH.
+- Section 5 says to start with GraphSAGE and keep whatever improves validation. This plan fixes one design.
+
+## 8. Steps, stopping after each
+
+1. Download the one file and run check A. No labels. **Approved.**
+2. Split, lock the test days, run check B on training days. **You decide on flagged columns.**
+3. Models 1-3 on validation.
+4. Install PyTorch 2.15 and PyTorch Geometric. Build the network, test that it can't see later payments,
+   and time a short run.
+5. Train with real and shuffled links. Report validation.
+6. Freeze everything, rehearse on validation, commit the final plan. **You approve opening the test.**
+7. Open once, report, update SPEC, README and the M1 gate.
+
+Tests written first include: the two time tests above, changing labels changes no input, shuffling keeps every account's counts, and the loader refuses the locked days.
+
+## Sources
+
+1. Altman et al., NeurIPS 2023: https://arxiv.org/abs/2306.16424
+2. Egressy et al., AAAI 2024: https://arxiv.org/abs/2306.11586, code: https://github.com/IBM/Multi-GNN
+3. Uddin, 2026 preprint: https://arxiv.org/abs/2605.18913
+4. Biswas, 2026, under review; I read its README only:
+   https://github.com/BiswasApurbo/leakage-controlled-graph-fraud-evaluation
+5. Dataset page: https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml
+6. Licence: https://cdla.dev/sharing-1-0/
