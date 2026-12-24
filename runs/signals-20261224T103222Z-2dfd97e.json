@@ -1,0 +1,2448 @@
+{
+  "run_id": "signals-20261224T103222Z-2dfd97e",
+  "commit": "2dfd97e8dc3ad868755d7a4d344b33215ebbd186",
+  "uncommitted_changes": false,
+  "python": "3.12.4",
+  "data_source": "RBIH-NFPC-Phase-2",
+  "scored_on": "training",
+  "result": {
+    "accounts_whose_180_days_include_added_rows": {
+      "in file, mules": 10.0,
+      "in file, others": 45.4
+    },
+    "signals": {
+      "days_since_last": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.534,
+            "low": 0.509,
+            "high": 0.56
+          },
+          "not in part_0396": {
+            "auc": 0.59,
+            "low": 0.564,
+            "high": 0.616
+          },
+          "medians": {
+            "in file, mules": 0.0,
+            "in file, others": 0.0,
+            "not in file, mules": 0.0,
+            "not in file, others": 0.0
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.508,
+            "low": 0.485,
+            "high": 0.531
+          },
+          "not in part_0396": {
+            "auc": 0.59,
+            "low": 0.564,
+            "high": 0.616
+          },
+          "medians": {
+            "in file, mules": 0.0,
+            "in file, others": 0.0,
+            "not in file, mules": 0.0,
+            "not in file, others": 0.0
+          }
+        }
+      },
+      "transactions_30d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.465,
+            "low": 0.435,
+            "high": 0.495
+          },
+          "not in part_0396": {
+            "auc": 0.394,
+            "low": 0.361,
+            "high": 0.427
+          },
+          "medians": {
+            "in file, mules": 37.0,
+            "in file, others": 47.0,
+            "not in file, mules": 51.5,
+            "not in file, others": 68.0
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.472,
+            "low": 0.443,
+            "high": 0.502
+          },
+          "not in part_0396": {
+            "auc": 0.394,
+            "low": 0.361,
+            "high": 0.427
+          },
+          "medians": {
+            "in file, mules": 37.0,
+            "in file, others": 47.0,
+            "not in file, mules": 51.5,
+            "not in file, others": 68.0
+          }
+        }
+      },
+      "mean_size_30d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.495,
+            "low": 0.463,
+            "high": 0.527
+          },
+          "not in part_0396": {
+            "auc": 0.449,
+            "low": 0.414,
+            "high": 0.483
+          },
+          "medians": {
+            "in file, mules": 1916947.25,
+            "in file, others": 1823133.562,
+            "not in file, mules": 1869084.875,
+            "not in file, others": 1771748.375
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.507,
+            "low": 0.476,
+            "high": 0.538
+          },
+          "not in part_0396": {
+            "auc": 0.449,
+            "low": 0.414,
+            "high": 0.483
+          },
+          "medians": {
+            "in file, mules": 1935038.75,
+            "in file, others": 1843450.188,
+            "not in file, mules": 1869084.875,
+            "not in file, others": 1771748.375
+          }
+        }
+      },
+      "largest_30d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.477,
+            "low": 0.446,
+            "high": 0.508
+          },
+          "not in part_0396": {
+            "auc": 0.417,
+            "low": 0.383,
+            "high": 0.451
+          },
+          "medians": {
+            "in file, mules": 40175000.0,
+            "in file, others": 41930000.0,
+            "not in file, mules": 44950000.0,
+            "not in file, others": 44927136.0
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.486,
+            "low": 0.455,
+            "high": 0.516
+          },
+          "not in part_0396": {
+            "auc": 0.417,
+            "low": 0.383,
+            "high": 0.451
+          },
+          "medians": {
+            "in file, mules": 40600000.0,
+            "in file, others": 45173912.0,
+            "not in file, mules": 44950000.0,
+            "not in file, others": 44927136.0
+          }
+        }
+      },
+      "size_spread_30d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.483,
+            "low": 0.452,
+            "high": 0.514
+          },
+          "not in part_0396": {
+            "auc": 0.427,
+            "low": 0.393,
+            "high": 0.462
+          },
+          "medians": {
+            "in file, mules": 5949936.5,
+            "in file, others": 6138099.0,
+            "not in file, mules": 6375024.5,
+            "not in file, others": 6283429.25
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.491,
+            "low": 0.46,
+            "high": 0.521
+          },
+          "not in part_0396": {
+            "auc": 0.427,
+            "low": 0.393,
+            "high": 0.462
+          },
+          "medians": {
+            "in file, mules": 6175406.5,
+            "in file, others": 6524121.75,
+            "not in file, mules": 6375024.5,
+            "not in file, others": 6283429.25
+          }
+        }
+      },
+      "money_in_30d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.484,
+            "low": 0.453,
+            "high": 0.514
+          },
+          "not in part_0396": {
+            "auc": 0.405,
+            "low": 0.372,
+            "high": 0.438
+          },
+          "medians": {
+            "in file, mules": 21637880.0,
+            "in file, others": 28293732.0,
+            "not in file, mules": 29577818.0,
+            "not in file, others": 49897606.0
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.493,
+            "low": 0.463,
+            "high": 0.523
+          },
+          "not in part_0396": {
+            "auc": 0.405,
+            "low": 0.372,
+            "high": 0.438
+          },
+          "medians": {
+            "in file, mules": 21637880.0,
+            "in file, others": 26023556.0,
+            "not in file, mules": 29577818.0,
+            "not in file, others": 49897606.0
+          }
+        }
+      },
+      "money_out_30d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.484,
+            "low": 0.453,
+            "high": 0.515
+          },
+          "not in part_0396": {
+            "auc": 0.414,
+            "low": 0.38,
+            "high": 0.448
+          },
+          "medians": {
+            "in file, mules": 25108984.0,
+            "in file, others": 35371008.0,
+            "not in file, mules": 38472138.0,
+            "not in file, others": 60563510.0
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.49,
+            "low": 0.459,
+            "high": 0.521
+          },
+          "not in part_0396": {
+            "auc": 0.414,
+            "low": 0.38,
+            "high": 0.448
+          },
+          "medians": {
+            "in file, mules": 25108984.0,
+            "in file, others": 33329556.0,
+            "not in file, mules": 38472138.0,
+            "not in file, others": 60563510.0
+          }
+        }
+      },
+      "counterparties_30d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.459,
+            "low": 0.43,
+            "high": 0.488
+          },
+          "not in part_0396": {
+            "auc": 0.433,
+            "low": 0.398,
+            "high": 0.467
+          },
+          "medians": {
+            "in file, mules": 9.0,
+            "in file, others": 12.0,
+            "not in file, mules": 13.0,
+            "not in file, others": 15.0
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.475,
+            "low": 0.446,
+            "high": 0.504
+          },
+          "not in part_0396": {
+            "auc": 0.433,
+            "low": 0.398,
+            "high": 0.467
+          },
+          "medians": {
+            "in file, mules": 9.0,
+            "in file, others": 11.0,
+            "not in file, mules": 13.0,
+            "not in file, others": 15.0
+          }
+        }
+      },
+      "merchant_types_30d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.484,
+            "low": 0.453,
+            "high": 0.515
+          },
+          "not in part_0396": {
+            "auc": 0.421,
+            "low": 0.387,
+            "high": 0.455
+          },
+          "medians": {
+            "in file, mules": 13.0,
+            "in file, others": 14.0,
+            "not in file, mules": 15.0,
+            "not in file, others": 17.0
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.496,
+            "low": 0.465,
+            "high": 0.526
+          },
+          "not in part_0396": {
+            "auc": 0.421,
+            "low": 0.387,
+            "high": 0.455
+          },
+          "medians": {
+            "in file, mules": 13.0,
+            "in file, others": 14.0,
+            "not in file, mules": 15.0,
+            "not in file, others": 17.0
+          }
+        }
+      },
+      "credits_share_30d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.51,
+            "low": 0.479,
+            "high": 0.541
+          },
+          "not in part_0396": {
+            "auc": 0.435,
+            "low": 0.4,
+            "high": 0.47
+          },
+          "medians": {
+            "in file, mules": 0.475,
+            "in file, others": 0.468,
+            "not in file, mules": 0.467,
+            "not in file, others": 0.468
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.528,
+            "low": 0.497,
+            "high": 0.559
+          },
+          "not in part_0396": {
+            "auc": 0.435,
+            "low": 0.4,
+            "high": 0.47
+          },
+          "medians": {
+            "in file, mules": 0.477,
+            "in file, others": 0.468,
+            "not in file, mules": 0.467,
+            "not in file, others": 0.468
+          }
+        }
+      },
+      "reversals_share_30d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.467,
+            "low": 0.441,
+            "high": 0.493
+          },
+          "not in part_0396": {
+            "auc": 0.412,
+            "low": 0.383,
+            "high": 0.44
+          },
+          "medians": {
+            "in file, mules": 0.0,
+            "in file, others": 0.0,
+            "not in file, mules": 0.0,
+            "not in file, others": 0.0
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.48,
+            "low": 0.454,
+            "high": 0.506
+          },
+          "not in part_0396": {
+            "auc": 0.412,
+            "low": 0.383,
+            "high": 0.44
+          },
+          "medians": {
+            "in file, mules": 0.0,
+            "in file, others": 0.0,
+            "not in file, mules": 0.0,
+            "not in file, others": 0.0
+          }
+        }
+      },
+      "night_share_30d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.466,
+            "low": 0.436,
+            "high": 0.495
+          },
+          "not in part_0396": {
+            "auc": 0.395,
+            "low": 0.361,
+            "high": 0.428
+          },
+          "medians": {
+            "in file, mules": 0.04,
+            "in file, others": 0.042,
+            "not in file, mules": 0.038,
+            "not in file, others": 0.043
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.473,
+            "low": 0.444,
+            "high": 0.502
+          },
+          "not in part_0396": {
+            "auc": 0.395,
+            "low": 0.361,
+            "high": 0.428
+          },
+          "medians": {
+            "in file, mules": 0.04,
+            "in file, others": 0.043,
+            "not in file, mules": 0.038,
+            "not in file, others": 0.043
+          }
+        }
+      },
+      "round_share_30d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.451,
+            "low": 0.42,
+            "high": 0.481
+          },
+          "not in part_0396": {
+            "auc": 0.412,
+            "low": 0.377,
+            "high": 0.448
+          },
+          "medians": {
+            "in file, mules": 0.163,
+            "in file, others": 0.172,
+            "not in file, mules": 0.176,
+            "not in file, others": 0.178
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.455,
+            "low": 0.425,
+            "high": 0.484
+          },
+          "not in part_0396": {
+            "auc": 0.412,
+            "low": 0.377,
+            "high": 0.448
+          },
+          "medians": {
+            "in file, mules": 0.165,
+            "in file, others": 0.176,
+            "not in file, mules": 0.176,
+            "not in file, others": 0.178
+          }
+        }
+      },
+      "near_limit_share_30d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.483,
+            "low": 0.455,
+            "high": 0.511
+          },
+          "not in part_0396": {
+            "auc": 0.452,
+            "low": 0.419,
+            "high": 0.484
+          },
+          "medians": {
+            "in file, mules": 0.0,
+            "in file, others": 0.0,
+            "not in file, mules": 0.0,
+            "not in file, others": 0.0
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.499,
+            "low": 0.471,
+            "high": 0.527
+          },
+          "not in part_0396": {
+            "auc": 0.452,
+            "low": 0.419,
+            "high": 0.484
+          },
+          "medians": {
+            "in file, mules": 0.0,
+            "in file, others": 0.0,
+            "not in file, mules": 0.0,
+            "not in file, others": 0.0
+          }
+        }
+      },
+      "upi_share_30d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.453,
+            "low": 0.424,
+            "high": 0.482
+          },
+          "not in part_0396": {
+            "auc": 0.374,
+            "low": 0.341,
+            "high": 0.407
+          },
+          "medians": {
+            "in file, mules": 0.716,
+            "in file, others": 0.723,
+            "not in file, mules": 0.716,
+            "not in file, others": 0.727
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.47,
+            "low": 0.442,
+            "high": 0.499
+          },
+          "not in part_0396": {
+            "auc": 0.374,
+            "low": 0.341,
+            "high": 0.407
+          },
+          "medians": {
+            "in file, mules": 0.718,
+            "in file, others": 0.724,
+            "not in file, mules": 0.716,
+            "not in file, others": 0.727
+          }
+        }
+      },
+      "cash_out_share_30d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.497,
+            "low": 0.468,
+            "high": 0.526
+          },
+          "not in part_0396": {
+            "auc": 0.437,
+            "low": 0.405,
+            "high": 0.469
+          },
+          "medians": {
+            "in file, mules": 0.0,
+            "in file, others": 0.0,
+            "not in file, mules": 0.0,
+            "not in file, others": 0.0
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.507,
+            "low": 0.479,
+            "high": 0.536
+          },
+          "not in part_0396": {
+            "auc": 0.437,
+            "low": 0.405,
+            "high": 0.469
+          },
+          "medians": {
+            "in file, mules": 0.0,
+            "in file, others": 0.0,
+            "not in file, mules": 0.0,
+            "not in file, others": 0.0
+          }
+        }
+      },
+      "cash_in_share_30d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.475,
+            "low": 0.446,
+            "high": 0.503
+          },
+          "not in part_0396": {
+            "auc": 0.412,
+            "low": 0.381,
+            "high": 0.444
+          },
+          "medians": {
+            "in file, mules": 0.0,
+            "in file, others": 0.0,
+            "not in file, mules": 0.0,
+            "not in file, others": 0.004
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.486,
+            "low": 0.458,
+            "high": 0.513
+          },
+          "not in part_0396": {
+            "auc": 0.412,
+            "low": 0.381,
+            "high": 0.444
+          },
+          "medians": {
+            "in file, mules": 0.0,
+            "in file, others": 0.004,
+            "not in file, mules": 0.0,
+            "not in file, others": 0.004
+          }
+        }
+      },
+      "same_day_through_30d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.494,
+            "low": 0.462,
+            "high": 0.526
+          },
+          "not in part_0396": {
+            "auc": 0.415,
+            "low": 0.381,
+            "high": 0.449
+          },
+          "medians": {
+            "in file, mules": 1456471.0,
+            "in file, others": 1985536.0,
+            "not in file, mules": 3070874.0,
+            "not in file, others": 4779725.5
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.498,
+            "low": 0.466,
+            "high": 0.53
+          },
+          "not in part_0396": {
+            "auc": 0.415,
+            "low": 0.381,
+            "high": 0.449
+          },
+          "medians": {
+            "in file, mules": 1456275.0,
+            "in file, others": 1834051.0,
+            "not in file, mules": 3070874.0,
+            "not in file, others": 4779725.5
+          }
+        }
+      },
+      "in_and_out_days_30d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.464,
+            "low": 0.434,
+            "high": 0.494
+          },
+          "not in part_0396": {
+            "auc": 0.388,
+            "low": 0.355,
+            "high": 0.42
+          },
+          "medians": {
+            "in file, mules": 6.0,
+            "in file, others": 9.0,
+            "not in file, mules": 10.0,
+            "not in file, others": 13.0
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.466,
+            "low": 0.436,
+            "high": 0.497
+          },
+          "not in part_0396": {
+            "auc": 0.388,
+            "low": 0.355,
+            "high": 0.42
+          },
+          "medians": {
+            "in file, mules": 6.0,
+            "in file, others": 8.0,
+            "not in file, mules": 10.0,
+            "not in file, others": 13.0
+          }
+        }
+      },
+      "active_days_30d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.459,
+            "low": 0.429,
+            "high": 0.489
+          },
+          "not in part_0396": {
+            "auc": 0.387,
+            "low": 0.353,
+            "high": 0.42
+          },
+          "medians": {
+            "in file, mules": 19.0,
+            "in file, others": 23.0,
+            "not in file, mules": 23.5,
+            "not in file, others": 26.0
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.466,
+            "low": 0.437,
+            "high": 0.496
+          },
+          "not in part_0396": {
+            "auc": 0.387,
+            "low": 0.353,
+            "high": 0.42
+          },
+          "medians": {
+            "in file, mules": 19.0,
+            "in file, others": 23.0,
+            "not in file, mules": 23.5,
+            "not in file, others": 26.0
+          }
+        }
+      },
+      "transactions_90d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.484,
+            "low": 0.455,
+            "high": 0.513
+          },
+          "not in part_0396": {
+            "auc": 0.4,
+            "low": 0.367,
+            "high": 0.432
+          },
+          "medians": {
+            "in file, mules": 131.0,
+            "in file, others": 140.0,
+            "not in file, mules": 150.0,
+            "not in file, others": 198.0
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.495,
+            "low": 0.467,
+            "high": 0.523
+          },
+          "not in part_0396": {
+            "auc": 0.4,
+            "low": 0.367,
+            "high": 0.432
+          },
+          "medians": {
+            "in file, mules": 131.0,
+            "in file, others": 136.0,
+            "not in file, mules": 150.0,
+            "not in file, others": 198.0
+          }
+        }
+      },
+      "mean_size_90d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.526,
+            "low": 0.494,
+            "high": 0.557
+          },
+          "not in part_0396": {
+            "auc": 0.456,
+            "low": 0.422,
+            "high": 0.49
+          },
+          "medians": {
+            "in file, mules": 2182276.5,
+            "in file, others": 2065192.125,
+            "not in file, mules": 2048247.25,
+            "not in file, others": 2115593.75
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.55,
+            "low": 0.519,
+            "high": 0.58
+          },
+          "not in part_0396": {
+            "auc": 0.456,
+            "low": 0.422,
+            "high": 0.49
+          },
+          "medians": {
+            "in file, mules": 2192455.75,
+            "in file, others": 2138259.625,
+            "not in file, mules": 2048247.25,
+            "not in file, others": 2115593.75
+          }
+        }
+      },
+      "largest_90d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.506,
+            "low": 0.476,
+            "high": 0.537
+          },
+          "not in part_0396": {
+            "auc": 0.41,
+            "low": 0.376,
+            "high": 0.443
+          },
+          "medians": {
+            "in file, mules": 98182624.0,
+            "in file, others": 93893768.0,
+            "not in file, mules": 85546520.0,
+            "not in file, others": 112488408.0
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.516,
+            "low": 0.487,
+            "high": 0.545
+          },
+          "not in part_0396": {
+            "auc": 0.41,
+            "low": 0.376,
+            "high": 0.443
+          },
+          "medians": {
+            "in file, mules": 100459304.0,
+            "in file, others": 115126944.0,
+            "not in file, mules": 85546520.0,
+            "not in file, others": 112488408.0
+          }
+        }
+      },
+      "size_spread_90d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.517,
+            "low": 0.487,
+            "high": 0.548
+          },
+          "not in part_0396": {
+            "auc": 0.421,
+            "low": 0.388,
+            "high": 0.454
+          },
+          "medians": {
+            "in file, mules": 9409990.0,
+            "in file, others": 8788940.0,
+            "not in file, mules": 8426795.0,
+            "not in file, others": 9942795.5
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.526,
+            "low": 0.496,
+            "high": 0.555
+          },
+          "not in part_0396": {
+            "auc": 0.421,
+            "low": 0.388,
+            "high": 0.454
+          },
+          "medians": {
+            "in file, mules": 9579950.0,
+            "in file, others": 10026248.5,
+            "not in file, mules": 8426795.0,
+            "not in file, others": 9942795.5
+          }
+        }
+      },
+      "money_in_90d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.51,
+            "low": 0.48,
+            "high": 0.54
+          },
+          "not in part_0396": {
+            "auc": 0.42,
+            "low": 0.387,
+            "high": 0.453
+          },
+          "medians": {
+            "in file, mules": 120632168.0,
+            "in file, others": 121169328.0,
+            "not in file, mules": 127801040.0,
+            "not in file, others": 186142144.0
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.522,
+            "low": 0.493,
+            "high": 0.551
+          },
+          "not in part_0396": {
+            "auc": 0.42,
+            "low": 0.387,
+            "high": 0.453
+          },
+          "medians": {
+            "in file, mules": 120182216.0,
+            "in file, others": 110109120.0,
+            "not in file, mules": 127801040.0,
+            "not in file, others": 186142144.0
+          }
+        }
+      },
+      "money_out_90d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.512,
+            "low": 0.482,
+            "high": 0.543
+          },
+          "not in part_0396": {
+            "auc": 0.417,
+            "low": 0.383,
+            "high": 0.45
+          },
+          "medians": {
+            "in file, mules": 134094056.0,
+            "in file, others": 143454544.0,
+            "not in file, mules": 160345120.0,
+            "not in file, others": 223100848.0
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.523,
+            "low": 0.493,
+            "high": 0.553
+          },
+          "not in part_0396": {
+            "auc": 0.417,
+            "low": 0.383,
+            "high": 0.45
+          },
+          "medians": {
+            "in file, mules": 134094056.0,
+            "in file, others": 133257832.0,
+            "not in file, mules": 160345120.0,
+            "not in file, others": 223100848.0
+          }
+        }
+      },
+      "counterparties_90d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.491,
+            "low": 0.463,
+            "high": 0.518
+          },
+          "not in part_0396": {
+            "auc": 0.492,
+            "low": 0.458,
+            "high": 0.525
+          },
+          "medians": {
+            "in file, mules": 15.0,
+            "in file, others": 15.0,
+            "not in file, mules": 17.0,
+            "not in file, others": 16.0
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.544,
+            "low": 0.515,
+            "high": 0.573
+          },
+          "not in part_0396": {
+            "auc": 0.492,
+            "low": 0.458,
+            "high": 0.525
+          },
+          "medians": {
+            "in file, mules": 14.0,
+            "in file, others": 12.0,
+            "not in file, mules": 17.0,
+            "not in file, others": 16.0
+          }
+        }
+      },
+      "merchant_types_90d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.498,
+            "low": 0.469,
+            "high": 0.528
+          },
+          "not in part_0396": {
+            "auc": 0.423,
+            "low": 0.391,
+            "high": 0.456
+          },
+          "medians": {
+            "in file, mules": 24.0,
+            "in file, others": 24.0,
+            "not in file, mules": 25.0,
+            "not in file, others": 27.0
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.522,
+            "low": 0.493,
+            "high": 0.551
+          },
+          "not in part_0396": {
+            "auc": 0.423,
+            "low": 0.391,
+            "high": 0.456
+          },
+          "medians": {
+            "in file, mules": 23.0,
+            "in file, others": 23.0,
+            "not in file, mules": 25.0,
+            "not in file, others": 27.0
+          }
+        }
+      },
+      "credits_share_90d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.541,
+            "low": 0.511,
+            "high": 0.571
+          },
+          "not in part_0396": {
+            "auc": 0.461,
+            "low": 0.425,
+            "high": 0.496
+          },
+          "medians": {
+            "in file, mules": 0.478,
+            "in file, others": 0.47,
+            "not in file, mules": 0.469,
+            "not in file, others": 0.468
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.582,
+            "low": 0.552,
+            "high": 0.612
+          },
+          "not in part_0396": {
+            "auc": 0.461,
+            "low": 0.425,
+            "high": 0.496
+          },
+          "medians": {
+            "in file, mules": 0.478,
+            "in file, others": 0.47,
+            "not in file, mules": 0.469,
+            "not in file, others": 0.468
+          }
+        }
+      },
+      "reversals_share_90d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.477,
+            "low": 0.449,
+            "high": 0.505
+          },
+          "not in part_0396": {
+            "auc": 0.422,
+            "low": 0.391,
+            "high": 0.453
+          },
+          "medians": {
+            "in file, mules": 0.0,
+            "in file, others": 0.003,
+            "not in file, mules": 0.003,
+            "not in file, others": 0.004
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.502,
+            "low": 0.476,
+            "high": 0.529
+          },
+          "not in part_0396": {
+            "auc": 0.422,
+            "low": 0.391,
+            "high": 0.453
+          },
+          "medians": {
+            "in file, mules": 0.001,
+            "in file, others": 0.004,
+            "not in file, mules": 0.003,
+            "not in file, others": 0.004
+          }
+        }
+      },
+      "night_share_90d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.496,
+            "low": 0.466,
+            "high": 0.526
+          },
+          "not in part_0396": {
+            "auc": 0.433,
+            "low": 0.398,
+            "high": 0.467
+          },
+          "medians": {
+            "in file, mules": 0.043,
+            "in file, others": 0.042,
+            "not in file, mules": 0.042,
+            "not in file, others": 0.044
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.505,
+            "low": 0.477,
+            "high": 0.534
+          },
+          "not in part_0396": {
+            "auc": 0.433,
+            "low": 0.398,
+            "high": 0.467
+          },
+          "medians": {
+            "in file, mules": 0.041,
+            "in file, others": 0.044,
+            "not in file, mules": 0.042,
+            "not in file, others": 0.044
+          }
+        }
+      },
+      "round_share_90d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.475,
+            "low": 0.444,
+            "high": 0.506
+          },
+          "not in part_0396": {
+            "auc": 0.437,
+            "low": 0.402,
+            "high": 0.472
+          },
+          "medians": {
+            "in file, mules": 0.169,
+            "in file, others": 0.173,
+            "not in file, mules": 0.176,
+            "not in file, others": 0.179
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.493,
+            "low": 0.464,
+            "high": 0.523
+          },
+          "not in part_0396": {
+            "auc": 0.437,
+            "low": 0.402,
+            "high": 0.472
+          },
+          "medians": {
+            "in file, mules": 0.171,
+            "in file, others": 0.178,
+            "not in file, mules": 0.176,
+            "not in file, others": 0.179
+          }
+        }
+      },
+      "near_limit_share_90d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.496,
+            "low": 0.467,
+            "high": 0.525
+          },
+          "not in part_0396": {
+            "auc": 0.487,
+            "low": 0.451,
+            "high": 0.522
+          },
+          "medians": {
+            "in file, mules": 0.005,
+            "in file, others": 0.005,
+            "not in file, mules": 0.005,
+            "not in file, others": 0.005
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.555,
+            "low": 0.525,
+            "high": 0.584
+          },
+          "not in part_0396": {
+            "auc": 0.487,
+            "low": 0.451,
+            "high": 0.522
+          },
+          "medians": {
+            "in file, mules": 0.005,
+            "in file, others": 0.005,
+            "not in file, mules": 0.005,
+            "not in file, others": 0.005
+          }
+        }
+      },
+      "upi_share_90d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.46,
+            "low": 0.432,
+            "high": 0.488
+          },
+          "not in part_0396": {
+            "auc": 0.381,
+            "low": 0.35,
+            "high": 0.412
+          },
+          "medians": {
+            "in file, mules": 0.717,
+            "in file, others": 0.722,
+            "not in file, mules": 0.717,
+            "not in file, others": 0.726
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.498,
+            "low": 0.47,
+            "high": 0.525
+          },
+          "not in part_0396": {
+            "auc": 0.381,
+            "low": 0.35,
+            "high": 0.412
+          },
+          "medians": {
+            "in file, mules": 0.717,
+            "in file, others": 0.725,
+            "not in file, mules": 0.717,
+            "not in file, others": 0.726
+          }
+        }
+      },
+      "cash_out_share_90d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.517,
+            "low": 0.486,
+            "high": 0.547
+          },
+          "not in part_0396": {
+            "auc": 0.458,
+            "low": 0.425,
+            "high": 0.491
+          },
+          "medians": {
+            "in file, mules": 0.006,
+            "in file, others": 0.005,
+            "not in file, mules": 0.006,
+            "not in file, others": 0.006
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.537,
+            "low": 0.508,
+            "high": 0.566
+          },
+          "not in part_0396": {
+            "auc": 0.458,
+            "low": 0.425,
+            "high": 0.491
+          },
+          "medians": {
+            "in file, mules": 0.006,
+            "in file, others": 0.006,
+            "not in file, mules": 0.006,
+            "not in file, others": 0.006
+          }
+        }
+      },
+      "cash_in_share_90d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.496,
+            "low": 0.466,
+            "high": 0.526
+          },
+          "not in part_0396": {
+            "auc": 0.437,
+            "low": 0.404,
+            "high": 0.47
+          },
+          "medians": {
+            "in file, mules": 0.007,
+            "in file, others": 0.008,
+            "not in file, mules": 0.008,
+            "not in file, others": 0.009
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.514,
+            "low": 0.486,
+            "high": 0.542
+          },
+          "not in part_0396": {
+            "auc": 0.437,
+            "low": 0.404,
+            "high": 0.47
+          },
+          "medians": {
+            "in file, mules": 0.007,
+            "in file, others": 0.009,
+            "not in file, mules": 0.008,
+            "not in file, others": 0.009
+          }
+        }
+      },
+      "same_day_through_90d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.521,
+            "low": 0.491,
+            "high": 0.552
+          },
+          "not in part_0396": {
+            "auc": 0.447,
+            "low": 0.413,
+            "high": 0.48
+          },
+          "medians": {
+            "in file, mules": 9972520.0,
+            "in file, others": 9801785.0,
+            "not in file, mules": 12687433.0,
+            "not in file, others": 16309254.5
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.531,
+            "low": 0.5,
+            "high": 0.562
+          },
+          "not in part_0396": {
+            "auc": 0.447,
+            "low": 0.413,
+            "high": 0.48
+          },
+          "medians": {
+            "in file, mules": 9858083.0,
+            "in file, others": 7791318.0,
+            "not in file, mules": 12687433.0,
+            "not in file, others": 16309254.5
+          }
+        }
+      },
+      "in_and_out_days_90d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.481,
+            "low": 0.452,
+            "high": 0.51
+          },
+          "not in part_0396": {
+            "auc": 0.393,
+            "low": 0.362,
+            "high": 0.425
+          },
+          "medians": {
+            "in file, mules": 22.0,
+            "in file, others": 26.0,
+            "not in file, mules": 28.0,
+            "not in file, others": 39.0
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.484,
+            "low": 0.455,
+            "high": 0.513
+          },
+          "not in part_0396": {
+            "auc": 0.393,
+            "low": 0.362,
+            "high": 0.425
+          },
+          "medians": {
+            "in file, mules": 22.0,
+            "in file, others": 25.0,
+            "not in file, mules": 28.0,
+            "not in file, others": 39.0
+          }
+        }
+      },
+      "active_days_90d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.463,
+            "low": 0.435,
+            "high": 0.492
+          },
+          "not in part_0396": {
+            "auc": 0.381,
+            "low": 0.349,
+            "high": 0.413
+          },
+          "medians": {
+            "in file, mules": 57.0,
+            "in file, others": 68.0,
+            "not in file, mules": 69.0,
+            "not in file, others": 77.0
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.475,
+            "low": 0.447,
+            "high": 0.503
+          },
+          "not in part_0396": {
+            "auc": 0.381,
+            "low": 0.349,
+            "high": 0.413
+          },
+          "medians": {
+            "in file, mules": 57.0,
+            "in file, others": 67.0,
+            "not in file, mules": 69.0,
+            "not in file, others": 77.0
+          }
+        }
+      },
+      "transactions_180d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.522,
+            "low": 0.495,
+            "high": 0.549
+          },
+          "not in part_0396": {
+            "auc": 0.415,
+            "low": 0.384,
+            "high": 0.446
+          },
+          "medians": {
+            "in file, mules": 288.0,
+            "in file, others": 279.0,
+            "not in file, mules": 309.0,
+            "not in file, others": 390.0
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.528,
+            "low": 0.501,
+            "high": 0.554
+          },
+          "not in part_0396": {
+            "auc": 0.415,
+            "low": 0.384,
+            "high": 0.446
+          },
+          "medians": {
+            "in file, mules": 288.0,
+            "in file, others": 271.0,
+            "not in file, mules": 309.0,
+            "not in file, others": 390.0
+          }
+        }
+      },
+      "mean_size_180d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.579,
+            "low": 0.55,
+            "high": 0.608
+          },
+          "not in part_0396": {
+            "auc": 0.517,
+            "low": 0.484,
+            "high": 0.55
+          },
+          "medians": {
+            "in file, mules": 2341388.375,
+            "in file, others": 2206836.5,
+            "not in file, mules": 2305164.75,
+            "not in file, others": 2274490.25
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.602,
+            "low": 0.574,
+            "high": 0.63
+          },
+          "not in part_0396": {
+            "auc": 0.517,
+            "low": 0.484,
+            "high": 0.55
+          },
+          "medians": {
+            "in file, mules": 2353706.125,
+            "in file, others": 2344192.0,
+            "not in file, mules": 2305164.75,
+            "not in file, others": 2274490.25
+          }
+        }
+      },
+      "largest_180d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.549,
+            "low": 0.521,
+            "high": 0.576
+          },
+          "not in part_0396": {
+            "auc": 0.454,
+            "low": 0.421,
+            "high": 0.486
+          },
+          "medians": {
+            "in file, mules": 152403112.0,
+            "in file, others": 148550368.0,
+            "not in file, mules": 161500000.0,
+            "not in file, others": 191287608.0
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.553,
+            "low": 0.526,
+            "high": 0.58
+          },
+          "not in part_0396": {
+            "auc": 0.454,
+            "low": 0.421,
+            "high": 0.486
+          },
+          "medians": {
+            "in file, mules": 156777272.0,
+            "in file, others": 199550000.0,
+            "not in file, mules": 161500000.0,
+            "not in file, others": 191287608.0
+          }
+        }
+      },
+      "size_spread_180d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.569,
+            "low": 0.54,
+            "high": 0.597
+          },
+          "not in part_0396": {
+            "auc": 0.474,
+            "low": 0.441,
+            "high": 0.506
+          },
+          "medians": {
+            "in file, mules": 11527260.0,
+            "in file, others": 10773075.0,
+            "not in file, mules": 11333686.0,
+            "not in file, others": 12537385.0
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.572,
+            "low": 0.544,
+            "high": 0.6
+          },
+          "not in part_0396": {
+            "auc": 0.474,
+            "low": 0.441,
+            "high": 0.506
+          },
+          "medians": {
+            "in file, mules": 11853992.5,
+            "in file, others": 13081825.0,
+            "not in file, mules": 11333686.0,
+            "not in file, others": 12537385.0
+          }
+        }
+      },
+      "money_in_180d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.548,
+            "low": 0.521,
+            "high": 0.576
+          },
+          "not in part_0396": {
+            "auc": 0.443,
+            "low": 0.412,
+            "high": 0.475
+          },
+          "medians": {
+            "in file, mules": 294697344.0,
+            "in file, others": 273793248.0,
+            "not in file, mules": 326272112.0,
+            "not in file, others": 404874112.0
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.558,
+            "low": 0.531,
+            "high": 0.586
+          },
+          "not in part_0396": {
+            "auc": 0.443,
+            "low": 0.412,
+            "high": 0.475
+          },
+          "medians": {
+            "in file, mules": 286154496.0,
+            "in file, others": 253872048.0,
+            "not in file, mules": 326272112.0,
+            "not in file, others": 404874112.0
+          }
+        }
+      },
+      "money_out_180d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.545,
+            "low": 0.518,
+            "high": 0.573
+          },
+          "not in part_0396": {
+            "auc": 0.449,
+            "low": 0.417,
+            "high": 0.481
+          },
+          "medians": {
+            "in file, mules": 356008672.0,
+            "in file, others": 323972736.0,
+            "not in file, mules": 392824656.0,
+            "not in file, others": 481258240.0
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.553,
+            "low": 0.525,
+            "high": 0.58
+          },
+          "not in part_0396": {
+            "auc": 0.449,
+            "low": 0.417,
+            "high": 0.481
+          },
+          "medians": {
+            "in file, mules": 356008672.0,
+            "in file, others": 308759680.0,
+            "not in file, mules": 392824656.0,
+            "not in file, others": 481258240.0
+          }
+        }
+      },
+      "counterparties_180d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.568,
+            "low": 0.544,
+            "high": 0.592
+          },
+          "not in part_0396": {
+            "auc": 0.574,
+            "low": 0.542,
+            "high": 0.606
+          },
+          "medians": {
+            "in file, mules": 20.0,
+            "in file, others": 17.0,
+            "not in file, mules": 20.0,
+            "not in file, others": 17.0
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.641,
+            "low": 0.615,
+            "high": 0.667
+          },
+          "not in part_0396": {
+            "auc": 0.574,
+            "low": 0.542,
+            "high": 0.606
+          },
+          "medians": {
+            "in file, mules": 18.0,
+            "in file, others": 13.0,
+            "not in file, mules": 20.0,
+            "not in file, others": 17.0
+          }
+        }
+      },
+      "merchant_types_180d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.536,
+            "low": 0.51,
+            "high": 0.563
+          },
+          "not in part_0396": {
+            "auc": 0.445,
+            "low": 0.414,
+            "high": 0.476
+          },
+          "medians": {
+            "in file, mules": 33.0,
+            "in file, others": 32.0,
+            "not in file, mules": 33.0,
+            "not in file, others": 35.0
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.553,
+            "low": 0.527,
+            "high": 0.58
+          },
+          "not in part_0396": {
+            "auc": 0.445,
+            "low": 0.414,
+            "high": 0.476
+          },
+          "medians": {
+            "in file, mules": 33.0,
+            "in file, others": 30.0,
+            "not in file, mules": 33.0,
+            "not in file, others": 35.0
+          }
+        }
+      },
+      "credits_share_180d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.567,
+            "low": 0.539,
+            "high": 0.594
+          },
+          "not in part_0396": {
+            "auc": 0.526,
+            "low": 0.491,
+            "high": 0.56
+          },
+          "medians": {
+            "in file, mules": 0.472,
+            "in file, others": 0.469,
+            "not in file, mules": 0.472,
+            "not in file, others": 0.468
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.634,
+            "low": 0.607,
+            "high": 0.661
+          },
+          "not in part_0396": {
+            "auc": 0.526,
+            "low": 0.491,
+            "high": 0.56
+          },
+          "medians": {
+            "in file, mules": 0.472,
+            "in file, others": 0.469,
+            "not in file, mules": 0.472,
+            "not in file, others": 0.468
+          }
+        }
+      },
+      "reversals_share_180d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.516,
+            "low": 0.488,
+            "high": 0.544
+          },
+          "not in part_0396": {
+            "auc": 0.442,
+            "low": 0.412,
+            "high": 0.473
+          },
+          "medians": {
+            "in file, mules": 0.003,
+            "in file, others": 0.004,
+            "not in file, mules": 0.004,
+            "not in file, others": 0.005
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.542,
+            "low": 0.516,
+            "high": 0.567
+          },
+          "not in part_0396": {
+            "auc": 0.442,
+            "low": 0.412,
+            "high": 0.473
+          },
+          "medians": {
+            "in file, mules": 0.003,
+            "in file, others": 0.004,
+            "not in file, mules": 0.004,
+            "not in file, others": 0.005
+          }
+        }
+      },
+      "night_share_180d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.549,
+            "low": 0.52,
+            "high": 0.577
+          },
+          "not in part_0396": {
+            "auc": 0.475,
+            "low": 0.441,
+            "high": 0.508
+          },
+          "medians": {
+            "in file, mules": 0.044,
+            "in file, others": 0.043,
+            "not in file, mules": 0.043,
+            "not in file, others": 0.044
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.561,
+            "low": 0.534,
+            "high": 0.588
+          },
+          "not in part_0396": {
+            "auc": 0.475,
+            "low": 0.441,
+            "high": 0.508
+          },
+          "medians": {
+            "in file, mules": 0.042,
+            "in file, others": 0.044,
+            "not in file, mules": 0.043,
+            "not in file, others": 0.044
+          }
+        }
+      },
+      "round_share_180d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.538,
+            "low": 0.508,
+            "high": 0.568
+          },
+          "not in part_0396": {
+            "auc": 0.454,
+            "low": 0.42,
+            "high": 0.488
+          },
+          "medians": {
+            "in file, mules": 0.173,
+            "in file, others": 0.173,
+            "not in file, mules": 0.176,
+            "not in file, others": 0.179
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.554,
+            "low": 0.525,
+            "high": 0.582
+          },
+          "not in part_0396": {
+            "auc": 0.454,
+            "low": 0.42,
+            "high": 0.488
+          },
+          "medians": {
+            "in file, mules": 0.174,
+            "in file, others": 0.179,
+            "not in file, mules": 0.176,
+            "not in file, others": 0.179
+          }
+        }
+      },
+      "near_limit_share_180d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.561,
+            "low": 0.532,
+            "high": 0.591
+          },
+          "not in part_0396": {
+            "auc": 0.545,
+            "low": 0.509,
+            "high": 0.58
+          },
+          "medians": {
+            "in file, mules": 0.006,
+            "in file, others": 0.005,
+            "not in file, mules": 0.006,
+            "not in file, others": 0.005
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.621,
+            "low": 0.592,
+            "high": 0.65
+          },
+          "not in part_0396": {
+            "auc": 0.545,
+            "low": 0.509,
+            "high": 0.58
+          },
+          "medians": {
+            "in file, mules": 0.006,
+            "in file, others": 0.005,
+            "not in file, mules": 0.006,
+            "not in file, others": 0.005
+          }
+        }
+      },
+      "upi_share_180d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.454,
+            "low": 0.428,
+            "high": 0.48
+          },
+          "not in part_0396": {
+            "auc": 0.411,
+            "low": 0.379,
+            "high": 0.443
+          },
+          "medians": {
+            "in file, mules": 0.714,
+            "in file, others": 0.723,
+            "not in file, mules": 0.718,
+            "not in file, others": 0.726
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.519,
+            "low": 0.493,
+            "high": 0.544
+          },
+          "not in part_0396": {
+            "auc": 0.411,
+            "low": 0.379,
+            "high": 0.443
+          },
+          "medians": {
+            "in file, mules": 0.715,
+            "in file, others": 0.725,
+            "not in file, mules": 0.718,
+            "not in file, others": 0.726
+          }
+        }
+      },
+      "cash_out_share_180d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.567,
+            "low": 0.537,
+            "high": 0.597
+          },
+          "not in part_0396": {
+            "auc": 0.51,
+            "low": 0.477,
+            "high": 0.542
+          },
+          "medians": {
+            "in file, mules": 0.006,
+            "in file, others": 0.006,
+            "not in file, mules": 0.007,
+            "not in file, others": 0.007
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.59,
+            "low": 0.562,
+            "high": 0.618
+          },
+          "not in part_0396": {
+            "auc": 0.51,
+            "low": 0.477,
+            "high": 0.542
+          },
+          "medians": {
+            "in file, mules": 0.007,
+            "in file, others": 0.007,
+            "not in file, mules": 0.007,
+            "not in file, others": 0.007
+          }
+        }
+      },
+      "cash_in_share_180d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.561,
+            "low": 0.532,
+            "high": 0.59
+          },
+          "not in part_0396": {
+            "auc": 0.47,
+            "low": 0.438,
+            "high": 0.503
+          },
+          "medians": {
+            "in file, mules": 0.009,
+            "in file, others": 0.008,
+            "not in file, mules": 0.008,
+            "not in file, others": 0.009
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.578,
+            "low": 0.551,
+            "high": 0.604
+          },
+          "not in part_0396": {
+            "auc": 0.47,
+            "low": 0.438,
+            "high": 0.503
+          },
+          "medians": {
+            "in file, mules": 0.009,
+            "in file, others": 0.009,
+            "not in file, mules": 0.008,
+            "not in file, others": 0.009
+          }
+        }
+      },
+      "same_day_through_180d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.566,
+            "low": 0.538,
+            "high": 0.594
+          },
+          "not in part_0396": {
+            "auc": 0.475,
+            "low": 0.443,
+            "high": 0.507
+          },
+          "medians": {
+            "in file, mules": 34316584.0,
+            "in file, others": 20438432.0,
+            "not in file, mules": 32197521.0,
+            "not in file, others": 34029566.0
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.573,
+            "low": 0.545,
+            "high": 0.601
+          },
+          "not in part_0396": {
+            "auc": 0.475,
+            "low": 0.443,
+            "high": 0.507
+          },
+          "medians": {
+            "in file, mules": 34267296.0,
+            "in file, others": 17221360.0,
+            "not in file, mules": 32197521.0,
+            "not in file, others": 34029566.0
+          }
+        }
+      },
+      "in_and_out_days_180d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.515,
+            "low": 0.488,
+            "high": 0.541
+          },
+          "not in part_0396": {
+            "auc": 0.407,
+            "low": 0.377,
+            "high": 0.437
+          },
+          "medians": {
+            "in file, mules": 55.0,
+            "in file, others": 50.0,
+            "not in file, mules": 56.0,
+            "not in file, others": 75.0
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.515,
+            "low": 0.488,
+            "high": 0.542
+          },
+          "not in part_0396": {
+            "auc": 0.407,
+            "low": 0.377,
+            "high": 0.437
+          },
+          "medians": {
+            "in file, mules": 54.0,
+            "in file, others": 49.0,
+            "not in file, mules": 56.0,
+            "not in file, others": 75.0
+          }
+        }
+      },
+      "active_days_180d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.491,
+            "low": 0.464,
+            "high": 0.517
+          },
+          "not in part_0396": {
+            "auc": 0.375,
+            "low": 0.345,
+            "high": 0.406
+          },
+          "medians": {
+            "in file, mules": 120.0,
+            "in file, others": 132.0,
+            "not in file, mules": 131.5,
+            "not in file, others": 152.0
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.496,
+            "low": 0.47,
+            "high": 0.523
+          },
+          "not in part_0396": {
+            "auc": 0.375,
+            "low": 0.345,
+            "high": 0.406
+          },
+          "medians": {
+            "in file, mules": 120.0,
+            "in file, others": 131.0,
+            "not in file, mules": 131.5,
+            "not in file, others": 152.0
+          }
+        }
+      },
+      "through_ratio_30d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.504,
+            "low": 0.472,
+            "high": 0.536
+          },
+          "not in part_0396": {
+            "auc": 0.422,
+            "low": 0.387,
+            "high": 0.457
+          },
+          "medians": {
+            "in file, mules": 0.137,
+            "in file, others": 0.108,
+            "not in file, mules": 0.106,
+            "not in file, others": 0.111
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.507,
+            "low": 0.476,
+            "high": 0.538
+          },
+          "not in part_0396": {
+            "auc": 0.422,
+            "low": 0.387,
+            "high": 0.457
+          },
+          "medians": {
+            "in file, mules": 0.136,
+            "in file, others": 0.112,
+            "not in file, mules": 0.106,
+            "not in file, others": 0.111
+          }
+        }
+      },
+      "through_ratio_90d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.534,
+            "low": 0.504,
+            "high": 0.564
+          },
+          "not in part_0396": {
+            "auc": 0.468,
+            "low": 0.433,
+            "high": 0.502
+          },
+          "medians": {
+            "in file, mules": 0.111,
+            "in file, others": 0.097,
+            "not in file, mules": 0.113,
+            "not in file, others": 0.099
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.548,
+            "low": 0.518,
+            "high": 0.578
+          },
+          "not in part_0396": {
+            "auc": 0.468,
+            "low": 0.433,
+            "high": 0.502
+          },
+          "medians": {
+            "in file, mules": 0.111,
+            "in file, others": 0.097,
+            "not in file, mules": 0.113,
+            "not in file, others": 0.099
+          }
+        }
+      },
+      "through_ratio_180d": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.59,
+            "low": 0.562,
+            "high": 0.618
+          },
+          "not in part_0396": {
+            "auc": 0.514,
+            "low": 0.48,
+            "high": 0.548
+          },
+          "medians": {
+            "in file, mules": 0.1,
+            "in file, others": 0.085,
+            "not in file, mules": 0.093,
+            "not in file, others": 0.093
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.598,
+            "low": 0.571,
+            "high": 0.626
+          },
+          "not in part_0396": {
+            "auc": 0.514,
+            "low": 0.48,
+            "high": 0.548
+          },
+          "medians": {
+            "in file, mules": 0.1,
+            "in file, others": 0.092,
+            "not in file, mules": 0.093,
+            "not in file, others": 0.093
+          }
+        }
+      },
+      "transactions_change": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.487,
+            "low": 0.456,
+            "high": 0.517
+          },
+          "not in part_0396": {
+            "auc": 0.455,
+            "low": 0.418,
+            "high": 0.491
+          },
+          "medians": {
+            "in file, mules": 0.968,
+            "in file, others": 1.004,
+            "not in file, mules": 1.001,
+            "not in file, others": 1.023
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.535,
+            "low": 0.507,
+            "high": 0.564
+          },
+          "not in part_0396": {
+            "auc": 0.455,
+            "low": 0.418,
+            "high": 0.491
+          },
+          "medians": {
+            "in file, mules": 0.981,
+            "in file, others": 1.023,
+            "not in file, mules": 1.001,
+            "not in file, others": 1.023
+          }
+        }
+      },
+      "money_in_change": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.481,
+            "low": 0.453,
+            "high": 0.509
+          },
+          "not in part_0396": {
+            "auc": 0.425,
+            "low": 0.391,
+            "high": 0.459
+          },
+          "medians": {
+            "in file, mules": 0.463,
+            "in file, others": 0.663,
+            "not in file, mules": 0.621,
+            "not in file, others": 0.765
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.515,
+            "low": 0.488,
+            "high": 0.542
+          },
+          "not in part_0396": {
+            "auc": 0.425,
+            "low": 0.391,
+            "high": 0.459
+          },
+          "medians": {
+            "in file, mules": 0.479,
+            "in file, others": 0.734,
+            "not in file, mules": 0.621,
+            "not in file, others": 0.765
+          }
+        }
+      },
+      "account_age": {
+        "all rows": {
+          "in part_0396": {
+            "auc": 0.491,
+            "low": 0.46,
+            "high": 0.522
+          },
+          "not in part_0396": {
+            "auc": 0.488,
+            "low": 0.457,
+            "high": 0.519
+          },
+          "medians": {
+            "in file, mules": 595.0,
+            "in file, others": 595.0,
+            "not in file, mules": 628.5,
+            "not in file, others": 634.0
+          }
+        },
+        "without part_0396": {
+          "in part_0396": {
+            "auc": 0.491,
+            "low": 0.46,
+            "high": 0.522
+          },
+          "not in part_0396": {
+            "auc": 0.488,
+            "low": 0.457,
+            "high": 0.519
+          },
+          "medians": {
+            "in file, mules": 595.0,
+            "in file, others": 595.0,
+            "not in file, mules": 628.5,
+            "not in file, others": 634.0
+          }
+        }
+      }
+    }
+  }
+}
