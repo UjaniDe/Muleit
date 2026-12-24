@@ -19,11 +19,11 @@ from sklearn.metrics import roc_auc_score
 
 from muleit.data import rbih
 from muleit.data.inspect_rbih import shown
-from muleit.eval.detection import share_interval
+from muleit.eval.detection import auc, share_interval
 from muleit.eval.runs import save_run, start_run
 from muleit.models.dataset import VERSIONS, Rows, apply, balance, load
 from muleit.models.features import accounts_in
-from muleit.models.shortcut import BinnedModel, auc
+from muleit.models.shortcut import BinnedModel
 
 COMPARE_WITH = 200  # an ordinary file, to compare with the last one
 FORMS = {

@@ -10,7 +10,7 @@ is suspect. Account age and recent activity are measured too, but may be genuine
 import argparse
 import math
 import sys
-from bisect import bisect_left, bisect_right
+from bisect import bisect_right
 from collections.abc import Callable, Sequence
 from datetime import date
 from pathlib import Path
@@ -20,33 +20,13 @@ import pyarrow.parquet as pq
 
 from muleit.data import rbih
 from muleit.data.inspect_rbih import shown
-from muleit.eval.detection import share_interval, top_alerts
+from muleit.eval.detection import auc, share_interval, top_alerts
 from muleit.eval.runs import save_run, start_run
 from muleit.eval.snapshots import TRAIN, VALIDATION
 from muleit.eval.splits import development_examples
 from muleit.models.features import WINDOWS
 
 BINS = 20
-
-
-def auc(mules: Sequence[float], others: Sequence[float]) -> tuple[float, float, float]:
-    """Chance that a random mule scores above a random other account, with a 95% interval.
-
-    0.5 is guessing. The interval is DeLong's, which allows for how few mules there are.
-    """
-    m, n = len(mules), len(others)
-    sorted_mules, sorted_others = sorted(mules), sorted(others)
-
-    def below(value: float, ranked: list[float]) -> float:
-        return (bisect_left(ranked, value) + bisect_right(ranked, value)) / 2 / len(ranked)
-
-    wins = [below(value, sorted_others) for value in mules]
-    losses = [1 - below(value, sorted_mules) for value in others]
-    middle = sum(wins) / m
-    spread = sum((x - middle) ** 2 for x in wins) / (m - 1) / m
-    spread += sum((x - middle) ** 2 for x in losses) / (n - 1) / n
-    margin = 1.96 * math.sqrt(spread)
-    return middle, middle - margin, middle + margin
 
 
 class BinnedModel:

@@ -4,8 +4,9 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
 
+from muleit.eval.detection import auc
 from muleit.eval.snapshots import TRAIN
-from muleit.models.shortcut import BinnedModel, auc, file_positions, measure, rates
+from muleit.models.shortcut import BinnedModel, file_positions, measure, rates
 
 
 def test_auc_at_its_extremes():
