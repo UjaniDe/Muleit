@@ -1,0 +1,1325 @@
+{
+  "run_id": "test-rehearsal-20261224T140159Z-0255568",
+  "commit": "0255568d067e4b9d99f9e7a2fa8d9b0f6cb3c894",
+  "uncommitted_changes": false,
+  "python": "3.12.4",
+  "data_source": "RBIH-NFPC-Phase-2",
+  "judged_at": "2024-12-31",
+  "inputs_up_to": "2024-12-24",
+  "scored_on": "validation",
+  "frozen": "final-models-20261224T133859Z-57e792e",
+  "beside": "test-rehearsal-20261224T133922Z-a5a4cf3",
+  "change_from_the_gap": {
+    "all rows": {
+      "everyone": {
+        "rules": {
+          "mules_in_top_100": {
+            "difference": -1.0,
+            "low": -5.0,
+            "high": 2.0
+          },
+          "average_of_both_file_groups": {
+            "difference": -0.009,
+            "low": -0.03,
+            "high": 0.01
+          },
+          "pr_auc": {
+            "difference": -0.001,
+            "low": -0.004,
+            "high": 0.002
+          }
+        },
+        "logistic regression": {
+          "mules_in_top_100": {
+            "difference": 0.0,
+            "low": -5.0,
+            "high": 4.0
+          },
+          "average_of_both_file_groups": {
+            "difference": 0.004,
+            "low": -0.021,
+            "high": 0.027
+          },
+          "pr_auc": {
+            "difference": 0.001,
+            "low": -0.013,
+            "high": 0.015
+          }
+        },
+        "trees": {
+          "mules_in_top_100": {
+            "difference": 3.0,
+            "low": -3.0,
+            "high": 10.0
+          },
+          "average_of_both_file_groups": {
+            "difference": -0.006,
+            "low": -0.023,
+            "high": 0.01
+          },
+          "pr_auc": {
+            "difference": -0.001,
+            "low": -0.028,
+            "high": 0.021
+          }
+        }
+      },
+      "outside the file": {
+        "rules": {
+          "mules_in_top_100": {
+            "difference": 0.0,
+            "low": -4.0,
+            "high": 2.0
+          },
+          "average_of_both_file_groups": {
+            "difference": -0.044,
+            "low": -0.08,
+            "high": -0.015
+          },
+          "pr_auc": {
+            "difference": -0.002,
+            "low": -0.004,
+            "high": 0.001
+          }
+        },
+        "logistic regression": {
+          "mules_in_top_100": {
+            "difference": -1.0,
+            "low": -3.0,
+            "high": 2.0
+          },
+          "average_of_both_file_groups": {
+            "difference": 0.014,
+            "low": -0.017,
+            "high": 0.044
+          },
+          "pr_auc": {
+            "difference": 0.005,
+            "low": -0.003,
+            "high": 0.019
+          }
+        },
+        "trees": {
+          "mules_in_top_100": {
+            "difference": -2.0,
+            "low": -6.0,
+            "high": 3.0
+          },
+          "average_of_both_file_groups": {
+            "difference": -0.009,
+            "low": -0.037,
+            "high": 0.018
+          },
+          "pr_auc": {
+            "difference": -0.011,
+            "low": -0.038,
+            "high": 0.024
+          }
+        }
+      }
+    },
+    "without part_0396": {
+      "everyone": {
+        "rules": {
+          "mules_in_top_100": {
+            "difference": -1.0,
+            "low": -5.0,
+            "high": 2.0
+          },
+          "average_of_both_file_groups": {
+            "difference": 0.01,
+            "low": -0.009,
+            "high": 0.032
+          },
+          "pr_auc": {
+            "difference": 0.0,
+            "low": -0.009,
+            "high": 0.007
+          }
+        },
+        "logistic regression": {
+          "mules_in_top_100": {
+            "difference": 0.0,
+            "low": -5.0,
+            "high": 4.0
+          },
+          "average_of_both_file_groups": {
+            "difference": 0.014,
+            "low": -0.013,
+            "high": 0.041
+          },
+          "pr_auc": {
+            "difference": -0.015,
+            "low": -0.045,
+            "high": 0.017
+          }
+        },
+        "trees": {
+          "mules_in_top_100": {
+            "difference": 2.0,
+            "low": -4.0,
+            "high": 5.0
+          },
+          "average_of_both_file_groups": {
+            "difference": 0.01,
+            "low": -0.008,
+            "high": 0.029
+          },
+          "pr_auc": {
+            "difference": -0.006,
+            "low": -0.037,
+            "high": 0.026
+          }
+        }
+      },
+      "outside the file": {
+        "rules": {
+          "mules_in_top_100": {
+            "difference": 0.0,
+            "low": -2.0,
+            "high": 3.0
+          },
+          "average_of_both_file_groups": {
+            "difference": -0.017,
+            "low": -0.045,
+            "high": 0.009
+          },
+          "pr_auc": {
+            "difference": 0.002,
+            "low": -0.002,
+            "high": 0.011
+          }
+        },
+        "logistic regression": {
+          "mules_in_top_100": {
+            "difference": -1.0,
+            "low": -4.0,
+            "high": 2.0
+          },
+          "average_of_both_file_groups": {
+            "difference": 0.023,
+            "low": -0.014,
+            "high": 0.061
+          },
+          "pr_auc": {
+            "difference": -0.006,
+            "low": -0.047,
+            "high": 0.037
+          }
+        },
+        "trees": {
+          "mules_in_top_100": {
+            "difference": -2.0,
+            "low": -6.0,
+            "high": 2.0
+          },
+          "average_of_both_file_groups": {
+            "difference": 0.005,
+            "low": -0.026,
+            "high": 0.036
+          },
+          "pr_auc": {
+            "difference": -0.014,
+            "low": -0.062,
+            "high": 0.043
+          }
+        }
+      }
+    }
+  },
+  "draws": 2000,
+  "result": {
+    "all rows": {
+      "models": {
+        "rules": {
+          "strict": {
+            "auc": 0.635,
+            "low": 0.591,
+            "high": 0.678,
+            "top_100": {
+              "alerts": 100,
+              "mules": 2,
+              "set_rate_percent": 1.11,
+              "times_better": 1.8,
+              "times_better_low": 0.5,
+              "times_better_high": 6.3
+            }
+          },
+          "late mules left out": {
+            "auc": 0.636,
+            "low": 0.592,
+            "high": 0.679,
+            "top_100": {
+              "alerts": 100,
+              "mules": 3,
+              "set_rate_percent": 1.12,
+              "times_better": 2.68,
+              "times_better_low": 0.92,
+              "times_better_high": 7.56
+            }
+          },
+          "in part_0396": {
+            "auc": 0.608,
+            "low": 0.539,
+            "high": 0.676,
+            "top_100": {
+              "alerts": 100,
+              "mules": 13,
+              "set_rate_percent": 5.96,
+              "times_better": 2.18,
+              "times_better_low": 1.3,
+              "times_better_high": 3.52
+            }
+          },
+          "not in part_0396": {
+            "auc": 0.601,
+            "low": 0.541,
+            "high": 0.66,
+            "top_100": {
+              "alerts": 100,
+              "mules": 3,
+              "set_rate_percent": 0.64,
+              "times_better": 4.68,
+              "times_better_low": 1.6,
+              "times_better_high": 13.19
+            }
+          },
+          "average_of_both_file_groups": 0.605,
+          "score_reveals_file": {
+            "auc": 0.595,
+            "low": 0.58,
+            "high": 0.611
+          },
+          "alerts_in_part_0396": 27,
+          "early_catches": {
+            "mules": 5,
+            "median_days_before_flag": 258.0
+          },
+          "everyone": {
+            "mules": 156,
+            "pr_auc": 0.019,
+            "pr_auc_low": 0.015,
+            "pr_auc_high": 0.026,
+            "pr_auc_guessing": 0.0111,
+            "found": {
+              "50": {
+                "mules": 1,
+                "low": 0.2,
+                "high": 5.2
+              },
+              "100": {
+                "mules": 2,
+                "low": 0.6,
+                "high": 7.0
+              },
+              "200": {
+                "mules": 9,
+                "low": 4.8,
+                "high": 16.7
+              },
+              "500": {
+                "mules": 19,
+                "low": 12.2,
+                "high": 29.3
+              }
+            }
+          },
+          "outside the file": {
+            "mules": 82,
+            "pr_auc": 0.01,
+            "pr_auc_low": 0.007,
+            "pr_auc_high": 0.016,
+            "pr_auc_guessing": 0.0064,
+            "found": {
+              "50": {
+                "mules": 0,
+                "low": 0.0,
+                "high": 3.6
+              },
+              "100": {
+                "mules": 3,
+                "low": 1.0,
+                "high": 8.5
+              },
+              "200": {
+                "mules": 7,
+                "low": 3.4,
+                "high": 14.1
+              },
+              "500": {
+                "mules": 11,
+                "low": 6.2,
+                "high": 19.5
+              }
+            }
+          }
+        },
+        "logistic regression": {
+          "strict": {
+            "auc": 0.753,
+            "low": 0.707,
+            "high": 0.798,
+            "top_100": {
+              "alerts": 100,
+              "mules": 28,
+              "set_rate_percent": 1.11,
+              "times_better": 25.2,
+              "times_better_low": 18.12,
+              "times_better_high": 33.73
+            }
+          },
+          "late mules left out": {
+            "auc": 0.754,
+            "low": 0.709,
+            "high": 0.8,
+            "top_100": {
+              "alerts": 100,
+              "mules": 34,
+              "set_rate_percent": 1.12,
+              "times_better": 30.42,
+              "times_better_low": 22.78,
+              "times_better_high": 39.12
+            }
+          },
+          "in part_0396": {
+            "auc": 0.752,
+            "low": 0.694,
+            "high": 0.811,
+            "top_100": {
+              "alerts": 100,
+              "mules": 27,
+              "set_rate_percent": 5.96,
+              "times_better": 4.53,
+              "times_better_low": 3.23,
+              "times_better_high": 6.11
+            }
+          },
+          "not in part_0396": {
+            "auc": 0.686,
+            "low": 0.622,
+            "high": 0.749,
+            "top_100": {
+              "alerts": 100,
+              "mules": 14,
+              "set_rate_percent": 0.64,
+              "times_better": 21.85,
+              "times_better_low": 13.31,
+              "times_better_high": 34.55
+            }
+          },
+          "average_of_both_file_groups": 0.719,
+          "score_reveals_file": {
+            "auc": 0.562,
+            "low": 0.54,
+            "high": 0.584
+          },
+          "alerts_in_part_0396": 53,
+          "early_catches": {
+            "mules": 17,
+            "median_days_before_flag": 272.0
+          },
+          "everyone": {
+            "mules": 156,
+            "pr_auc": 0.123,
+            "pr_auc_low": 0.08,
+            "pr_auc_high": 0.185,
+            "pr_auc_guessing": 0.0111,
+            "found": {
+              "50": {
+                "mules": 19,
+                "low": 12.9,
+                "high": 25.9
+              },
+              "100": {
+                "mules": 28,
+                "low": 20.1,
+                "high": 37.5
+              },
+              "200": {
+                "mules": 41,
+                "low": 31.0,
+                "high": 53.3
+              },
+              "500": {
+                "mules": 60,
+                "low": 47.2,
+                "high": 75.7
+              }
+            }
+          },
+          "outside the file": {
+            "mules": 82,
+            "pr_auc": 0.082,
+            "pr_auc_low": 0.034,
+            "pr_auc_high": 0.163,
+            "pr_auc_guessing": 0.0064,
+            "found": {
+              "50": {
+                "mules": 11,
+                "low": 6.4,
+                "high": 17.6
+              },
+              "100": {
+                "mules": 14,
+                "low": 8.5,
+                "high": 22.1
+              },
+              "200": {
+                "mules": 21,
+                "low": 13.9,
+                "high": 31.0
+              },
+              "500": {
+                "mules": 26,
+                "low": 17.9,
+                "high": 37.6
+              }
+            }
+          }
+        },
+        "trees": {
+          "strict": {
+            "auc": 0.769,
+            "low": 0.722,
+            "high": 0.816,
+            "top_100": {
+              "alerts": 100,
+              "mules": 34,
+              "set_rate_percent": 1.11,
+              "times_better": 30.6,
+              "times_better_low": 22.91,
+              "times_better_high": 39.34
+            }
+          },
+          "late mules left out": {
+            "auc": 0.77,
+            "low": 0.723,
+            "high": 0.817,
+            "top_100": {
+              "alerts": 100,
+              "mules": 39,
+              "set_rate_percent": 1.12,
+              "times_better": 34.89,
+              "times_better_low": 26.86,
+              "times_better_high": 43.66
+            }
+          },
+          "in part_0396": {
+            "auc": 0.752,
+            "low": 0.685,
+            "high": 0.82,
+            "top_100": {
+              "alerts": 100,
+              "mules": 28,
+              "set_rate_percent": 5.96,
+              "times_better": 4.7,
+              "times_better_low": 3.38,
+              "times_better_high": 6.29
+            }
+          },
+          "not in part_0396": {
+            "auc": 0.727,
+            "low": 0.662,
+            "high": 0.792,
+            "top_100": {
+              "alerts": 100,
+              "mules": 22,
+              "set_rate_percent": 0.64,
+              "times_better": 34.33,
+              "times_better_low": 23.41,
+              "times_better_high": 48.49
+            }
+          },
+          "average_of_both_file_groups": 0.74,
+          "score_reveals_file": {
+            "auc": 0.602,
+            "low": 0.583,
+            "high": 0.621
+          },
+          "alerts_in_part_0396": 51,
+          "early_catches": {
+            "mules": 20,
+            "median_days_before_flag": 257.5
+          },
+          "everyone": {
+            "mules": 156,
+            "pr_auc": 0.194,
+            "pr_auc_low": 0.141,
+            "pr_auc_high": 0.263,
+            "pr_auc_guessing": 0.0111,
+            "found": {
+              "50": {
+                "mules": 23,
+                "low": 16.5,
+                "high": 29.8
+              },
+              "100": {
+                "mules": 34,
+                "low": 25.5,
+                "high": 43.7
+              },
+              "200": {
+                "mules": 50,
+                "low": 39.0,
+                "high": 62.9
+              },
+              "500": {
+                "mules": 73,
+                "low": 58.9,
+                "high": 89.8
+              }
+            }
+          },
+          "outside the file": {
+            "mules": 82,
+            "pr_auc": 0.141,
+            "pr_auc_low": 0.074,
+            "pr_auc_high": 0.239,
+            "pr_auc_guessing": 0.0064,
+            "found": {
+              "50": {
+                "mules": 15,
+                "low": 9.6,
+                "high": 21.9
+              },
+              "100": {
+                "mules": 22,
+                "low": 15.0,
+                "high": 31.1
+              },
+              "200": {
+                "mules": 30,
+                "low": 21.4,
+                "high": 41.2
+              },
+              "500": {
+                "mules": 32,
+                "low": 22.8,
+                "high": 44.5
+              }
+            }
+          }
+        }
+      },
+      "mules_in_top_100_by_seed": [
+        35,
+        33,
+        33,
+        34,
+        36
+      ],
+      "probabilities": {
+        "everyone": {
+          "accounts": 14038,
+          "expected_percent": 1.34,
+          "actual_percent": 1.11,
+          "actual_low": 0.95,
+          "actual_high": 1.3
+        },
+        "in part_0396": {
+          "accounts": 1242,
+          "expected_percent": 3.74,
+          "actual_percent": 5.96,
+          "actual_low": 4.77,
+          "actual_high": 7.42
+        },
+        "not in part_0396": {
+          "accounts": 12796,
+          "expected_percent": 1.11,
+          "actual_percent": 0.64,
+          "actual_low": 0.52,
+          "actual_high": 0.79
+        },
+        "lowest half": {
+          "accounts": 7019,
+          "expected_percent": 0.43,
+          "actual_percent": 0.44,
+          "actual_low": 0.31,
+          "actual_high": 0.63
+        },
+        "50-90%": {
+          "accounts": 5616,
+          "expected_percent": 1.18,
+          "actual_percent": 0.69,
+          "actual_low": 0.51,
+          "actual_high": 0.95
+        },
+        "90-99%": {
+          "accounts": 1263,
+          "expected_percent": 3.78,
+          "actual_percent": 3.48,
+          "actual_low": 2.61,
+          "actual_high": 4.64
+        },
+        "top 1%": {
+          "accounts": 140,
+          "expected_percent": 31.54,
+          "actual_percent": 30.0,
+          "actual_low": 23.03,
+          "actual_high": 38.04
+        }
+      },
+      "accounts_quiet_for_180_days": 378,
+      "differences": {
+        "everyone": {
+          "trees minus logistic regression": {
+            "mules_in_top_100": {
+              "difference": 6.0,
+              "low": -2.0,
+              "high": 13.0
+            },
+            "average_of_both_file_groups": {
+              "difference": 0.021,
+              "low": -0.016,
+              "high": 0.059
+            },
+            "pr_auc": {
+              "difference": 0.071,
+              "low": 0.029,
+              "high": 0.12
+            },
+            "verdict": "clearly better"
+          },
+          "trees minus rules": {
+            "mules_in_top_100": {
+              "difference": 32.0,
+              "low": 23.0,
+              "high": 42.0
+            },
+            "average_of_both_file_groups": {
+              "difference": 0.136,
+              "low": 0.082,
+              "high": 0.189
+            },
+            "pr_auc": {
+              "difference": 0.174,
+              "low": 0.118,
+              "high": 0.249
+            },
+            "verdict": "clearly better"
+          },
+          "logistic regression minus rules": {
+            "mules_in_top_100": {
+              "difference": 26.0,
+              "low": 17.0,
+              "high": 36.0
+            },
+            "average_of_both_file_groups": {
+              "difference": 0.115,
+              "low": 0.064,
+              "high": 0.165
+            },
+            "pr_auc": {
+              "difference": 0.103,
+              "low": 0.066,
+              "high": 0.163
+            },
+            "verdict": "clearly better"
+          }
+        },
+        "outside the file": {
+          "trees minus logistic regression": {
+            "mules_in_top_100": {
+              "difference": 8.0,
+              "low": 2.0,
+              "high": 16.0
+            },
+            "average_of_both_file_groups": {
+              "difference": 0.041,
+              "low": -0.012,
+              "high": 0.091
+            },
+            "pr_auc": {
+              "difference": 0.059,
+              "low": 0.003,
+              "high": 0.126
+            },
+            "verdict": "clearly better"
+          },
+          "trees minus rules": {
+            "mules_in_top_100": {
+              "difference": 19.0,
+              "low": 13.0,
+              "high": 30.0
+            },
+            "average_of_both_file_groups": {
+              "difference": 0.126,
+              "low": 0.06,
+              "high": 0.187
+            },
+            "pr_auc": {
+              "difference": 0.131,
+              "low": 0.069,
+              "high": 0.232
+            },
+            "verdict": "clearly better"
+          },
+          "logistic regression minus rules": {
+            "mules_in_top_100": {
+              "difference": 11.0,
+              "low": 4.975,
+              "high": 19.0
+            },
+            "average_of_both_file_groups": {
+              "difference": 0.085,
+              "low": 0.02,
+              "high": 0.145
+            },
+            "pr_auc": {
+              "difference": 0.072,
+              "low": 0.029,
+              "high": 0.148
+            },
+            "verdict": "clearly better"
+          }
+        }
+      }
+    },
+    "without part_0396": {
+      "models": {
+        "rules": {
+          "strict": {
+            "auc": 0.659,
+            "low": 0.614,
+            "high": 0.703,
+            "top_100": {
+              "alerts": 100,
+              "mules": 5,
+              "set_rate_percent": 1.11,
+              "times_better": 4.5,
+              "times_better_low": 1.94,
+              "times_better_high": 10.06
+            }
+          },
+          "late mules left out": {
+            "auc": 0.66,
+            "low": 0.615,
+            "high": 0.704,
+            "top_100": {
+              "alerts": 100,
+              "mules": 5,
+              "set_rate_percent": 1.12,
+              "times_better": 4.47,
+              "times_better_low": 1.93,
+              "times_better_high": 10.0
+            }
+          },
+          "in part_0396": {
+            "auc": 0.638,
+            "low": 0.564,
+            "high": 0.711,
+            "top_100": {
+              "alerts": 100,
+              "mules": 21,
+              "set_rate_percent": 5.96,
+              "times_better": 3.52,
+              "times_better_low": 2.38,
+              "times_better_high": 5.03
+            }
+          },
+          "not in part_0396": {
+            "auc": 0.639,
+            "low": 0.578,
+            "high": 0.7,
+            "top_100": {
+              "alerts": 100,
+              "mules": 4,
+              "set_rate_percent": 0.64,
+              "times_better": 6.24,
+              "times_better_low": 2.44,
+              "times_better_high": 15.35
+            }
+          },
+          "average_of_both_file_groups": 0.639,
+          "score_reveals_file": {
+            "auc": 0.58,
+            "low": 0.565,
+            "high": 0.595
+          },
+          "alerts_in_part_0396": 10,
+          "early_catches": {
+            "mules": 4,
+            "median_days_before_flag": 233.5
+          },
+          "everyone": {
+            "mules": 156,
+            "pr_auc": 0.027,
+            "pr_auc_low": 0.019,
+            "pr_auc_high": 0.041,
+            "pr_auc_guessing": 0.0111,
+            "found": {
+              "50": {
+                "mules": 5,
+                "low": 2.2,
+                "high": 10.7
+              },
+              "100": {
+                "mules": 5,
+                "low": 2.2,
+                "high": 11.2
+              },
+              "200": {
+                "mules": 14,
+                "low": 8.4,
+                "high": 22.8
+              },
+              "500": {
+                "mules": 24,
+                "low": 16.2,
+                "high": 35.2
+              }
+            }
+          },
+          "outside the file": {
+            "mules": 82,
+            "pr_auc": 0.016,
+            "pr_auc_low": 0.009,
+            "pr_auc_high": 0.031,
+            "pr_auc_guessing": 0.0064,
+            "found": {
+              "50": {
+                "mules": 3,
+                "low": 1.0,
+                "high": 8.1
+              },
+              "100": {
+                "mules": 4,
+                "low": 1.6,
+                "high": 9.8
+              },
+              "200": {
+                "mules": 10,
+                "low": 5.5,
+                "high": 17.9
+              },
+              "500": {
+                "mules": 13,
+                "low": 7.6,
+                "high": 22.0
+              }
+            }
+          }
+        },
+        "logistic regression": {
+          "strict": {
+            "auc": 0.775,
+            "low": 0.728,
+            "high": 0.823,
+            "top_100": {
+              "alerts": 100,
+              "mules": 36,
+              "set_rate_percent": 1.11,
+              "times_better": 32.4,
+              "times_better_low": 24.54,
+              "times_better_high": 41.18
+            }
+          },
+          "late mules left out": {
+            "auc": 0.777,
+            "low": 0.73,
+            "high": 0.824,
+            "top_100": {
+              "alerts": 100,
+              "mules": 41,
+              "set_rate_percent": 1.12,
+              "times_better": 36.68,
+              "times_better_low": 28.51,
+              "times_better_high": 45.45
+            }
+          },
+          "in part_0396": {
+            "auc": 0.841,
+            "low": 0.78,
+            "high": 0.901,
+            "top_100": {
+              "alerts": 100,
+              "mules": 40,
+              "set_rate_percent": 5.96,
+              "times_better": 6.71,
+              "times_better_low": 5.19,
+              "times_better_high": 8.36
+            }
+          },
+          "not in part_0396": {
+            "auc": 0.717,
+            "low": 0.65,
+            "high": 0.784,
+            "top_100": {
+              "alerts": 100,
+              "mules": 20,
+              "set_rate_percent": 0.64,
+              "times_better": 31.21,
+              "times_better_low": 20.81,
+              "times_better_high": 45.07
+            }
+          },
+          "average_of_both_file_groups": 0.779,
+          "score_reveals_file": {
+            "auc": 0.426,
+            "low": 0.407,
+            "high": 0.444
+          },
+          "alerts_in_part_0396": 36,
+          "early_catches": {
+            "mules": 22,
+            "median_days_before_flag": 285.0
+          },
+          "everyone": {
+            "mules": 156,
+            "pr_auc": 0.209,
+            "pr_auc_low": 0.15,
+            "pr_auc_high": 0.286,
+            "pr_auc_guessing": 0.0111,
+            "found": {
+              "50": {
+                "mules": 25,
+                "low": 18.3,
+                "high": 31.7
+              },
+              "100": {
+                "mules": 36,
+                "low": 27.3,
+                "high": 45.8
+              },
+              "200": {
+                "mules": 50,
+                "low": 39.0,
+                "high": 62.9
+              },
+              "500": {
+                "mules": 70,
+                "low": 56.2,
+                "high": 86.6
+              }
+            }
+          },
+          "outside the file": {
+            "mules": 82,
+            "pr_auc": 0.155,
+            "pr_auc_low": 0.075,
+            "pr_auc_high": 0.251,
+            "pr_auc_guessing": 0.0064,
+            "found": {
+              "50": {
+                "mules": 16,
+                "low": 10.4,
+                "high": 22.9
+              },
+              "100": {
+                "mules": 20,
+                "low": 13.3,
+                "high": 28.9
+              },
+              "200": {
+                "mules": 26,
+                "low": 18.1,
+                "high": 36.7
+              },
+              "500": {
+                "mules": 32,
+                "low": 22.8,
+                "high": 44.5
+              }
+            }
+          }
+        },
+        "trees": {
+          "strict": {
+            "auc": 0.793,
+            "low": 0.748,
+            "high": 0.839,
+            "top_100": {
+              "alerts": 100,
+              "mules": 44,
+              "set_rate_percent": 1.11,
+              "times_better": 39.59,
+              "times_better_low": 31.2,
+              "times_better_high": 48.39
+            }
+          },
+          "late mules left out": {
+            "auc": 0.795,
+            "low": 0.749,
+            "high": 0.841,
+            "top_100": {
+              "alerts": 100,
+              "mules": 47,
+              "set_rate_percent": 1.12,
+              "times_better": 42.05,
+              "times_better_low": 33.56,
+              "times_better_high": 50.74
+            }
+          },
+          "in part_0396": {
+            "auc": 0.847,
+            "low": 0.788,
+            "high": 0.906,
+            "top_100": {
+              "alerts": 100,
+              "mules": 42,
+              "set_rate_percent": 5.96,
+              "times_better": 7.05,
+              "times_better_low": 5.5,
+              "times_better_high": 8.69
+            }
+          },
+          "not in part_0396": {
+            "auc": 0.744,
+            "low": 0.679,
+            "high": 0.808,
+            "top_100": {
+              "alerts": 100,
+              "mules": 25,
+              "set_rate_percent": 0.64,
+              "times_better": 39.01,
+              "times_better_low": 27.38,
+              "times_better_high": 53.53
+            }
+          },
+          "average_of_both_file_groups": 0.795,
+          "score_reveals_file": {
+            "auc": 0.46,
+            "low": 0.442,
+            "high": 0.477
+          },
+          "alerts_in_part_0396": 46,
+          "early_catches": {
+            "mules": 22,
+            "median_days_before_flag": 252.5
+          },
+          "everyone": {
+            "mules": 156,
+            "pr_auc": 0.247,
+            "pr_auc_low": 0.184,
+            "pr_auc_high": 0.327,
+            "pr_auc_guessing": 0.0111,
+            "found": {
+              "50": {
+                "mules": 25,
+                "low": 18.3,
+                "high": 31.7
+              },
+              "100": {
+                "mules": 44,
+                "low": 34.7,
+                "high": 53.8
+              },
+              "200": {
+                "mules": 61,
+                "low": 49.1,
+                "high": 74.4
+              },
+              "500": {
+                "mules": 79,
+                "low": 64.3,
+                "high": 96.3
+              }
+            }
+          },
+          "outside the file": {
+            "mules": 82,
+            "pr_auc": 0.179,
+            "pr_auc_low": 0.1,
+            "pr_auc_high": 0.286,
+            "pr_auc_guessing": 0.0064,
+            "found": {
+              "50": {
+                "mules": 20,
+                "low": 13.8,
+                "high": 26.9
+              },
+              "100": {
+                "mules": 25,
+                "low": 17.5,
+                "high": 34.3
+              },
+              "200": {
+                "mules": 29,
+                "low": 20.6,
+                "high": 40.1
+              },
+              "500": {
+                "mules": 35,
+                "low": 25.4,
+                "high": 47.9
+              }
+            }
+          }
+        }
+      },
+      "mules_in_top_100_by_seed": [
+        43,
+        45,
+        45,
+        45,
+        42
+      ],
+      "probabilities": {
+        "everyone": {
+          "accounts": 14038,
+          "expected_percent": 1.34,
+          "actual_percent": 1.11,
+          "actual_low": 0.95,
+          "actual_high": 1.3
+        },
+        "in part_0396": {
+          "accounts": 1242,
+          "expected_percent": 3.0,
+          "actual_percent": 5.96,
+          "actual_low": 4.77,
+          "actual_high": 7.42
+        },
+        "not in part_0396": {
+          "accounts": 12796,
+          "expected_percent": 1.18,
+          "actual_percent": 0.64,
+          "actual_low": 0.52,
+          "actual_high": 0.79
+        },
+        "lowest half": {
+          "accounts": 7019,
+          "expected_percent": 0.39,
+          "actual_percent": 0.43,
+          "actual_low": 0.3,
+          "actual_high": 0.61
+        },
+        "50-90%": {
+          "accounts": 5616,
+          "expected_percent": 1.14,
+          "actual_percent": 0.59,
+          "actual_low": 0.42,
+          "actual_high": 0.82
+        },
+        "90-99%": {
+          "accounts": 1263,
+          "expected_percent": 3.34,
+          "actual_percent": 3.17,
+          "actual_low": 2.33,
+          "actual_high": 4.28
+        },
+        "top 1%": {
+          "accounts": 140,
+          "expected_percent": 38.9,
+          "actual_percent": 37.86,
+          "actual_low": 30.25,
+          "actual_high": 46.11
+        }
+      },
+      "accounts_quiet_for_180_days": 588,
+      "differences": {
+        "everyone": {
+          "trees minus logistic regression": {
+            "mules_in_top_100": {
+              "difference": 8.0,
+              "low": 1.0,
+              "high": 15.0
+            },
+            "average_of_both_file_groups": {
+              "difference": 0.016,
+              "low": -0.02,
+              "high": 0.054
+            },
+            "pr_auc": {
+              "difference": 0.038,
+              "low": -0.003,
+              "high": 0.078
+            },
+            "verdict": "not shown to be different"
+          },
+          "trees minus rules": {
+            "mules_in_top_100": {
+              "difference": 39.0,
+              "low": 28.0,
+              "high": 49.0
+            },
+            "average_of_both_file_groups": {
+              "difference": 0.157,
+              "low": 0.108,
+              "high": 0.207
+            },
+            "pr_auc": {
+              "difference": 0.22,
+              "low": 0.155,
+              "high": 0.298
+            },
+            "verdict": "clearly better"
+          },
+          "logistic regression minus rules": {
+            "mules_in_top_100": {
+              "difference": 31.0,
+              "low": 22.0,
+              "high": 41.0
+            },
+            "average_of_both_file_groups": {
+              "difference": 0.14,
+              "low": 0.082,
+              "high": 0.196
+            },
+            "pr_auc": {
+              "difference": 0.183,
+              "low": 0.122,
+              "high": 0.257
+            },
+            "verdict": "clearly better"
+          }
+        },
+        "outside the file": {
+          "trees minus logistic regression": {
+            "mules_in_top_100": {
+              "difference": 5.0,
+              "low": 0.0,
+              "high": 11.0
+            },
+            "average_of_both_file_groups": {
+              "difference": 0.027,
+              "low": -0.018,
+              "high": 0.075
+            },
+            "pr_auc": {
+              "difference": 0.023,
+              "low": -0.028,
+              "high": 0.081
+            },
+            "verdict": "not shown to be different"
+          },
+          "trees minus rules": {
+            "mules_in_top_100": {
+              "difference": 21.0,
+              "low": 13.0,
+              "high": 30.0
+            },
+            "average_of_both_file_groups": {
+              "difference": 0.104,
+              "low": 0.041,
+              "high": 0.165
+            },
+            "pr_auc": {
+              "difference": 0.163,
+              "low": 0.086,
+              "high": 0.265
+            },
+            "verdict": "clearly better"
+          },
+          "logistic regression minus rules": {
+            "mules_in_top_100": {
+              "difference": 16.0,
+              "low": 8.0,
+              "high": 25.0
+            },
+            "average_of_both_file_groups": {
+              "difference": 0.078,
+              "low": 0.01,
+              "high": 0.143
+            },
+            "pr_auc": {
+              "difference": 0.14,
+              "low": 0.067,
+              "high": 0.234
+            },
+            "verdict": "clearly better"
+          }
+        }
+      }
+    }
+  }
+}

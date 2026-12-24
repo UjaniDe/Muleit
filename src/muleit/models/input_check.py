@@ -3,8 +3,8 @@
     uv run python -m muleit.models.input_check --data ~/muleit-data/rbih \\
         --derived ~/muleit-data/derived
 
-Compares every account at 30 June 2025 with every account at 31 December 2024, and doesn't say
-which set an account is in. The limits were fixed before the inputs were built.
+Compares every account at `--day` with every account at 31 December 2024, and doesn't say which
+set an account is in. The limits were fixed before the inputs were built.
 """
 
 import argparse
@@ -26,7 +26,6 @@ from muleit.eval.snapshots import TEST, TRAIN
 from muleit.models import features
 from muleit.models.dataset import VERSIONS, fill
 
-DAYS = {"known": TRAIN[-1].day, "test": TEST.day}
 WEEKS = 26
 # All three limits are an ASSUMPTION.
 LOWEST_WEEK = 0.8  # any of the last five weeks, against the average of the weeks before them
@@ -104,16 +103,18 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--derived", type=Path, required=True)
+    parser.add_argument("--day", type=date.fromisoformat, default=TEST.day)
     parser.add_argument("--built", type=Path, help="inputs already built by an earlier check")
     parser.add_argument("--runs", type=Path, default=Path("runs"))
     args = parser.parse_args()
     data, derived = args.data.expanduser(), args.derived.expanduser()
     run = start_run("input-check")
+    days = {"known": TRAIN[-1].day, "test": args.day}
     paths = rbih.all_transactions(data)
     folder = (args.built or derived / "input-check" / run["run_id"]).expanduser()
     if not args.built:
         for version, used in zip(VERSIONS, (paths, paths[:-1]), strict=True):
-            features.build(used, (DAYS["test"],), folder / VERSIONS[version], 4)
+            features.build(used, (days["test"],), folder / VERSIONS[version], 4)
     with ProcessPoolExecutor(4, initializer=pa.set_cpu_count, initargs=(2,)) as pool:
         each = list(pool.map(per_day, paths))
 
@@ -122,13 +123,13 @@ def main() -> int:
         name: sorted(
             a["account_id"] for a in opened if date.fromisoformat(a["account_opening_date"]) <= day
         )
-        for name, day in DAYS.items()
+        for name, day in days.items()
     }
     result = {}
     for version, used in zip(VERSIONS, (each, each[:-1]), strict=True):
         counts = sum(used, Counter())
         found = {}
-        for name, day in DAYS.items():
+        for name, day in days.items():
             source = (folder if name == "test" else derived) / VERSIONS[version]
             table = pq.read_table(source / f"features-{day}.parquet")
             found[name] = describe(open_by[name], table) | {
@@ -138,8 +139,8 @@ def main() -> int:
                 "transactions_per_day": by_day(counts, day),
             }
         wrong = problems(
-            DAYS["test"],
-            max(d for d in counts if d <= DAYS["test"]),
+            days["test"],
+            max(d for d in counts if d <= days["test"]),
             found["test"]["transactions_per_week"],
             found["known"],
             found["test"],
