@@ -58,8 +58,8 @@ def renumbered(ids: Columns, rng: np.random.Generator) -> Columns:
 
 def laundered_before(ids: Columns, labels: np.ndarray, fit: np.ndarray) -> np.ndarray:
     """Payments where either account was in a laundering payment on the days learned from."""
-    ends = [ids["from_bank"] * 2.0**40 + ids["from_account"]]
-    ends.append(ids["to_bank"] * 2.0**40 + ids["to_account"])
+    whole = {name: column.astype(np.int64) for name, column in ids.items()}  # floats would round
+    ends = [(whole[f"{end}_bank"] << 40) + whole[f"{end}_account"] for end in ("from", "to")]
     seen = np.concatenate([end[fit & (labels == 1)] for end in ends])
     return np.isin(ends[0], seen) | np.isin(ends[1], seen)
 

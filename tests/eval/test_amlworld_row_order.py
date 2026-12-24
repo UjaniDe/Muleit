@@ -46,3 +46,18 @@ def test_laundered_before_uses_only_the_days_learned_from() -> None:
     labels = np.array([1, 0, 1, 0])
     # The last payment has the same account number at another bank, so it is another account.
     assert laundered_before(ids(), labels, fit).tolist() == [True, True, False, False]
+
+
+def test_accounts_with_close_numbers_at_a_large_bank_stay_apart() -> None:
+    first = float(0x8000EBD30)
+    found = laundered_before(
+        {
+            "from_account": np.array([first, first + 16]),
+            "to_account": np.array([first, first + 16]),
+            "from_bank": np.array([356_000.0, 356_000.0]),
+            "to_bank": np.array([356_000.0, 356_000.0]),
+        },
+        np.array([1, 0]),
+        np.array([True, False]),
+    )
+    assert found.tolist() == [True, False]
