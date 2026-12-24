@@ -1,6 +1,6 @@
 # Plan: the graph model on AMLworld
 
-Status: step 4 stopped by the disk rule before a timing run could be saved
+Status: step 4 done. Forecast is over 12 hours, so step 5 waits for a decision on speed
 
 Approved on 24 December 2026: the M1 gate wording and step 1. Later steps need approval one at a time.
 The rules below were committed in `a51edf8`, before anything was downloaded. Since then the results
@@ -51,7 +51,7 @@ less than 5 GB free, the step stops and I ask you. The download code enforces th
 The sampler `pyg-lib` 0.10.0 has a Mac version for PyTorch 2.15, but not for 2.16. So we pin 2.15 and
 try it on a ten-payment example first.
 
-**Training time: roughly 10 to 25 hours in total, run in the background. `ASSUMPTION` until timed.** This
+**Training time: my guess was 10 to 25 hours in total. It was far too low, see the timing below.** This
 is higher than my first guess of 5 to 13, because the stronger design does more work for each payment.
 
 - The authors' simpler network took 12,510 seconds on an RTX 3090 GPU just to read links both ways.
@@ -59,8 +59,13 @@ is higher than my first guess of 5 to 13, because the stronger design does more 
 - We sample 15 and 10 neighbours, not 100 and 100. We train on every laundering payment and 100 ordinary
   payments for each one.
 - That is 16 runs: 6 settings, 5 seeds with real links and 5 with shuffled links.
-- **Timing: TBD.** On 24 December 2026 free disk space fell below 5 GB during the short run, so it stopped before
-  anything was saved. It has to be repeated.
+- **Timed on 24 December 2026: 83 to 665 hours for step 5, far over the limit.** Run `amlworld-timing-20261224T170302Z-113b476`.
+  One batch takes 1.4 seconds at width 20 and 3.3 at width 40, and reads about 95,000 links. The low figure is 4
+  passes for every training run, the high one 20. The Mac's graphics chip was slower: 127 to 969 hours, run
+  `amlworld-timing-20261224T170401Z-113b476`. An earlier attempt stopped at the disk limit and saved nothing.
+- **Proposed, not decided:** each pass uses all 2,530 laundering payments and 100,000 normal ones, drawn fresh each
+  time and weighted back to their real share. From the same timings, that is about 6 to 33 hours. The network would
+  see fewer normal payments than the trees did, and the report would say so.
 - We time one short run before any validation result exists. **If the forecast is over 12 hours, I stop
   and ask you.** Any change to make it faster, such as fewer neighbours, is made then or not at all, and
   applies to real and shuffled links alike.

@@ -1,0 +1,40 @@
+{
+  "run_id": "amlworld-timing-20261224T170302Z-113b476",
+  "commit": "113b476ef224c275a17fc720a18a7a15c53f0eb1",
+  "uncommitted_changes": false,
+  "python": "3.12.4",
+  "data_source": "IBM AMLworld HI-Small (synthetic), 1-6 September. No score reported",
+  "seed": 20261224,
+  "payments": 2767865,
+  "batch": 1024,
+  "steps_timed": 6,
+  "threads": 4,
+  "seconds_to_get_ready": 5.4,
+  "limit_hours": 12,
+  "devices": {
+    "cpu": {
+      "by_width": {
+        "20": {
+          "sampling_seconds": 0.049,
+          "learning_seconds": 1.357,
+          "scoring_seconds": 0.344,
+          "links_per_batch": 95240,
+          "parameters": 60691
+        },
+        "40": {
+          "sampling_seconds": 0.069,
+          "learning_seconds": 3.225,
+          "scoring_seconds": 0.705,
+          "links_per_batch": 95240,
+          "parameters": 225631
+        }
+      },
+      "forecast": {
+        "hours_fewest_passes_width_20": 83.0,
+        "hours_fewest_passes_width_40": 135.3,
+        "hours_most_passes_width_20": 407.4,
+        "hours_most_passes_width_40": 665.3
+      }
+    }
+  }
+}
