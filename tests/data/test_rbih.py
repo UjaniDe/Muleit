@@ -185,3 +185,14 @@ def test_dates_can_be_text_or_real_dates(data, as_dates):
 def test_missing_files_are_reported_clearly(tmp_path):
     with pytest.raises(FileNotFoundError, match="accounts"):
         inspect(tmp_path)
+
+
+def test_a_partial_download_is_refused(data, monkeypatch):
+    with pytest.raises(FileNotFoundError, match="2 of 396"):
+        rbih.all_transactions(data)
+    monkeypatch.setattr(rbih, "TRANSACTION_FILES", 2)
+    assert len(rbih.all_transactions(data)) == 2
+    cut_short = data / "transactions/batch-2/part_0101.parquet"
+    cut_short.write_bytes(cut_short.read_bytes()[:-100])
+    with pytest.raises(pa.ArrowInvalid):
+        rbih.all_transactions(data)

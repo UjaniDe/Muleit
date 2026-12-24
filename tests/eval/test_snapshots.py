@@ -1,0 +1,37 @@
+from datetime import date
+
+import pytest
+
+from muleit.eval.snapshots import TEST, TRAIN, VALIDATION, Account, Snapshot, examples
+
+SNAPSHOT = Snapshot(date(2024, 6, 30), date(2024, 12, 31))
+
+
+def judge(opened, flagged, scoring=True):
+    labels, left_out = examples([Account("a", opened, flagged)], SNAPSHOT, scoring=scoring)
+    return labels.get("a", next(iter(left_out), None))
+
+
+@pytest.mark.parametrize(
+    ("opened", "flagged", "expected"),
+    [
+        (date(2020, 1, 1), None, 0),
+        (date(2024, 6, 30), None, 0),
+        (date(2024, 7, 1), None, "not open yet"),
+        (date(2020, 1, 1), date(2024, 6, 30), "already flagged"),
+        (date(2020, 1, 1), date(2024, 7, 1), 1),
+        (date(2020, 1, 1), date(2024, 12, 31), 1),
+        (date(2020, 1, 1), date(2025, 1, 1), "flagged after the window"),
+        (date(2024, 5, 1), date(2024, 4, 1), "flagged before opening"),
+    ],
+)
+def test_who_counts_at_a_snapshot(opened, flagged, expected):
+    assert judge(opened, flagged) == expected
+
+
+def test_training_treats_a_later_mule_as_not_yet_known():
+    assert judge(date(2020, 1, 1), date(2025, 1, 1), scoring=False) == 0
+
+
+def test_training_answers_are_all_known_before_the_test_begins():
+    assert all(snapshot.window_end <= TEST.day for snapshot in (*TRAIN, VALIDATION))

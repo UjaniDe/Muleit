@@ -19,6 +19,8 @@ class Use(StrEnum):
     BANNED = "never a model input"
 
 
+TRANSACTION_FILES = 396
+
 COLUMNS: dict[str, dict[str, Use]] = {
     "accounts": {
         "account_id": Use.ID,
@@ -66,6 +68,16 @@ def files(data_dir: Path, table: str) -> list[Path]:
     found = sorted(data_dir.glob(pattern or f"{table}.parquet"))
     if not found:
         raise FileNotFoundError(f"No {table} files in {data_dir}")
+    return found
+
+
+def all_transactions(data_dir: Path) -> list[Path]:
+    """Every transaction file. Refuses a partial download, which would quietly skew results."""
+    found = files(data_dir, "transactions")
+    if len(found) != TRANSACTION_FILES:
+        raise FileNotFoundError(f"Found {len(found)} of {TRANSACTION_FILES} transaction files")
+    for path in found:
+        pq.read_schema(path)  # fails if the file is cut short, because the schema is at the end
     return found
 
 
