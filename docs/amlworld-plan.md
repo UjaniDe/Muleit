@@ -1,6 +1,6 @@
 # Plan: the graph model on AMLworld
 
-Status: steps 1 and 2 done, waiting for decisions on step 3
+Status: step 3 approved and running
 
 Approved on 24 December 2026: the M1 gate wording and step 1. Later steps need approval one at a time.
 The rules below were committed in `a51edf8`, before anything was downloaded. Since then only step 1's
@@ -236,9 +236,9 @@ without it scored 0.050 instead of 0.045. That gap is small, has no interval, an
 **4. Many of the same accounts come back.** 49% of laundering on 5-6 September involves an account already seen
 laundering on days 1-4. So a good score may partly mean "recognised a busy account", not "found a new one".
 
-#### Proposed, not built: needs your decision
+#### Decided on 24 December 2026, before step 3
 
-| Question | Proposal |
+| Question | Decision |
 |---|---|
 | File order and account numbers | When payments are loaded: mix the order inside each minute with a fixed seed, give accounts random numbers, and drop the row number. Test that doing it with another seed changes no input to models 1-3. The locked files stay as they are |
 | Payment type | Keep it for every model, since a bank knows it. **Also report PR-AUC on ACH payments alone**, to show whether a model does more than spot ACH. It decides nothing |
@@ -318,13 +318,39 @@ result. A bug may be fixed only if a failing test shows it, and the report must 
   September. The highest wins.
 - Trees may grow to 1,000 rounds and the network may train for 20 passes. Both stop early on the same
   validation sample: after 50 rounds, or 3 passes, without improvement.
-- Everything else is fixed: 15 and 10 neighbours, 1,024 payments a batch, dropout 0.1, and laundering
-  payments weighted 7 times. The network's values sit inside the ranges the authors searched [1], or close
+- The validation sample used for stopping early holds every laundering payment and 100,000 normal ones, with
+  the normal ones weighted back up to their real share.
+- **In every model, laundering payments are weighted 7 times** when training.
+- Fixed for the trees: each round sees 80% of payments and 80% of columns, and leaves use XGBoost's default
+  minimum weight of 1. These, and the list of link features below, were committed before any validation score.
+- Fixed for the network: 15 and 10 neighbours, 1,024 payments a batch and dropout 0.1. The network's values sit inside the ranges the authors searched [1], or close
   to their chosen ones.
 - **Equal tries, not equal time.** The network will use far more computing than the others, and the report
   gives the time for each.
 - Giving shuffled links the settings chosen for real links could slightly favour real links. The report says so.
 - Five seeds is above your minimum of three, and matches the M1 gate.
+
+### Link features for model 3, fixed now
+
+34 inputs in `src/muleit/models/amlworld_inputs.py`. All use earlier minutes only.
+
+| For the sender and for the receiver (15 each) | |
+|---|---|
+| Payments sent and received | In all earlier days, and in the last 24 hours |
+| Different partners | Paid, and paid by |
+| Average amount | Sent and received |
+| Time since the last payment | Sent and received |
+| ACH payments | Sent and received |
+| Two steps away | How much the accounts that paid it had sent and received, and how much the accounts it paid had received, at the time of those payments |
+
+| For the pair (4) | |
+|---|---|
+| Earlier payments | The same way, and back the other way |
+| Time since the last | The same way |
+| Money passed on | What the sender received in the last 24 hours, divided by this amount |
+
+ACH counts are included because the network can see the type of each earlier payment too. Amounts are not
+converted between currencies, for either model. That may hurt both.
 
 ### Shuffled links
 

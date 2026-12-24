@@ -105,6 +105,14 @@ def load(path: Path) -> pa.Table:
     )
 
 
+def before(times: np.ndarray, asked: np.ndarray) -> np.ndarray:
+    """How many of the sorted `times` are strictly before each time asked about.
+
+    Every model's history goes through this, so the same-minute rule can't differ between them.
+    """
+    return np.searchsorted(times, asked, side="left")
+
+
 def earlier(minutes: np.ndarray) -> np.ndarray:
     """For payments in time order, how many came in strictly earlier minutes.
 
@@ -113,7 +121,7 @@ def earlier(minutes: np.ndarray) -> np.ndarray:
     """
     if np.any(np.diff(minutes) < 0):
         raise ValueError("Payments must be in time order.")
-    return np.searchsorted(minutes, minutes, side="left")
+    return before(minutes, minutes)
 
 
 def main() -> int:
