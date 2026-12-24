@@ -139,8 +139,8 @@ def main() -> int:
     args = parser.parse_args()
     data, derived = args.data.expanduser(), args.derived.expanduser()
     run = start_run("shortcut-test")
-    train = development_examples(data, derived, "train")
-    (validation,) = development_examples(data, derived, "validation")
+    train = [found.labels for found in development_examples(data, derived, "train")]
+    validation = development_examples(data, derived, "validation")[0].labels
     results = {
         name: measure(inputs, train, validation)
         for name, inputs in build_inputs(data, derived).items()

@@ -53,26 +53,38 @@ def load_labelled(data_dir: Path) -> list[Account]:
     return loaded
 
 
-def examples(
-    accounts: Iterable[Account], snapshot: Snapshot, *, scoring: bool
-) -> tuple[dict[str, int], Counter]:
-    """Labels for the accounts that can be judged at this snapshot, and why others were left out.
+@dataclass(frozen=True)
+class Examples:
+    """The accounts that can be judged at a snapshot.
 
-    An account flagged after the window is a mule nobody knew about yet. Training treats it as
-    unflagged, as a bank would have. Scoring leaves it out, since calling it innocent is wrong.
+    `late` holds mules flagged only after the window, with their flag dates. Nobody knew about them
+    yet, so in `labels` they count as 0. That is the strict scoring: an alert on one is a false
+    alarm.
     """
+
+    labels: dict[str, int]
+    late: dict[str, date]
+    left_out: Counter
+
+    def without_late(self) -> dict[str, int]:
+        """The gentler scoring, always reported next to the strict one."""
+        return {name: label for name, label in self.labels.items() if name not in self.late}
+
+
+def examples(accounts: Iterable[Account], snapshot: Snapshot) -> Examples:
     labels: dict[str, int] = {}
+    late: dict[str, date] = {}
     left_out: Counter = Counter()
     for account in accounts:
         flagged = account.flagged
         if flagged and flagged < account.opened:
             left_out["flagged before opening"] += 1
         elif account.opened > snapshot.day:
-            left_out["not open yet"] += 1
+            left_out["mules not open yet" if flagged else "others not open yet"] += 1
         elif flagged and flagged <= snapshot.day:
             left_out["already flagged"] += 1
-        elif flagged and flagged > snapshot.window_end and scoring:
-            left_out["flagged after the window"] += 1
         else:
             labels[account.account_id] = int(flagged is not None and flagged <= snapshot.window_end)
-    return labels, left_out
+            if flagged and flagged > snapshot.window_end:
+                late[account.account_id] = flagged
+    return Examples(labels, late, left_out)

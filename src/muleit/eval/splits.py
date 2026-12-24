@@ -1,6 +1,9 @@
 """Divides accounts into training, validation and a locked test set.
 
-    uv run python -m muleit.eval.splits --data ~/muleit-data/rbih --derived ~/muleit-data/derived
+    uv run python -m muleit.eval.splits preview --data ~/muleit-data/rbih \\
+        --derived ~/muleit-data/derived
+    uv run python -m muleit.eval.splits lock --data ~/muleit-data/rbih \\
+        --derived ~/muleit-data/derived --run <run ID of the approved preview>
 
 There are no scam-ring labels, so accounts that share unusually many counterparties are treated as a
 possible ring and kept in one set. No labels are used to form the groups.
@@ -21,7 +24,15 @@ import pyarrow.parquet as pq
 
 from muleit.data import rbih
 from muleit.eval.runs import save_run, start_run
-from muleit.eval.snapshots import TEST, TRAIN, VALIDATION, examples, load_labelled
+from muleit.eval.snapshots import (
+    TEST,
+    TRAIN,
+    VALIDATION,
+    Account,
+    Examples,
+    examples,
+    load_labelled,
+)
 
 SHARES = {"train": 0.60, "validation": 0.15, "test": 0.25}
 HUB_SHARE = 0.01  # a counterparty used by more than 1% of accounts says nothing about a ring
@@ -127,8 +138,11 @@ def choose_set(group: str, seed: int) -> str:
     return name
 
 
-def fingerprint(labels: dict[str, int]) -> str:
-    return hashlib.sha256(json.dumps(sorted(labels.items())).encode()).hexdigest()
+def fingerprint(chosen: Examples) -> str:
+    """Covers the late-flagged accounts too, so neither way of scoring can change unnoticed."""
+    late = sorted((name, str(day)) for name, day in chosen.late.items())
+    content = json.dumps([sorted(chosen.labels.items()), late])
+    return hashlib.sha256(content.encode()).hexdigest()
 
 
 def load_split(derived: Path) -> dict[str, str]:
@@ -136,100 +150,119 @@ def load_split(derived: Path) -> dict[str, str]:
     return dict(zip(*(column.to_pylist() for column in table.columns), strict=True))
 
 
-def development_examples(data_dir: Path, derived: Path, name: str) -> list[dict[str, int]]:
-    """Labels for `train` (one dict per snapshot) or `validation`. Never the test set."""
+def choose(accounts: list[Account], split: dict[str, str], name: str) -> list[Account]:
+    return [account for account in accounts if split[account.account_id] == name]
+
+
+def held_out(accounts: list[Account], split: dict[str, str]) -> Examples:
+    """The test examples. Only `open_test` may hand these to anything that scores a model."""
+    return examples(choose(accounts, split, "test"), TEST)
+
+
+def development_examples(data_dir: Path, derived: Path, name: str) -> list[Examples]:
+    """`train` (one item per snapshot) or `validation`. Never the test set."""
     if name not in ("train", "validation"):
         raise ValueError("The test set can only be opened with open_test")
-    split = load_split(derived)
-    accounts = [a for a in load_labelled(data_dir) if split[a.account_id] == name]
-    snapshots = TRAIN if name == "train" else (VALIDATION,)
-    return [examples(accounts, s, scoring=name == "validation")[0] for s in snapshots]
+    chosen = choose(load_labelled(data_dir), load_split(derived), name)
+    return [examples(chosen, s) for s in (TRAIN if name == "train" else (VALIDATION,))]
 
 
 def open_test(
     data_dir: Path, derived: Path, reason: str, lock: Path = LOCK, log: Path = LOG
-) -> dict[str, int]:
-    """Labels for the locked test set. Every call is logged before anything is returned."""
-    labels = test_labels(load_labelled(data_dir), load_split(derived))
-    if fingerprint(labels) != json.loads(lock.read_text())["sha256"]:
+) -> Examples:
+    """The locked test set. Every call is logged before anything is returned."""
+    chosen = held_out(load_labelled(data_dir), load_split(derived))
+    if fingerprint(chosen) != json.loads(lock.read_text())["sha256"]:
         raise ValueError("The test set has changed since it was locked")
     run = start_run("open-test")
     with log.open("a") as file:
         entry = {"time": datetime.now(UTC).isoformat(), "commit": run["commit"], "reason": reason}
         file.write(json.dumps(entry) + "\n")
-    return labels
+    return chosen
 
 
-def test_labels(accounts: list, split: dict[str, str]) -> dict[str, int]:
-    chosen = [account for account in accounts if split[account.account_id] == "test"]
-    return examples(chosen, TEST, scoring=True)[0]
-
-
-# The name starts with "test", so stop pytest collecting it wherever it is imported.
-test_labels.__test__ = False
-
-
-def summarise(accounts: list, split: dict[str, str]) -> dict:
+def summarise(accounts: list[Account], split: dict[str, str]) -> dict:
+    """Counts for every set and snapshot. Says nothing about how any model does."""
     result = {}
-    for name in SHARES:
-        chosen = [account for account in accounts if split[account.account_id] == name]
-        snapshots = {"train": TRAIN, "validation": (VALIDATION,), "test": (TEST,)}[name]
-        result[name] = {"accounts": len(chosen), "snapshots": {}}
+    for name, snapshots in [("train", TRAIN), ("validation", (VALIDATION,)), ("test", (TEST,))]:
+        chosen = choose(accounts, split, name)
+        result[name] = {
+            "accounts": len(chosen),
+            "mules_flagged_at_any_time": sum(a.flagged is not None for a in chosen),
+            "snapshots": [],
+        }
         for snapshot in snapshots:
-            labels, left_out = examples(chosen, snapshot, scoring=name != "train")
-            result[name]["snapshots"][str(snapshot.day)] = {
-                "examples": len(labels),
-                "mules": sum(labels.values()),
-                "left_out": dict(left_out),
-            }
+            found = examples(chosen, snapshot)
+            result[name]["snapshots"].append(
+                {
+                    "history_up_to": str(snapshot.day),
+                    "mules_flagged_by": str(snapshot.window_end),
+                    "scored": len(found.labels),
+                    "mules": sum(found.labels.values()),
+                    "late_flagged_mules": len(found.late),
+                    "left_out": dict(sorted(found.left_out.items())),
+                }
+            )
     return result
+
+
+def preview(data: Path, derived: Path, seed: int, runs: Path) -> Path:
+    """Build the split and describe it. Locks nothing."""
+    run = start_run("detection-split")
+    paths = rbih.all_transactions(data)
+    groups, rings = possible_rings(counterparty_pairs(paths), random.Random(seed))
+    accounts = load_labelled(data)
+    # An account with no transactions can't be in a ring, so it is its own group.
+    split = {
+        a.account_id: choose_set(groups.get(a.account_id, a.account_id), seed) for a in accounts
+    }
+    derived.mkdir(parents=True, exist_ok=True)
+    table = pa.table({"account_id": list(split), "set": list(split.values())})
+    pq.write_table(table, derived / "split.parquet")
+    result = {
+        "files": len(paths),
+        "seed": seed,
+        "labelled_accounts_without_transactions": sum(a.account_id not in groups for a in accounts),
+        "possible_rings": rings,
+        "sets": summarise(accounts, split),
+        "test_sha256": fingerprint(held_out(accounts, split)),
+    }
+    return save_run(runs, run | {"data_source": "RBIH-NFPC-Phase-2", "result": result})
+
+
+def lock_test(data: Path, derived: Path, approved: Path, lock: Path = LOCK) -> None:
+    """Lock exactly the test set that was shown in an approved preview."""
+    record = json.loads(approved.read_text())
+    if fingerprint(held_out(load_labelled(data), load_split(derived))) != (
+        record["result"]["test_sha256"]
+    ):
+        raise ValueError("The split has changed since that preview")
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    with lock.open("x") as file:  # a lock is never replaced
+        content = {"sha256": record["result"]["test_sha256"], "run_id": record["run_id"]}
+        json.dump(content, file, indent=2)
+        file.write("\n")
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("action", choices=["preview", "lock"])
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--derived", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=20261224)
     parser.add_argument("--runs", type=Path, default=Path("runs"))
+    parser.add_argument("--run", help="for lock: the run ID of the approved preview")
     args = parser.parse_args()
-    if LOCK.exists():
-        print(f"{LOCK} exists: the test set is already locked, so the split can't be rebuilt.")
-        return 1
-
     data, derived = args.data.expanduser(), args.derived.expanduser()
-    run = start_run("detection-split")
-    paths = rbih.all_transactions(data)
-    groups, rings = possible_rings(counterparty_pairs(paths), random.Random(args.seed))
-    accounts = load_labelled(data)
-    # An account with no transactions can't be in a ring, so it is its own group.
-    split = {
-        a.account_id: choose_set(groups.get(a.account_id, a.account_id), args.seed)
-        for a in accounts
-    }
-    derived.mkdir(parents=True, exist_ok=True)
-    pq.write_table(
-        pa.table({"account_id": list(split), "set": list(split.values())}),
-        derived / "split.parquet",
-    )
-    labels = test_labels(accounts, split)
-    result = {
-        "files": len(paths),
-        "seed": args.seed,
-        "labelled_accounts_without_transactions": sum(a.account_id not in groups for a in accounts),
-        "possible_rings": rings,
-        "sets": summarise(accounts, split),
-        "test_sha256": fingerprint(labels),
-    }
-    path = save_run(args.runs, run | {"data_source": "RBIH-NFPC-Phase-2", "result": result})
-    LOCK.parent.mkdir(exist_ok=True)
-    lock = {
-        "sha256": fingerprint(labels),
-        "accounts": len(labels),
-        "mules": sum(labels.values()),
-        "run_id": run["run_id"],
-    }
-    LOCK.write_text(json.dumps(lock, indent=2) + "\n")
-    print(path.read_text())
+    if LOCK.exists():
+        parser.error(f"{LOCK} exists: the test set is already locked")
+    if args.action == "preview":
+        print(preview(data, derived, args.seed, args.runs).read_text())
+    elif not args.run:
+        parser.error("lock needs --run")
+    else:
+        lock_test(data, derived, args.runs / f"{args.run}.json")
+        print(f"Locked {LOCK}")
     return 0
 
 

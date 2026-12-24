@@ -63,27 +63,44 @@ def test_sets_have_roughly_the_right_sizes_and_never_change():
     assert any(splits.choose_set(n, 1) != splits.choose_set(n, 2) for n in names[:50])
 
 
+ACCOUNTS = [
+    Account("innocent", date(2020, 1, 1), None),
+    Account("mule", date(2020, 1, 1), date(2025, 8, 1)),
+    Account("late", date(2020, 1, 1), date(2026, 2, 1)),
+    Account("training", date(2020, 1, 1), date(2025, 8, 1)),
+]
+
+
+def save_split(folder, sets):
+    names = [account.account_id for account in ACCOUNTS]
+    pq.write_table(pa.table({"account_id": names, "set": sets}), folder / "split.parquet")
+
+
 @pytest.fixture
-def locked(tmp_path, monkeypatch):
-    accounts = [
-        Account("innocent", date(2020, 1, 1), None),
-        Account("mule", date(2020, 1, 1), date(2025, 8, 1)),
-        Account("training", date(2020, 1, 1), date(2025, 8, 1)),
-    ]
-    monkeypatch.setattr(splits, "load_labelled", lambda _: accounts)
-    names = [account.account_id for account in accounts]
-    table = pa.table({"account_id": names, "set": ["test", "test", "train"]})
-    pq.write_table(table, tmp_path / "split.parquet")
-    lock, log = tmp_path / "lock.json", tmp_path / "log.jsonl"
-    lock.write_text(json.dumps({"sha256": splits.fingerprint({"innocent": 0, "mule": 1})}))
-    return tmp_path, lock, log
+def previewed(tmp_path, monkeypatch):
+    """A split and its saved preview, not locked yet."""
+    monkeypatch.setattr(splits, "load_labelled", lambda _: ACCOUNTS)
+    save_split(tmp_path, ["test", "test", "test", "train"])
+    shown = splits.fingerprint(splits.held_out(ACCOUNTS, splits.load_split(tmp_path)))
+    (tmp_path / "preview.json").write_text(
+        json.dumps({"run_id": "preview", "result": {"test_sha256": shown}})
+    )
+    return tmp_path
+
+
+@pytest.fixture
+def locked(previewed):
+    lock, log = previewed / "lock.json", previewed / "log.jsonl"
+    splits.lock_test(previewed, previewed, previewed / "preview.json", lock)
+    return previewed, lock, log
 
 
 def test_opening_the_test_set_is_logged(locked):
     folder, lock, log = locked
     for reason in ["first", "second"]:
-        labels = splits.open_test(folder, folder, reason, lock, log)
-        assert labels == {"innocent": 0, "mule": 1}
+        found = splits.open_test(folder, folder, reason, lock, log)
+        assert found.labels == {"innocent": 0, "mule": 1, "late": 0}
+        assert found.late == {"late": date(2026, 2, 1)}
     assert [json.loads(line)["reason"] for line in log.read_text().splitlines()] == [
         "first",
         "second",
@@ -92,15 +109,49 @@ def test_opening_the_test_set_is_logged(locked):
 
 def test_a_changed_test_set_is_refused(locked):
     folder, lock, log = locked
-    changed = pa.table({"account_id": ["innocent", "mule", "training"], "set": ["test"] * 3})
-    pq.write_table(changed, folder / "split.parquet")
+    save_split(folder, ["test"] * 4)
     with pytest.raises(ValueError, match="changed"):
         splits.open_test(folder, folder, "x", lock, log)
     assert not log.exists()
+
+
+def test_a_change_to_a_late_mule_is_refused(locked, monkeypatch):
+    # Strict labels stay the same here, so only the late part of the lock can notice.
+    folder, lock, log = locked
+    changed = [a if a.account_id != "late" else Account("late", a.opened, None) for a in ACCOUNTS]
+    monkeypatch.setattr(splits, "load_labelled", lambda _: changed)
+    with pytest.raises(ValueError, match="changed"):
+        splits.open_test(folder, folder, "x", lock, log)
+
+
+def test_only_the_split_that_was_shown_can_be_locked(previewed):
+    save_split(previewed, ["test", "test", "train", "train"])
+    with pytest.raises(ValueError, match="changed since that preview"):
+        splits.lock_test(previewed, previewed, previewed / "preview.json", previewed / "lock.json")
+    assert not (previewed / "lock.json").exists()
+
+
+def test_a_lock_is_never_replaced(locked):
+    folder, lock, _ = locked
+    with pytest.raises(FileExistsError):
+        splits.lock_test(folder, folder, folder / "preview.json", lock)
+
+
+def test_preview_describes_every_set_and_locks_nothing(tmp_path, monkeypatch):
+    monkeypatch.setattr(splits, "load_labelled", lambda _: ACCOUNTS)
+    monkeypatch.setattr(splits.rbih, "all_transactions", lambda _: [])
+    pairs = pa.table({"account_id": ["mule", "late"], "counterparty_id": ["x", "y"]})
+    monkeypatch.setattr(splits, "counterparty_pairs", lambda _: pairs)
+    monkeypatch.chdir(splits.Path(__file__).parents[2])
+    path = splits.preview(tmp_path, tmp_path, 1, tmp_path)
+    sets = json.loads(path.read_text())["result"]["sets"]
+    assert sum(part["accounts"] for part in sets.values()) == 4
+    assert [len(part["snapshots"]) for part in sets.values()] == [5, 1, 1]
+    assert {p.name for p in tmp_path.iterdir()} == {path.name, "split.parquet"}
 
 
 def test_development_code_cannot_ask_for_the_test_set(locked):
     folder, _, _ = locked
     with pytest.raises(ValueError):
         splits.development_examples(folder, folder, "test")
-    assert splits.development_examples(folder, folder, "train")[0] == {"training": 0}
+    assert splits.development_examples(folder, folder, "train")[0].labels == {"training": 0}
