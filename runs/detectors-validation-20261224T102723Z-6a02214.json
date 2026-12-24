@@ -1,0 +1,1070 @@
+{
+  "run_id": "detectors-validation-20261224T102723Z-6a02214",
+  "commit": "6a0221425b0981371c7a1f59311179e081d79664",
+  "uncommitted_changes": false,
+  "python": "3.12.4",
+  "data_source": "RBIH-NFPC-Phase-2",
+  "scored_on": "validation",
+  "result": {
+    "all rows": {
+      "rules": {
+        "strict": {
+          "auc": 0.552,
+          "low": 0.514,
+          "high": 0.591,
+          "top_100": {
+            "alerts": 100,
+            "mules": 0,
+            "set_rate_percent": 1.11,
+            "times_better": 0.0,
+            "times_better_low": 0.0,
+            "times_better_high": 3.33
+          }
+        },
+        "late mules left out": {
+          "auc": 0.553,
+          "low": 0.515,
+          "high": 0.591,
+          "top_100": {
+            "alerts": 100,
+            "mules": 0,
+            "set_rate_percent": 1.12,
+            "times_better": 0.0,
+            "times_better_low": 0.0,
+            "times_better_high": 3.31
+          }
+        },
+        "in part_0396": {
+          "auc": 0.522,
+          "low": 0.465,
+          "high": 0.579,
+          "top_100": {
+            "alerts": 100,
+            "mules": 3,
+            "set_rate_percent": 5.96,
+            "times_better": 0.5,
+            "times_better_low": 0.17,
+            "times_better_high": 1.42
+          }
+        },
+        "not in part_0396": {
+          "auc": 0.547,
+          "low": 0.494,
+          "high": 0.599,
+          "top_100": {
+            "alerts": 100,
+            "mules": 0,
+            "set_rate_percent": 0.64,
+            "times_better": 0.0,
+            "times_better_low": 0.0,
+            "times_better_high": 5.77
+          }
+        },
+        "average_of_both_file_groups": 0.534,
+        "score_reveals_file": {
+          "auc": 0.542,
+          "low": 0.527,
+          "high": 0.556
+        },
+        "alerts_in_part_0396": 13,
+        "early_catches": {
+          "mules": 2,
+          "median_days_before_flag": 272.5
+        }
+      },
+      "trees": {
+        "strict": {
+          "auc": 0.778,
+          "low": 0.731,
+          "high": 0.824,
+          "top_100": {
+            "alerts": 100,
+            "mules": 31,
+            "set_rate_percent": 1.11,
+            "times_better": 27.9,
+            "times_better_low": 20.5,
+            "times_better_high": 36.56
+          }
+        },
+        "late mules left out": {
+          "auc": 0.779,
+          "low": 0.733,
+          "high": 0.826,
+          "top_100": {
+            "alerts": 100,
+            "mules": 36,
+            "set_rate_percent": 1.12,
+            "times_better": 32.21,
+            "times_better_low": 24.4,
+            "times_better_high": 40.94
+          }
+        },
+        "in part_0396": {
+          "auc": 0.756,
+          "low": 0.691,
+          "high": 0.821,
+          "top_100": {
+            "alerts": 100,
+            "mules": 27,
+            "set_rate_percent": 5.96,
+            "times_better": 4.53,
+            "times_better_low": 3.23,
+            "times_better_high": 6.11
+          }
+        },
+        "not in part_0396": {
+          "auc": 0.735,
+          "low": 0.669,
+          "high": 0.802,
+          "top_100": {
+            "alerts": 100,
+            "mules": 24,
+            "set_rate_percent": 0.64,
+            "times_better": 37.45,
+            "times_better_low": 26.05,
+            "times_better_high": 51.86
+          }
+        },
+        "average_of_both_file_groups": 0.746,
+        "score_reveals_file": {
+          "auc": 0.602,
+          "low": 0.583,
+          "high": 0.622
+        },
+        "alerts_in_part_0396": 54,
+        "early_catches": {
+          "mules": 22,
+          "median_days_before_flag": 277.5
+        }
+      },
+      "trees_minus_rules": {
+        "mules_in_top_100": {
+          "difference": 31.0,
+          "low": 22.475,
+          "high": 42.525
+        },
+        "average_of_both_file_groups": {
+          "difference": 0.211,
+          "low": 0.16,
+          "high": 0.269
+        }
+      },
+      "trees_by_seed": {
+        "mules_in_top_100": [
+          33,
+          31,
+          34,
+          31,
+          34
+        ],
+        "average_of_both_file_groups": [
+          0.737,
+          0.752,
+          0.742,
+          0.736,
+          0.744
+        ]
+      },
+      "calibration": {
+        "slope": 1.010257841893536,
+        "shift": 0.9709936170562605
+      },
+      "probabilities_before_calibration": {
+        "everyone": {
+          "accounts": 14038,
+          "expected_percent": 0.57,
+          "actual_percent": 1.11,
+          "actual_low": 0.95,
+          "actual_high": 1.3
+        },
+        "in part_0396": {
+          "accounts": 1242,
+          "expected_percent": 1.72,
+          "actual_percent": 5.96,
+          "actual_low": 4.77,
+          "actual_high": 7.42
+        },
+        "not in part_0396": {
+          "accounts": 12796,
+          "expected_percent": 0.46,
+          "actual_percent": 0.64,
+          "actual_low": 0.52,
+          "actual_high": 0.79
+        },
+        "lowest half": {
+          "accounts": 7019,
+          "expected_percent": 0.18,
+          "actual_percent": 0.46,
+          "actual_low": 0.32,
+          "actual_high": 0.64
+        },
+        "50-90%": {
+          "accounts": 5616,
+          "expected_percent": 0.48,
+          "actual_percent": 0.68,
+          "actual_low": 0.49,
+          "actual_high": 0.93
+        },
+        "90-99%": {
+          "accounts": 1263,
+          "expected_percent": 1.53,
+          "actual_percent": 3.72,
+          "actual_low": 2.81,
+          "actual_high": 4.91
+        },
+        "top 1%": {
+          "accounts": 140,
+          "expected_percent": 15.42,
+          "actual_percent": 27.86,
+          "actual_low": 21.1,
+          "actual_high": 35.8
+        }
+      },
+      "probabilities_after_calibration": {
+        "everyone": {
+          "accounts": 14038,
+          "expected_percent": 1.34,
+          "actual_percent": 1.11,
+          "actual_low": 0.95,
+          "actual_high": 1.3
+        },
+        "in part_0396": {
+          "accounts": 1242,
+          "expected_percent": 3.71,
+          "actual_percent": 5.96,
+          "actual_low": 4.77,
+          "actual_high": 7.42
+        },
+        "not in part_0396": {
+          "accounts": 12796,
+          "expected_percent": 1.11,
+          "actual_percent": 0.64,
+          "actual_low": 0.52,
+          "actual_high": 0.79
+        },
+        "lowest half": {
+          "accounts": 7019,
+          "expected_percent": 0.44,
+          "actual_percent": 0.46,
+          "actual_low": 0.32,
+          "actual_high": 0.64
+        },
+        "50-90%": {
+          "accounts": 5616,
+          "expected_percent": 1.2,
+          "actual_percent": 0.68,
+          "actual_low": 0.49,
+          "actual_high": 0.93
+        },
+        "90-99%": {
+          "accounts": 1263,
+          "expected_percent": 3.76,
+          "actual_percent": 3.72,
+          "actual_low": 2.81,
+          "actual_high": 4.91
+        },
+        "top 1%": {
+          "accounts": 140,
+          "expected_percent": 30.25,
+          "actual_percent": 27.86,
+          "actual_low": 21.1,
+          "actual_high": 35.8
+        }
+      },
+      "probabilities_on_held_out_training_accounts": {
+        "everyone": {
+          "accounts": 55542,
+          "expected_percent": 1.36,
+          "actual_percent": 1.36,
+          "actual_low": 1.27,
+          "actual_high": 1.46
+        },
+        "in part_0396": {
+          "accounts": 4950,
+          "expected_percent": 4.1,
+          "actual_percent": 8.06,
+          "actual_low": 7.33,
+          "actual_high": 8.85
+        },
+        "not in part_0396": {
+          "accounts": 50592,
+          "expected_percent": 1.09,
+          "actual_percent": 0.71,
+          "actual_low": 0.64,
+          "actual_high": 0.78
+        },
+        "lowest half": {
+          "accounts": 27771,
+          "expected_percent": 0.41,
+          "actual_percent": 0.58,
+          "actual_low": 0.5,
+          "actual_high": 0.68
+        },
+        "50-90%": {
+          "accounts": 22217,
+          "expected_percent": 1.19,
+          "actual_percent": 0.86,
+          "actual_low": 0.75,
+          "actual_high": 0.99
+        },
+        "90-99%": {
+          "accounts": 4999,
+          "expected_percent": 4.11,
+          "actual_percent": 3.92,
+          "actual_low": 3.42,
+          "actual_high": 4.5
+        },
+        "top 1%": {
+          "accounts": 555,
+          "expected_percent": 31.26,
+          "actual_percent": 37.48,
+          "actual_low": 33.55,
+          "actual_high": 41.58
+        }
+      },
+      "without_the_two_spike_periods": {
+        "strict": {
+          "auc": 0.774,
+          "low": 0.728,
+          "high": 0.82,
+          "top_100": {
+            "alerts": 100,
+            "mules": 35,
+            "set_rate_percent": 1.11,
+            "times_better": 31.5,
+            "times_better_low": 23.72,
+            "times_better_high": 40.27
+          }
+        },
+        "late mules left out": {
+          "auc": 0.776,
+          "low": 0.73,
+          "high": 0.822,
+          "top_100": {
+            "alerts": 100,
+            "mules": 39,
+            "set_rate_percent": 1.12,
+            "times_better": 34.89,
+            "times_better_low": 26.86,
+            "times_better_high": 43.66
+          }
+        },
+        "in part_0396": {
+          "auc": 0.75,
+          "low": 0.684,
+          "high": 0.815,
+          "top_100": {
+            "alerts": 100,
+            "mules": 28,
+            "set_rate_percent": 5.96,
+            "times_better": 4.7,
+            "times_better_low": 3.38,
+            "times_better_high": 6.29
+          }
+        },
+        "not in part_0396": {
+          "auc": 0.735,
+          "low": 0.67,
+          "high": 0.801,
+          "top_100": {
+            "alerts": 100,
+            "mules": 24,
+            "set_rate_percent": 0.64,
+            "times_better": 37.45,
+            "times_better_low": 26.05,
+            "times_better_high": 51.86
+          }
+        },
+        "average_of_both_file_groups": 0.742,
+        "score_reveals_file": {
+          "auc": 0.604,
+          "low": 0.585,
+          "high": 0.623
+        },
+        "alerts_in_part_0396": 52,
+        "early_catches": {
+          "mules": 22,
+          "median_days_before_flag": 277.5
+        }
+      },
+      "without_the_two_spike_periods_by_seed": {
+        "mules_in_top_100": [
+          35,
+          34,
+          35,
+          34,
+          35
+        ],
+        "average_of_both_file_groups": [
+          0.733,
+          0.738,
+          0.742,
+          0.738,
+          0.741
+        ]
+      },
+      "all_periods_minus_without_spikes": {
+        "mules_in_top_100": {
+          "difference": -4.0,
+          "low": -7.0,
+          "high": 1.525
+        },
+        "average_of_both_file_groups": {
+          "difference": 0.003,
+          "low": -0.011,
+          "high": 0.018
+        }
+      },
+      "commonest_reasons_in_top_100": {
+        "transactions_change": 67,
+        "account_age": 58,
+        "money_in_change": 47,
+        "round_share_180d": 27,
+        "counterparties_180d": 26,
+        "round_share_30d": 25,
+        "near_limit_share_180d": 14,
+        "upi_share_180d": 9,
+        "credits_share_180d": 8,
+        "near_limit_share_30d": 7
+      },
+      "rule_levels": {
+        "through_ratio_90d": 0.3396998941898346,
+        "same_day_through_90d": 206111312.0,
+        "money_in_90d": 1214052864.0,
+        "counterparties_90d": 29.0,
+        "near_limit_share_90d": 0.017241379246115685,
+        "night_share_90d": 0.0731707289814949,
+        "cash_out_share_90d": 0.018939394503831863,
+        "money_in_change": 3.437070846557617
+      },
+      "rules_tried": [
+        {
+          "days": 30,
+          "level": 0.8,
+          "score": 0.48550000000000004
+        },
+        {
+          "days": 30,
+          "level": 0.9,
+          "score": 0.515
+        },
+        {
+          "days": 30,
+          "level": 0.95,
+          "score": 0.532
+        },
+        {
+          "days": 30,
+          "level": 0.99,
+          "score": 0.52
+        },
+        {
+          "days": 90,
+          "level": 0.8,
+          "score": 0.509
+        },
+        {
+          "days": 90,
+          "level": 0.9,
+          "score": 0.541
+        },
+        {
+          "days": 90,
+          "level": 0.95,
+          "score": 0.5515
+        },
+        {
+          "days": 90,
+          "level": 0.99,
+          "score": 0.5389999999999999
+        }
+      ],
+      "trees_tried": [
+        {
+          "max_depth": 3,
+          "min_child_weight": 5,
+          "rounds": 150,
+          "score": 0.711
+        },
+        {
+          "max_depth": 3,
+          "min_child_weight": 5,
+          "rounds": 400,
+          "score": 0.7195
+        },
+        {
+          "max_depth": 3,
+          "min_child_weight": 20,
+          "rounds": 150,
+          "score": 0.712
+        },
+        {
+          "max_depth": 3,
+          "min_child_weight": 20,
+          "rounds": 400,
+          "score": 0.7184999999999999
+        },
+        {
+          "max_depth": 5,
+          "min_child_weight": 5,
+          "rounds": 150,
+          "score": 0.716
+        },
+        {
+          "max_depth": 5,
+          "min_child_weight": 5,
+          "rounds": 400,
+          "score": 0.7124999999999999
+        },
+        {
+          "max_depth": 5,
+          "min_child_weight": 20,
+          "rounds": 150,
+          "score": 0.717
+        },
+        {
+          "max_depth": 5,
+          "min_child_weight": 20,
+          "rounds": 400,
+          "score": 0.718
+        }
+      ]
+    },
+    "without part_0396": {
+      "rules": {
+        "strict": {
+          "auc": 0.556,
+          "low": 0.517,
+          "high": 0.594,
+          "top_100": {
+            "alerts": 100,
+            "mules": 0,
+            "set_rate_percent": 1.11,
+            "times_better": 0.0,
+            "times_better_low": 0.0,
+            "times_better_high": 3.33
+          }
+        },
+        "late mules left out": {
+          "auc": 0.556,
+          "low": 0.518,
+          "high": 0.595,
+          "top_100": {
+            "alerts": 100,
+            "mules": 0,
+            "set_rate_percent": 1.12,
+            "times_better": 0.0,
+            "times_better_low": 0.0,
+            "times_better_high": 3.31
+          }
+        },
+        "in part_0396": {
+          "auc": 0.593,
+          "low": 0.536,
+          "high": 0.65,
+          "top_100": {
+            "alerts": 100,
+            "mules": 9,
+            "set_rate_percent": 5.96,
+            "times_better": 1.51,
+            "times_better_low": 0.81,
+            "times_better_high": 2.72
+          }
+        },
+        "not in part_0396": {
+          "auc": 0.543,
+          "low": 0.49,
+          "high": 0.596,
+          "top_100": {
+            "alerts": 100,
+            "mules": 0,
+            "set_rate_percent": 0.64,
+            "times_better": 0.0,
+            "times_better_low": 0.0,
+            "times_better_high": 5.77
+          }
+        },
+        "average_of_both_file_groups": 0.568,
+        "score_reveals_file": {
+          "auc": 0.471,
+          "low": 0.458,
+          "high": 0.483
+        },
+        "alerts_in_part_0396": 6,
+        "early_catches": {
+          "mules": 1,
+          "median_days_before_flag": 287.0
+        }
+      },
+      "trees": {
+        "strict": {
+          "auc": 0.784,
+          "low": 0.736,
+          "high": 0.832,
+          "top_100": {
+            "alerts": 100,
+            "mules": 42,
+            "set_rate_percent": 1.11,
+            "times_better": 37.79,
+            "times_better_low": 29.51,
+            "times_better_high": 46.61
+          }
+        },
+        "late mules left out": {
+          "auc": 0.786,
+          "low": 0.738,
+          "high": 0.834,
+          "top_100": {
+            "alerts": 100,
+            "mules": 53,
+            "set_rate_percent": 1.12,
+            "times_better": 47.42,
+            "times_better_low": 38.73,
+            "times_better_high": 55.91
+          }
+        },
+        "in part_0396": {
+          "auc": 0.832,
+          "low": 0.768,
+          "high": 0.896,
+          "top_100": {
+            "alerts": 100,
+            "mules": 42,
+            "set_rate_percent": 5.96,
+            "times_better": 7.05,
+            "times_better_low": 5.5,
+            "times_better_high": 8.69
+          }
+        },
+        "not in part_0396": {
+          "auc": 0.738,
+          "low": 0.671,
+          "high": 0.806,
+          "top_100": {
+            "alerts": 100,
+            "mules": 27,
+            "set_rate_percent": 0.64,
+            "times_better": 42.13,
+            "times_better_low": 30.07,
+            "times_better_high": 56.85
+          }
+        },
+        "average_of_both_file_groups": 0.785,
+        "score_reveals_file": {
+          "auc": 0.459,
+          "low": 0.442,
+          "high": 0.477
+        },
+        "alerts_in_part_0396": 49,
+        "early_catches": {
+          "mules": 24,
+          "median_days_before_flag": 252.5
+        }
+      },
+      "trees_minus_rules": {
+        "mules_in_top_100": {
+          "difference": 42.0,
+          "low": 33.0,
+          "high": 53.0
+        },
+        "average_of_both_file_groups": {
+          "difference": 0.217,
+          "low": 0.164,
+          "high": 0.27
+        }
+      },
+      "trees_by_seed": {
+        "mules_in_top_100": [
+          41,
+          42,
+          44,
+          43,
+          45
+        ],
+        "average_of_both_file_groups": [
+          0.78,
+          0.782,
+          0.778,
+          0.789,
+          0.784
+        ]
+      },
+      "calibration": {
+        "slope": 1.0587698739334752,
+        "shift": 1.1996763723858332
+      },
+      "probabilities_before_calibration": {
+        "everyone": {
+          "accounts": 14038,
+          "expected_percent": 0.59,
+          "actual_percent": 1.11,
+          "actual_low": 0.95,
+          "actual_high": 1.3
+        },
+        "in part_0396": {
+          "accounts": 1242,
+          "expected_percent": 1.5,
+          "actual_percent": 5.96,
+          "actual_low": 4.77,
+          "actual_high": 7.42
+        },
+        "not in part_0396": {
+          "accounts": 12796,
+          "expected_percent": 0.5,
+          "actual_percent": 0.64,
+          "actual_low": 0.52,
+          "actual_high": 0.79
+        },
+        "lowest half": {
+          "accounts": 7019,
+          "expected_percent": 0.17,
+          "actual_percent": 0.46,
+          "actual_low": 0.32,
+          "actual_high": 0.64
+        },
+        "50-90%": {
+          "accounts": 5616,
+          "expected_percent": 0.48,
+          "actual_percent": 0.55,
+          "actual_low": 0.39,
+          "actual_high": 0.78
+        },
+        "90-99%": {
+          "accounts": 1263,
+          "expected_percent": 1.35,
+          "actual_percent": 3.17,
+          "actual_low": 2.33,
+          "actual_high": 4.28
+        },
+        "top 1%": {
+          "accounts": 140,
+          "expected_percent": 18.83,
+          "actual_percent": 37.86,
+          "actual_low": 30.25,
+          "actual_high": 46.11
+        }
+      },
+      "probabilities_after_calibration": {
+        "everyone": {
+          "accounts": 14038,
+          "expected_percent": 1.34,
+          "actual_percent": 1.11,
+          "actual_low": 0.95,
+          "actual_high": 1.3
+        },
+        "in part_0396": {
+          "accounts": 1242,
+          "expected_percent": 3.07,
+          "actual_percent": 5.96,
+          "actual_low": 4.77,
+          "actual_high": 7.42
+        },
+        "not in part_0396": {
+          "accounts": 12796,
+          "expected_percent": 1.17,
+          "actual_percent": 0.64,
+          "actual_low": 0.52,
+          "actual_high": 0.79
+        },
+        "lowest half": {
+          "accounts": 7019,
+          "expected_percent": 0.4,
+          "actual_percent": 0.46,
+          "actual_low": 0.32,
+          "actual_high": 0.64
+        },
+        "50-90%": {
+          "accounts": 5616,
+          "expected_percent": 1.15,
+          "actual_percent": 0.55,
+          "actual_low": 0.39,
+          "actual_high": 0.78
+        },
+        "90-99%": {
+          "accounts": 1263,
+          "expected_percent": 3.41,
+          "actual_percent": 3.17,
+          "actual_low": 2.33,
+          "actual_high": 4.28
+        },
+        "top 1%": {
+          "accounts": 140,
+          "expected_percent": 37.34,
+          "actual_percent": 37.86,
+          "actual_low": 30.25,
+          "actual_high": 46.11
+        }
+      },
+      "probabilities_on_held_out_training_accounts": {
+        "everyone": {
+          "accounts": 55542,
+          "expected_percent": 1.36,
+          "actual_percent": 1.36,
+          "actual_low": 1.27,
+          "actual_high": 1.46
+        },
+        "in part_0396": {
+          "accounts": 4950,
+          "expected_percent": 3.27,
+          "actual_percent": 8.06,
+          "actual_low": 7.33,
+          "actual_high": 8.85
+        },
+        "not in part_0396": {
+          "accounts": 50592,
+          "expected_percent": 1.18,
+          "actual_percent": 0.71,
+          "actual_low": 0.64,
+          "actual_high": 0.78
+        },
+        "lowest half": {
+          "accounts": 27771,
+          "expected_percent": 0.37,
+          "actual_percent": 0.56,
+          "actual_low": 0.48,
+          "actual_high": 0.66
+        },
+        "50-90%": {
+          "accounts": 22217,
+          "expected_percent": 1.16,
+          "actual_percent": 0.78,
+          "actual_low": 0.67,
+          "actual_high": 0.9
+        },
+        "90-99%": {
+          "accounts": 4999,
+          "expected_percent": 3.81,
+          "actual_percent": 3.7,
+          "actual_low": 3.21,
+          "actual_high": 4.26
+        },
+        "top 1%": {
+          "accounts": 555,
+          "expected_percent": 37.45,
+          "actual_percent": 43.78,
+          "actual_low": 39.71,
+          "actual_high": 47.94
+        }
+      },
+      "without_the_two_spike_periods": {
+        "strict": {
+          "auc": 0.792,
+          "low": 0.746,
+          "high": 0.838,
+          "top_100": {
+            "alerts": 100,
+            "mules": 43,
+            "set_rate_percent": 1.11,
+            "times_better": 38.69,
+            "times_better_low": 30.36,
+            "times_better_high": 47.5
+          }
+        },
+        "late mules left out": {
+          "auc": 0.794,
+          "low": 0.748,
+          "high": 0.84,
+          "top_100": {
+            "alerts": 100,
+            "mules": 51,
+            "set_rate_percent": 1.12,
+            "times_better": 45.63,
+            "times_better_low": 36.99,
+            "times_better_high": 54.2
+          }
+        },
+        "in part_0396": {
+          "auc": 0.833,
+          "low": 0.771,
+          "high": 0.896,
+          "top_100": {
+            "alerts": 100,
+            "mules": 41,
+            "set_rate_percent": 5.96,
+            "times_better": 6.88,
+            "times_better_low": 5.35,
+            "times_better_high": 8.53
+          }
+        },
+        "not in part_0396": {
+          "auc": 0.751,
+          "low": 0.686,
+          "high": 0.815,
+          "top_100": {
+            "alerts": 100,
+            "mules": 27,
+            "set_rate_percent": 0.64,
+            "times_better": 42.13,
+            "times_better_low": 30.07,
+            "times_better_high": 56.85
+          }
+        },
+        "average_of_both_file_groups": 0.792,
+        "score_reveals_file": {
+          "auc": 0.467,
+          "low": 0.45,
+          "high": 0.484
+        },
+        "alerts_in_part_0396": 49,
+        "early_catches": {
+          "mules": 24,
+          "median_days_before_flag": 262.0
+        }
+      },
+      "without_the_two_spike_periods_by_seed": {
+        "mules_in_top_100": [
+          42,
+          41,
+          42,
+          42,
+          42
+        ],
+        "average_of_both_file_groups": [
+          0.789,
+          0.793,
+          0.781,
+          0.794,
+          0.79
+        ]
+      },
+      "all_periods_minus_without_spikes": {
+        "mules_in_top_100": {
+          "difference": -1.0,
+          "low": -3.0,
+          "high": 4.0
+        },
+        "average_of_both_file_groups": {
+          "difference": -0.007,
+          "low": -0.017,
+          "high": 0.003
+        }
+      },
+      "commonest_reasons_in_top_100": {
+        "transactions_change": 67,
+        "money_in_change": 53,
+        "account_age": 51,
+        "counterparties_180d": 33,
+        "near_limit_share_180d": 27,
+        "round_share_180d": 25,
+        "round_share_30d": 13,
+        "merchant_types_180d": 7,
+        "upi_share_180d": 7,
+        "through_ratio_180d": 6
+      },
+      "rule_levels": {
+        "through_ratio_90d": 0.3392060399055481,
+        "same_day_through_90d": 205536640.0,
+        "money_in_90d": 1213113216.0,
+        "counterparties_90d": 29.0,
+        "near_limit_share_90d": 0.016574585810303688,
+        "night_share_90d": 0.072727270424366,
+        "cash_out_share_90d": 0.01901140622794628,
+        "money_in_change": 3.4092133045196533
+      },
+      "rules_tried": [
+        {
+          "days": 30,
+          "level": 0.8,
+          "score": 0.49150000000000005
+        },
+        {
+          "days": 30,
+          "level": 0.9,
+          "score": 0.5225
+        },
+        {
+          "days": 30,
+          "level": 0.95,
+          "score": 0.5405
+        },
+        {
+          "days": 30,
+          "level": 0.99,
+          "score": 0.529
+        },
+        {
+          "days": 90,
+          "level": 0.8,
+          "score": 0.526
+        },
+        {
+          "days": 90,
+          "level": 0.9,
+          "score": 0.5609999999999999
+        },
+        {
+          "days": 90,
+          "level": 0.95,
+          "score": 0.581
+        },
+        {
+          "days": 90,
+          "level": 0.99,
+          "score": 0.573
+        }
+      ],
+      "trees_tried": [
+        {
+          "max_depth": 3,
+          "min_child_weight": 5,
+          "rounds": 150,
+          "score": 0.7635000000000001
+        },
+        {
+          "max_depth": 3,
+          "min_child_weight": 5,
+          "rounds": 400,
+          "score": 0.764
+        },
+        {
+          "max_depth": 3,
+          "min_child_weight": 20,
+          "rounds": 150,
+          "score": 0.764
+        },
+        {
+          "max_depth": 3,
+          "min_child_weight": 20,
+          "rounds": 400,
+          "score": 0.77
+        },
+        {
+          "max_depth": 5,
+          "min_child_weight": 5,
+          "rounds": 150,
+          "score": 0.7585
+        },
+        {
+          "max_depth": 5,
+          "min_child_weight": 5,
+          "rounds": 400,
+          "score": 0.7515000000000001
+        },
+        {
+          "max_depth": 5,
+          "min_child_weight": 20,
+          "rounds": 150,
+          "score": 0.77
+        },
+        {
+          "max_depth": 5,
+          "min_child_weight": 20,
+          "rounds": 400,
+          "score": 0.7695000000000001
+        }
+      ]
+    },
+    "trees_all_rows_minus_without_part_0396": {
+      "mules_in_top_100": {
+        "difference": -11.0,
+        "low": -18.0,
+        "high": -5.0
+      },
+      "average_of_both_file_groups": {
+        "difference": -0.04,
+        "low": -0.064,
+        "high": -0.017
+      }
+    }
+  }
+}
