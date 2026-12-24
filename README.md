@@ -16,8 +16,8 @@ Every number here names its saved run ID and data source. Model results: TBD.
 
 | Check | Result | Data | Run ID |
 |---|---|---|---|
-| M0 gate: money is conserved after every event | 10,000 of 10,000 runs passed | Random ledger operations | [`m0-conservation-20261224T075350Z-0df156f`](runs/m0-conservation-20261224T075350Z-0df156f.json) |
-| Mule rate among labelled accounts | 2.79% | RBIH-NFPC-Phase-2 | [`rbih-inspection-20261224T081029Z-3b3b5bb`](runs/rbih-inspection-20261224T081029Z-3b3b5bb.json) |
+| M0 gate: money is conserved after every event | 10,000 of 10,000 runs passed | Random ledger operations | [`m0-conservation-20261224T092101Z-44b08ae`](runs/m0-conservation-20261224T092101Z-44b08ae.json) |
+| Mule rate among labelled accounts | 2.79% | RBIH-NFPC-Phase-2 | [`rbih-inspection-20261224T092103Z-44b08ae`](runs/rbih-inspection-20261224T092103Z-44b08ae.json) |
 
 See the [dataset inspection](docs/reports/rbih-inspection.md) for details and licence.
 

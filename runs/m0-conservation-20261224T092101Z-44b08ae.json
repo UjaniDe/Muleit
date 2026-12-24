@@ -1,11 +1,11 @@
 {
-  "run_id": "m0-conservation-20261224T075350Z-0df156f",
-  "data_source": "random ledger operations; no real or simulated customers",
-  "commit": "0df156fcfe20a3dac80207e9b919b11b7ef42701",
+  "run_id": "m0-conservation-20261224T092101Z-44b08ae",
+  "commit": "44b08ae70730f5d84c8bba8d4cc93901e319dcd9",
   "uncommitted_changes": false,
   "python": "3.12.4",
+  "data_source": "random ledger operations; no real or simulated customers",
   "workers": 4,
-  "seconds": 1.7,
+  "seconds": 1.8,
   "result": {
     "passed": true,
     "runs": 10000,
