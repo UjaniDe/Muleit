@@ -79,6 +79,15 @@ reported alongside with its warning, and never as the headline.
 4. Nothing is retuned afterwards. Any later RBIH model is compared on validation or cross-validation
    and labelled as not tested here, because this test set will have been used.
 
+## The rehearsal with a gap is for information only
+
+Written and committed before that rehearsal was run. Inputs will stop on 23 June 2025, a week before
+the test date, and the rehearsal repeats that gap on validation with inputs up to 24 December 2024.
+
+Whatever it shows, it cannot change the cutoff, the models, the deciding number, or what we will say
+for each outcome. The cutoff was chosen from payment counts alone, without labels
+(`cutoff-check-20261224T140029Z-58be458`).
+
 ## Rehearsal
 
 `test-rehearsal-20261224T133922Z-a5a4cf3` ran this whole plan on validation, from building the inputs to

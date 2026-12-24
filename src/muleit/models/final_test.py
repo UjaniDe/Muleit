@@ -17,7 +17,7 @@ import sys
 from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict, dataclass
-from datetime import date
+from datetime import date, timedelta
 from functools import partial
 from pathlib import Path
 
@@ -38,6 +38,9 @@ from muleit.models.dataset import VERSIONS, Rows, last_file_accounts, load, rows
 from muleit.models.logistic import Logistic
 from muleit.models.rules import Rules
 
+# Payments are complete up to this day and fade out after it: cutoff-check-20261224T140029Z-58be458.
+CUTOFF = date(2025, 6, 23)
+GAP = TEST.day - CUTOFF
 PLAN = Path("docs/final-test-plan.md")
 APPROVED = "Status: approved"
 # Where the frozen choices were made. Nothing is chosen again here.
@@ -178,20 +181,29 @@ def save_scores(rows: Rows, scores: dict[str, np.ndarray], path: Path) -> None:
 
 
 def run_models(
-    data: Path, day: date, folder: Path, frozen: tuple[Path, dict], choose: Callable[[], Examples]
+    data: Path,
+    day: date,
+    gap: timedelta,
+    folder: Path,
+    frozen: tuple[Path, dict],
+    choose: Callable[[], Examples],
 ) -> dict:
-    """Everything that could break happens before `choose` hands over the accounts and labels."""
+    """Everything that could break happens before `choose` hands over the accounts and labels.
+
+    Accounts are judged at `day`, but their inputs stop `gap` earlier.
+    """
+    cutoff = day - gap
     models = {version: Frozen.load(*frozen, version) for version in VERSIONS}
     in_file = last_file_accounts(data)
     opened = {account.account_id: account.opened for account in load_labelled(data)}
     paths = rbih.all_transactions(data)
     for version, used in zip(VERSIONS, (paths, paths[:-1]), strict=True):
-        features.build(used, (day,), folder / VERSIONS[version], 4)
+        features.build(used, (cutoff,), folder / VERSIONS[version], 4)
 
     found = choose()
     loaded = {}
     for version, model in models.items():
-        rows = rows_for(found, day, folder / VERSIONS[version], opened, in_file)
+        rows = rows_for(found, day, folder / VERSIONS[version], opened, in_file, cutoff)
         scores = model.scores(rows)
         save_scores(rows, scores, folder / f"scores-{slug(version)}.parquet")
         loaded[version] = rows, scores, model.calibration(scores["trees"])
@@ -210,8 +222,41 @@ def run_models(
         }
 
 
+def change_from(folder: Path, earlier: Path) -> dict:
+    """What the gap changed: the same accounts and models, with the gap minus without it."""
+    result: dict = {}
+    for version in VERSIONS:
+        now, before = (
+            pq.read_table(f / f"scores-{slug(version)}.parquet") for f in (folder, earlier)
+        )
+        if not now.select(["account_id", "label"]).equals(before.select(["account_id", "label"])):
+            raise ValueError("The two runs did not score the same accounts")
+        labels, in_file = now["label"].to_numpy(), now["in_part_0396"].to_numpy()
+        accounts = now["account_id"].to_numpy()
+        result[version] = {}
+        for scope in SCOPES:
+            chosen = ~in_file if scope == "outside the file" else np.ones(len(labels), bool)
+            rows = Rows(
+                VALIDATION.day,
+                accounts[chosen],
+                (),
+                np.empty((chosen.sum(), 0)),
+                labels[chosen],
+                in_file[chosen],
+                {},
+            )
+            rng = np.random.default_rng(1)
+            result[version][scope] = {
+                model: compare(
+                    now[model].to_numpy()[chosen], before[model].to_numpy()[chosen], rows, rng
+                )
+                for model in ("rules", "logistic regression", "trees")
+            }
+    return result
+
+
 def same_as_before(result: dict, before: dict) -> dict:
-    """The rehearsal must repeat the validation results that are already published."""
+    """Without a gap, the rehearsal must repeat the validation results already published."""
     return {
         f"{version}, {model}": all(
             result[version]["models"][model][scope][name]
@@ -231,6 +276,8 @@ def main() -> int:
     parser.add_argument("--derived", type=Path, required=True)
     parser.add_argument("--models", type=Path, required=True)
     parser.add_argument("--frozen", help="the run ID of freeze")
+    parser.add_argument("--beside", help="for rehearse: a run without the gap, to compare with")
+    parser.add_argument("--no-gap", action="store_true", help="for rehearse only")
     parser.add_argument("--reason", help="for open: goes in the log of every opening")
     parser.add_argument("--runs", type=Path, default=Path("runs"))
     args = parser.parse_args()
@@ -239,6 +286,8 @@ def main() -> int:
         parser.error("--frozen is needed")
     if args.action == "open" and not args.reason:
         parser.error("open needs --reason")
+    if args.action != "rehearse" and (args.no_gap or args.beside):
+        parser.error("--no-gap and --beside are only for rehearse")
     kind = {"freeze": "final-models", "rehearse": "test-rehearsal", "open": "final-test"}
     run = start_run(kind[args.action]) | {"data_source": "RBIH-NFPC-Phase-2"}
 
@@ -259,9 +308,15 @@ def main() -> int:
             return development_examples(data, derived, "validation")[0]
 
     saved = models / args.frozen, result_of(args.runs, args.frozen)
-    result = run_models(data, day, derived / "final" / run["run_id"], saved, choose)
+    gap = timedelta(0) if args.no_gap else GAP
+    folder = derived / "final" / run["run_id"]
+    result = run_models(data, day, gap, folder, saved, choose)
+    run |= {"judged_at": str(day), "inputs_up_to": str(day - gap)}
     run |= {"scored_on": "test" if args.action == "open" else "validation", "frozen": args.frozen}
-    if args.action == "rehearse":
+    if args.beside:
+        run["beside"] = args.beside
+        run["change_from_the_gap"] = change_from(folder, derived / "final" / args.beside)
+    if args.no_gap:
         run["same_as_published"] = same_as_before(result, result_of(args.runs, SETTINGS_FROM))
     print(save_run(args.runs, run | {"draws": DRAWS, "result": result}))
     return 0

@@ -93,10 +93,25 @@ def fill(accounts: list[str], table: pa.Table) -> tuple[list[str], np.ndarray]:
     return with_ratios(names, np.column_stack(columns))
 
 
-def rows_for(found: Examples, day: date, folder: Path, opened: dict, in_file: set[str]) -> Rows:
+def rows_for(
+    found: Examples,
+    day: date,
+    folder: Path,
+    opened: dict,
+    in_file: set[str],
+    cutoff: date | None = None,
+) -> Rows:
+    """Inputs for the accounts judged at `day`, using nothing later than `cutoff`.
+
+    The two are the same unless the last payments before `day` are incomplete.
+    """
+    known = cutoff or day
+    if known > day:
+        raise ValueError("The cutoff is after the day being judged")
     accounts = sorted(found.labels)
-    names, values = fill(accounts, pq.read_table(folder / f"features-{day}.parquet"))
-    age = [(day - opened[account]).days for account in accounts]
+    names, values = fill(accounts, pq.read_table(folder / f"features-{known}.parquet"))
+    # An account opened after the cutoff is not known yet, so its age is 0 and never negative.
+    age = [max((known - opened[account]).days, 0) for account in accounts]
     return Rows(
         day,
         np.array(accounts),

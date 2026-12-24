@@ -88,7 +88,9 @@ def test_labels_are_handed_over_last_and_scores_are_saved_first(frozen, tmp_path
     monkeypatch.setattr(final_test, "load_labelled", lambda _: [])
     monkeypatch.setattr(final_test.rbih, "all_transactions", lambda _: ["a", "b"])
     monkeypatch.setattr(
-        final_test.features, "build", lambda used, *_: steps.append(f"build from {len(used)}")
+        final_test.features,
+        "build",
+        lambda used, days, *_: steps.append(f"build from {len(used)} up to {days[0]}"),
     )
     monkeypatch.setattr(final_test, "rows_for", lambda *_: rows)
     monkeypatch.setattr(final_test, "DRAWS", 5)
@@ -103,9 +105,19 @@ def test_labels_are_handed_over_last_and_scores_are_saved_first(frozen, tmp_path
     monkeypatch.setattr(final_test, "ProcessPoolExecutor", stop)
     with pytest.raises(Stop):
         final_test.run_models(
-            tmp_path, rows.day, tmp_path, frozen, lambda: steps.append("open") or None
+            tmp_path,
+            rows.day,
+            final_test.GAP,
+            tmp_path,
+            frozen,
+            lambda: steps.append("open") or None,
         )
-    assert steps == ["build from 2", "build from 1", "open", "work out results"]
+    assert steps == [
+        "build from 2 up to 2024-12-24",
+        "build from 1 up to 2024-12-24",
+        "open",
+        "work out results",
+    ]
     assert len(list(tmp_path.glob("scores-*.parquet"))) == 2
 
 
@@ -121,3 +133,17 @@ def test_results_cover_everyone_and_outside_the_file(frozen, monkeypatch):
     gaps = final_test.differences(rows, scores, "outside the file")
     assert set(gaps) == {f"{a} minus {b}" for a, b in final_test.PAIRS}
     assert all("verdict" in gap for gap in gaps.values())
+
+
+def test_what_the_gap_changed_is_measured_on_the_same_accounts(frozen, tmp_path):
+    rows = bank(5)
+    scores = final_test.Frozen.load(*frozen, "all rows").scores(rows)
+    worse = scores | {"trees": np.random.default_rng(1).random(len(rows.labels))}
+    for folder, found in (("now", worse), ("before", scores)):
+        (tmp_path / folder).mkdir()
+        for version in VERSIONS:
+            path = tmp_path / folder / f"scores-{final_test.slug(version)}.parquet"
+            final_test.save_scores(rows, found, path)
+    change = final_test.change_from(tmp_path / "now", tmp_path / "before")["all rows"]["everyone"]
+    assert change["trees"]["pr_auc"]["high"] < 0
+    assert change["rules"]["pr_auc"] == {"difference": 0, "low": 0, "high": 0}
