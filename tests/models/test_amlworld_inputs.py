@@ -6,6 +6,7 @@ import pytest
 from muleit.data import amlworld
 from muleit.eval import amlworld_split as split
 from muleit.models import amlworld_inputs as inputs
+from muleit.models import amlworld_link_check as check
 
 
 def line(minute: int, sender: str, receiver: str, amount: float = 10, kind: str = "ACH", label=0):
@@ -127,3 +128,28 @@ def test_no_input_is_an_id_a_date_or_a_row_number(tmp_path: Path) -> None:
 def test_an_unknown_payment_type_is_refused(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="Barter"):
         loaded(tmp_path, [line(0, "A", "B", kind="Barter")])
+
+
+def test_fast_and_slow_inputs_agree(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(check, "LONGEST", 10_000)
+    payments = loaded(tmp_path, busy(4, size=600))
+    table = split.payments(tmp_path / "derived", "train")
+    places = np.arange(0, 600, 5)
+    assert check.compare(table, payments, places)["payments_checked"] == 120
+
+
+def test_seeing_the_same_minute_would_be_caught(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    payments = loaded(tmp_path, busy(4, size=600))
+    table = split.payments(tmp_path / "derived", "train")
+    monkeypatch.setattr(check, "LONGEST", 10_000)
+    monkeypatch.setattr(
+        inputs.amlworld, "before", lambda times, asked: np.searchsorted(times, asked, "right")
+    )
+    with pytest.raises(AssertionError):
+        check.compare(table, payments, np.arange(600))
+
+
+def test_every_link_input_is_in_one_group() -> None:
+    assert {check.group_of(name) for name in inputs.LINKS} == set(check.GROUPS)
