@@ -1,0 +1,33 @@
+{
+  "run_id": "m0-conservation-20261224T075350Z-0df156f",
+  "data_source": "random ledger operations; no real or simulated customers",
+  "commit": "0df156fcfe20a3dac80207e9b919b11b7ef42701",
+  "uncommitted_changes": false,
+  "python": "3.12.4",
+  "workers": 4,
+  "seconds": 1.7,
+  "result": {
+    "passed": true,
+    "runs": 10000,
+    "seed": 20261224,
+    "failed_runs": 0,
+    "first_failures": [],
+    "counts": {
+      "Deposit applied": 40406,
+      "FailTransfer applied": 24131,
+      "FailTransfer refused": 15984,
+      "PlaceHold applied": 80117,
+      "ReleaseHold applied": 29821,
+      "ReleaseHold refused": 10180,
+      "SettleTransfer applied": 83855,
+      "SettleTransfer refused": 55718,
+      "StartTransfer applied": 120014,
+      "StartTransfer refused": 79704,
+      "Withdraw applied": 47983,
+      "Withdraw refused": 31776,
+      "checks after an event": 619689,
+      "repeats ignored": 30000
+    },
+    "final_states_sha256": "510dbe349df4c81491f55d135b76a9fd6d8edfa6100f3dfca241178b20dcb89a"
+  }
+}

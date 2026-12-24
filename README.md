@@ -11,7 +11,11 @@ Milestone M0: ledger, event queue and dataset inspection. No models yet.
 
 ## Results
 
-TBD. Every number here will name its saved run ID and data source.
+Every number here names its saved run ID and data source. Model results: TBD.
+
+| Check | Result | Data | Run ID |
+|---|---|---|---|
+| M0 gate: money is conserved after every event | 10,000 of 10,000 runs passed | Random ledger operations | [`m0-conservation-20261224T075350Z-0df156f`](runs/m0-conservation-20261224T075350Z-0df156f.json) |
 
 ## Development
 
