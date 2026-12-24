@@ -21,5 +21,8 @@ from comparing the data with a shuffled copy, without using labels.
 many days before their flag date that was. It is **never** used to choose or tune a model: by then we
 would be choosing on answers a bank could not have had.
 
+**Mule rates differ between the sets**, so they are saved with the lock. Results are reported as an
+improvement over each set's own rate, with a 95% interval.
+
 **Test lock.** `preview` shows the split and locks nothing. `lock` accepts only a split that matches
 an approved preview. The hash covers the late-flagged accounts and their dates. Every use is logged.

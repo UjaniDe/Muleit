@@ -82,8 +82,11 @@ def previewed(tmp_path, monkeypatch):
     monkeypatch.setattr(splits, "load_labelled", lambda _: ACCOUNTS)
     save_split(tmp_path, ["test", "test", "test", "train"])
     shown = splits.fingerprint(splits.held_out(ACCOUNTS, splits.load_split(tmp_path)))
+    sets = splits.summarise(ACCOUNTS, splits.load_split(tmp_path))
+    for part in sets.values():
+        part["snapshots"][-1] |= {"scored": 200, "mules": 3}
     (tmp_path / "preview.json").write_text(
-        json.dumps({"run_id": "preview", "result": {"test_sha256": shown}})
+        json.dumps({"run_id": "preview", "result": {"test_sha256": shown, "sets": sets}})
     )
     return tmp_path
 
@@ -129,6 +132,13 @@ def test_only_the_split_that_was_shown_can_be_locked(previewed):
     with pytest.raises(ValueError, match="changed since that preview"):
         splits.lock_test(previewed, previewed, previewed / "preview.json", previewed / "lock.json")
     assert not (previewed / "lock.json").exists()
+
+
+def test_mule_rates_are_saved_with_the_lock(locked):
+    _, lock, _ = locked
+    rates = json.loads(lock.read_text())["mule_rates"]
+    assert rates["test"] == {"scored": 200, "mules": 3, "rate": 0.015}
+    assert list(rates) == ["train", "validation", "test"]
 
 
 def test_a_lock_is_never_replaced(locked):

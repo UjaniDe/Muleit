@@ -5,7 +5,7 @@ import pyarrow.parquet as pq
 import pytest
 
 from muleit.eval.snapshots import TRAIN
-from muleit.models.shortcut import BinnedModel, auc, file_positions, measure
+from muleit.models.shortcut import BinnedModel, auc, file_positions, measure, rates
 
 
 def test_auc_at_its_extremes():
@@ -44,8 +44,29 @@ def test_a_planted_leak_is_found_and_no_leak_is_not(leaks):
         return chosen
 
     train = [people("t", 3_000) for _ in TRAIN]
-    result = measure(lambda a, day: (int(a.split("_")[1]),), train, people("v", 3_000))
+    everyone, number = lambda a: True, lambda a, day: (int(a.split("_")[1]),)
+    result = measure(everyone, number, train, people("v", 3_000))
     assert (result["low"] > 0.5) == leaks
+    assert (result["top_100"]["times_better_low"] > 1) == leaks
+
+
+def test_accounts_that_are_not_used_cannot_affect_the_result():
+    rng = random.Random(4)
+    people = {f"x_{n}": int(rng.random() < 0.1) for n in range(2_000)}
+    extra = {f"skip_{n}": 1 for n in range(500)}
+
+    def result(chosen):
+        uses, number = lambda a: a.startswith("x"), lambda a, day: (int(a.split("_")[1]),)
+        return measure(uses, number, [chosen for _ in TRAIN], chosen)
+
+    assert result(people | extra) == result(people)
+
+
+def test_rates_inside_and_outside_a_group():
+    labels = {f"a{n}": int(n < 30) for n in range(200)}
+    found = rates(lambda a: int(a[1:]) < 100, labels)
+    assert (found["in"]["rate_percent"], found["not in"]["rate_percent"]) == (30.0, 0.0)
+    assert found["in"]["low"] < 30 < found["in"]["high"]
 
 
 def test_file_positions_notice_the_last_file(tmp_path):

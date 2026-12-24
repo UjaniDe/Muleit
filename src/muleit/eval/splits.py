@@ -230,6 +230,22 @@ def preview(data: Path, derived: Path, seed: int, runs: Path) -> Path:
     return save_run(runs, run | {"data_source": "RBIH-NFPC-Phase-2", "result": result})
 
 
+def mule_rates(sets: dict) -> dict:
+    """How common mules are in the last snapshot of each set, with strict scoring.
+
+    The sets differ, so results are only comparable as improvements over these rates.
+    """
+    rates = {}
+    for name, part in sets.items():
+        last = part["snapshots"][-1]
+        rates[name] = {
+            "scored": last["scored"],
+            "mules": last["mules"],
+            "rate": last["mules"] / last["scored"],
+        }
+    return rates
+
+
 def lock_test(data: Path, derived: Path, approved: Path, lock: Path = LOCK) -> None:
     """Lock exactly the test set that was shown in an approved preview."""
     record = json.loads(approved.read_text())
@@ -239,7 +255,11 @@ def lock_test(data: Path, derived: Path, approved: Path, lock: Path = LOCK) -> N
         raise ValueError("The split has changed since that preview")
     lock.parent.mkdir(parents=True, exist_ok=True)
     with lock.open("x") as file:  # a lock is never replaced
-        content = {"sha256": record["result"]["test_sha256"], "run_id": record["run_id"]}
+        content = {
+            "sha256": record["result"]["test_sha256"],
+            "run_id": record["run_id"],
+            "mule_rates": mule_rates(record["result"]["sets"]),
+        }
         json.dump(content, file, indent=2)
         file.write("\n")
 

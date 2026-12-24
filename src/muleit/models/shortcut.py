@@ -19,6 +19,8 @@ import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
 from muleit.data import rbih
+from muleit.data.inspect_rbih import shown
+from muleit.eval.detection import share_interval, top_alerts
 from muleit.eval.runs import save_run, start_run
 from muleit.eval.snapshots import TRAIN, VALIDATION
 from muleit.eval.splits import development_examples
@@ -93,9 +95,10 @@ def file_positions(data_dir: Path) -> dict[str, tuple[int, int, int, int]]:
     return positions
 
 
-def build_inputs(data_dir: Path, derived: Path) -> dict[str, dict]:
-    """For each kind of input, a function from (account, snapshot day) to a row of numbers."""
+def build_inputs(data_dir: Path, derived: Path) -> dict[str, tuple[Callable, Callable]]:
+    """For each kind of input: which accounts to use, and their numbers at a snapshot."""
     positions = file_positions(data_dir)
+    last_file = len(rbih.files(data_dir, "transactions")) - 1
     accounts = rbih.read(data_dir, "accounts", ["account_id", "account_opening_date"]).to_pylist()
     row_order = {row["account_id"]: n for n, row in enumerate(accounts)}
     opened = {
@@ -109,30 +112,68 @@ def build_inputs(data_dir: Path, derived: Path) -> dict[str, dict]:
         )
         quiet[snapshot.day] = dict(zip(*(c.to_pylist() for c in table.columns), strict=True))
 
+    def in_last_file(account: str) -> bool:
+        return positions[account][3] == last_file
+
     def order(account: str, day: date) -> tuple:
         number = int(account.rsplit("_", 1)[1])
-        return number, row_order[account], *positions.get(account, (-1, -1, 0, -1))
+        return number, row_order[account], *positions[account][:3]
+
+    def everyone(account: str) -> bool:
+        return True
 
     return {
-        "order": order,
-        "account_age": lambda account, day: ((day - opened[account]).days,),
+        # Accounts in the last file are left out here, so that file can't hide inside this result.
+        "order": (lambda account: not in_last_file(account), order),
+        "last_file": (everyone, lambda account, day: (int(in_last_file(account)),)),
+        "account_age": (everyone, lambda account, day: ((day - opened[account]).days,)),
         # 180 stands for "nothing in the last 180 days", the most a feature can see.
-        "days_since_last": lambda account, day: (quiet[day].get(account, max(WINDOWS)),),
+        "days_since_last": (
+            everyone,
+            lambda account, day: (quiet[day].get(account, max(WINDOWS)),),
+        ),
     }
 
 
-def measure(inputs: Callable, train: list[dict[str, int]], validation: dict[str, int]) -> dict:
+def measure(
+    uses: Callable, inputs: Callable, train: list[dict[str, int]], validation: dict[str, int]
+) -> dict:
     """Fit on the training accounts, then score the validation accounts."""
     rows, labels = [], []
     for snapshot, chosen in zip(TRAIN, train, strict=True):
-        rows += [inputs(account, snapshot.day) for account in chosen]
-        labels += chosen.values()
+        for account, label in chosen.items():
+            if uses(account):
+                rows.append(inputs(account, snapshot.day))
+                labels.append(label)
     model = BinnedModel().fit(rows, labels)
-    scores: dict[int, list[float]] = {0: [], 1: []}
-    for account, label in validation.items():
-        scores[label].append(model.score(inputs(account, VALIDATION.day)))
-    middle, low, high = auc(scores[1], scores[0])
-    return {"auc": round(middle, 3), "low": round(low, 3), "high": round(high, 3)}
+    chosen = {account: label for account, label in validation.items() if uses(account)}
+    scores = {account: model.score(inputs(account, VALIDATION.day)) for account in chosen}
+    middle, low, high = auc(
+        [scores[a] for a, label in chosen.items() if label],
+        [scores[a] for a, label in chosen.items() if not label],
+    )
+    return {
+        "auc": round(middle, 3),
+        "low": round(low, 3),
+        "high": round(high, 3),
+        "top_100": top_alerts(scores, chosen),
+    }
+
+
+def rates(uses: Callable, labels: dict[str, int]) -> dict:
+    """The mule rate among accounts that pass `uses`, and among those that don't."""
+    result = {}
+    for name, wanted in [("in", True), ("not in", False)]:
+        chosen = [label for account, label in labels.items() if uses(account) == wanted]
+        low, high = share_interval(sum(chosen), len(chosen))
+        result[name] = {
+            "scored": len(chosen),
+            "mules": shown(sum(chosen)),
+            "rate_percent": round(100 * sum(chosen) / len(chosen), 2),
+            "low": round(100 * low, 2),
+            "high": round(100 * high, 2),
+        }
+    return result
 
 
 def main() -> int:
@@ -145,20 +186,28 @@ def main() -> int:
     run = start_run("shortcut-test")
     train = [found.labels for found in development_examples(data, derived, "train")]
     validation = development_examples(data, derived, "validation")[0].labels
-    results = {
-        name: measure(inputs, train, validation)
-        for name, inputs in build_inputs(data, derived).items()
-    }
+    inputs = build_inputs(data, derived)
+    results = {name: measure(*parts, train, validation) for name, parts in inputs.items()}
+    last_file = inputs["last_file"][1]
+
+    def in_last_file(account: str) -> bool:
+        return bool(last_file(account, VALIDATION.day)[0])
+
     result = {
         "validation_accounts": len(validation),
         "validation_mules": sum(validation.values()),
         "results": results,
+        "last_file_mule_rates": {
+            "train": rates(in_last_file, train[-1]),
+            "validation": rates(in_last_file, validation),
+        },
         # Account age and quiet days can be genuine signals, so they don't decide this.
-        "clean": results["order"]["low"] <= 0.5,
+        "order_clean": results["order"]["low"] <= 0.5,
+        "last_file_clean": results["last_file"]["low"] <= 0.5,
     }
     path = save_run(args.runs, run | {"data_source": "RBIH-NFPC-Phase-2", "result": result})
     print(path.read_text())
-    return 0 if result["clean"] else 1
+    return 0 if result["order_clean"] and result["last_file_clean"] else 1
 
 
 if __name__ == "__main__":
