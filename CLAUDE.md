@@ -12,6 +12,11 @@ An AI/ML project packaged as a tool for bank fraud teams. Trained models find mu
 - For the ledger, tracing, reward and PPO loss: give me the interface and failing tests, then let me try the first version. Review mine instead of replacing it, unless I ask.
 - If a task is ordinary banking software and not in the current milestone, stop and ask before building it.
 - Tell me when I'm wrong or a result looks too good.
+- I keep private interview notes outside this repo. Never commit, publish or quote them here.
+  - After each finished step, add any new interview question to the right section, with a short, plain answer, the real numbers and the run ID. Update old numbers when they change.
+  - Check every number against the saved runs. List anything wrong before fixing it.
+  - Never write or edit the "My words" lines. Those are mine.
+  - Say clearly what is planned and what is built.
 
 ## Rules that must not be broken
 

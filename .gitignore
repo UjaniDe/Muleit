@@ -15,3 +15,6 @@ __pycache__/
 # Secrets
 .env*
 kaggle.json
+
+# Private notes live outside the repo. This is a second safeguard.
+*interview-notes*
