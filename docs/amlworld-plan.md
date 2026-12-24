@@ -1,11 +1,11 @@
 # Plan: the graph model on AMLworld
 
-Status: step 1 done, waiting for approval of step 2
+Status: steps 1 and 2 done, waiting for decisions on step 3
 
 Approved on 24 December 2026: the M1 gate wording and step 1. Later steps need approval one at a time.
-The rules below were committed in `a51edf8`, before anything was downloaded. Since then only step 1's results
-have been added, and no rule has changed. Nothing has been installed or trained. Our own figures name run
-`amlworld-days-20261224T145506Z-f990ba2`; the rest are published by others, with a source, or marked as estimates.
+The rules below were committed in `a51edf8`, before anything was downloaded. Since then only step 1's
+and step 2's results have been added, and no rule has changed. PyTorch isn't installed, and only small checking
+models have been trained. Our own figures name their run; the rest are published by others, with a source, or marked as estimates.
 
 ## The question
 
@@ -179,9 +179,6 @@ September, for weekdays or weekends.
 - There are no blank values and 9 exact copies. The copies stay: two equal payments in one minute can be
   real, and copies always fall in the same set.
 
-**Question for step 2: what to do with "Reinvestment"?** My suggestion is to leave it in for check B, which
-will show whether it affects laundering on training days, and decide then. Removing it now would be a guess.
-
 ### B. Days or columns that give the answer away: training days only
 
 Uses labels from 1-6 September. Trains on days 1-4 and scores days 5-6.
@@ -199,6 +196,56 @@ decide before any graph training, and every model gets the same columns.**
 
 IDs, row number, date and day number are never inputs. Hour of day is, if it passes.
 
+#### Result: file order, account numbers and payment type were flagged
+
+Runs `amlworld-giveaway-20261224T150031Z-e5ff6df` and, to explain the shortcut flag, `amlworld-row-order-20261224T150351Z-4ba2869`.
+Only 1-6 September labels were used: 2,530 laundering payments, 0.078%. The scores are on 5-6 September, which
+have 1,002. A random score would be 0.001.
+
+| Check | Result |
+|---|---|
+| Days | **Pass.** 0.029% to 0.196%, against an average of 0.078%. 1 September is close to the lower limit of 0.026% |
+| Single columns | **Pass.** The highest is payment type at 0.007. The limit was 0.022, half of 0.045 for all columns together |
+| Shortcut model | **Flagged.** 0.384, which is 369 times chance. The limit was 5 |
+| Payment types | **Flagged.** ACH has 83% of all laundering. Wire (104,890 payments) and Reinvestment (481,056) have none |
+| Currencies | **Pass** |
+
+**1. File order and account numbers give answers away.** A model that sees only these scores over 8 times
+higher than one that sees every real payment column.
+
+| What the model sees | PR-AUC | Times chance |
+|---|---|---|
+| File order only | 0.226 | 218 |
+| Account and bank numbers, and time | 0.069 | 66 |
+| The same, with each account and bank given a random number | 0.010 | 10 |
+| Time only | 0.001 | 1 |
+
+- **File order:** after a laundering line, the next line is laundering 13.4% of the time. After a normal one,
+  0.07%. The generator seems to write schemes out together.
+- **Account numbers:** the pattern is mostly in the numbers themselves, since random numbers remove most of it.
+  What remains is probably the model remembering accounts that launder repeatedly.
+- **None of these was ever going to be an input.** But file order could still get in indirectly, for
+  example if the sampler picks between payments in the same minute by their position.
+
+**2. The payment columns are mostly a payment type detector.** Without payment type, their score falls from
+0.045 to 0.005. My one-column rule missed this, because payment type is weak alone and strong with the others.
+
+**3. Reinvestment teaches nothing useful.** It appears only on 1 September and is never laundering. Training
+without it scored 0.050 instead of 0.045. That gap is small, has no interval, and isn't the reason to remove it.
+
+**4. Many of the same accounts come back.** 49% of laundering on 5-6 September involves an account already seen
+laundering on days 1-4. So a good score may partly mean "recognised a busy account", not "found a new one".
+
+#### Proposed, not built: needs your decision
+
+| Question | Proposal |
+|---|---|
+| File order and account numbers | When payments are loaded: mix the order inside each minute with a fixed seed, give accounts random numbers, and drop the row number. Test that doing it with another seed changes no input to models 1-3. The locked files stay as they are |
+| Payment type | Keep it for every model, since a bank knows it. **Also report PR-AUC on ACH payments alone**, to show whether a model does more than spot ACH. It decides nothing |
+| Reinvestment | Remove it everywhere, including from account history. All of it is on 1 September, so validation and test are unchanged |
+| Repeat accounts | Report laundering between accounts not seen laundering in training separately. It decides nothing |
+| Other columns | Keep all of them. Dropping some scored slightly higher here, but choosing on that would be tuning |
+
 ## 4. The split
 
 | Set | Days | Payments | Used for |
@@ -210,6 +257,7 @@ IDs, row number, date and day number are never inputs. Hour of day is, if it pas
 
 - One script reads the raw file and writes the test labels to a separate file. It prints no laundering
   count for the test days.
+- Locked on 24 December 2026, before any label was used: `locked/amlworld-test.json`.
 - Its hash goes in `locked/`, with an opening log, as for RBIH. The loader refuses to open it until the
   final plan is approved and committed.
 - Payments on days 7-10 can still use earlier payments as history, as they would in a bank. They can't use
@@ -364,7 +412,7 @@ winning one.
 ## 8. Steps, stopping after each
 
 1. Download the one file and run check A. No labels. **Done.**
-2. Split, lock the test days, run check B on training days. **You decide on flagged columns.**
+2. Split, lock the test days, run check B on training days. **Done. You decide on flagged columns.**
 3. Models 1-3 on validation.
 4. Install PyTorch 2.15 and PyTorch Geometric. Build the network, test that it can't see later payments,
    and time a short run.

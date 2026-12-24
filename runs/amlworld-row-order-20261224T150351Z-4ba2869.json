@@ -1,0 +1,41 @@
+{
+  "run_id": "amlworld-row-order-20261224T150351Z-4ba2869",
+  "commit": "4ba28696f8c4c8c1d9f775840d73633254c0a0c9",
+  "uncommitted_changes": true,
+  "python": "3.12.4",
+  "data_source": "IBM AMLworld HI-Small (synthetic), 1-6 September only",
+  "seed": 20261224,
+  "result": {
+    "chance": 0.0010386228814218146,
+    "pr_auc": {
+      "all_shortcuts": 0.38372837034859925,
+      "file_order_only": 0.22615901700027535,
+      "ids_and_time_only": 0.06897282151600573,
+      "ids_time_and_shuffled_order": 0.06299478400576412,
+      "ids_only": 0.014790534973610478,
+      "time_only": 0.0012857941117455707,
+      "random_ids_and_time": 0.009891632685166782
+    },
+    "times_better_than_chance": {
+      "all_shortcuts": 369.5,
+      "file_order_only": 217.7,
+      "ids_and_time_only": 66.4,
+      "ids_time_and_shuffled_order": 60.7,
+      "ids_only": 14.2,
+      "time_only": 1.2,
+      "random_ids_and_time": 9.5
+    },
+    "limit": 5,
+    "accounts_seen_laundering_on_days_1_to_4": {
+      "percent_of_laundering_on_days_5_and_6": 48.7,
+      "ids_and_time_on_other_payments": {
+        "chance": 0.0006013679365591926,
+        "pr_auc": 0.026868538080551365
+      }
+    },
+    "next_line_is_laundering": {
+      "after_laundering_percent": 13.427,
+      "after_normal_percent": 0.067
+    }
+  }
+}
