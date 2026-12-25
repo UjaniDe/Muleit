@@ -104,6 +104,54 @@ def test_the_comparison_pairs_the_right_models(
     assert found["real_minus_shuffled"]["difference"] > found["network_minus_trees"]["difference"]
 
 
+def test_without_a_control_only_the_trees_are_compared(
+    payments: inputs.Payments, labels: np.ndarray
+) -> None:
+    data = simple.Data(np.empty((SIZE, 0)), labels, payments)
+    noise = np.random.default_rng(3).random((5, SIZE - data.held.start))
+    scores = {seeds.NETWORK: list(noise), simple.LINKED: list(noise)}
+    found = seeds.compare(scores, data, draws=20)
+    assert found["network_minus_trees"]["difference"] == 0
+    assert "real_minus_shuffled" not in found
+
+
+def write_real_results(models: Path, folder: Path, data: simple.Data) -> dict:
+    rng, truth = np.random.default_rng(4), data.labels[data.held]
+    scores = [rng.random(len(truth)).astype(np.float32) for _ in range(5)]
+    chosen = SETTING | {"pr_auc": simple.pr_auc(scores[0], truth)}
+    places = [models / "graph-tuning/width-40-rate-0.002"]
+    places += [folder / f"real-seed-{seed}" for seed in (2, 3, 4, 5)]
+    for place, found in zip(places, scores, strict=True):
+        place.mkdir(parents=True)
+        np.save(place / "validation-scores.npy", found)
+        (place / "done.json").write_text(json.dumps({"pr_auc": simple.pr_auc(found, truth)}))
+    (folder / "begun.json").write_text(json.dumps({"run": {"run_id": "training"}, "code": ""}))
+    (models / seeds.TREES_RUN).mkdir()
+    np.savez(
+        models / seeds.TREES_RUN / "validation-scores.npz",
+        place=data.payments.kept[data.held],
+        **{simple.LINKED: np.array(scores)},
+    )
+    return {"tried": [chosen], "chosen": SETTING}
+
+
+def test_real_results_are_read_back_and_checked(
+    payments: inputs.Payments, labels: np.ndarray, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    data = simple.Data(np.empty((SIZE, 0)), labels, payments)
+    monkeypatch.setattr(
+        seeds, "compare", lambda scores, data: {name: len(scores) for name in scores}
+    )
+    folder = tmp_path / "seeds"
+    tuning = write_real_results(tmp_path, folder, data)
+    found = seeds.real_results(tmp_path, folder, tuning, data)
+    assert [one["seed"] for one in found["seeds"]] == [1, 2, 3, 4, 5]
+    assert found["trained_in"] == {"run_id": "training"}
+    np.save(folder / "real-seed-3/validation-scores.npy", np.zeros(SIZE - data.held.start))
+    with pytest.raises(RuntimeError, match="Seed 3"):
+        seeds.real_results(tmp_path, folder, tuning, data)
+
+
 def test_changed_code_cannot_resume_a_run(tmp_path: Path) -> None:
     run = train.begin(tmp_path, "amlworld-graph-seeds", "one")
     assert train.begin(tmp_path, "amlworld-graph-seeds", "one") == run
