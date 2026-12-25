@@ -1,0 +1,94 @@
+{
+  "run_id": "amlworld-shuffle-check-20261225T184932Z-6a552bf",
+  "commit": "6a552bfddae7d45d835619d438ca3fd350e0ad72",
+  "uncommitted_changes": false,
+  "python": "3.12.4",
+  "data_source": "IBM AMLworld HI-Small (synthetic). Trained 1-6 September, scored 7-8",
+  "test_days_used": false,
+  "tuning_run": "amlworld-graph-tuning-20261224T171804Z-54158bb",
+  "limits": {
+    "accounts": 2.0,
+    "false_links": 0.9,
+    "swap_gb": 1.0,
+    "hours": 18
+  },
+  "real": {
+    "accounts_per_batch": 28173,
+    "links_per_batch": 95750,
+    "learning_seconds": 3.02,
+    "scoring_seconds": 0.71,
+    "written_to_swap_gb": 0.06
+  },
+  "shuffled": [
+    {
+      "seed": 1,
+      "payments": 3733389,
+      "to_oneself_left_alone": 92128,
+      "new_payments_to_oneself": 0,
+      "pairs": 611068,
+      "pairs_left_real": 72,
+      "pairs_merged": 0,
+      "share_changed": 0.9996295239478851,
+      "share_false": 0.9996295239478851,
+      "accounts_receiving_a_different_number": 0,
+      "accounts_per_batch": 27701,
+      "links_per_batch": 93453,
+      "learning_seconds": 2.5,
+      "scoring_seconds": 0.59,
+      "written_to_swap_gb": 0.0
+    },
+    {
+      "seed": 2,
+      "payments": 3733389,
+      "to_oneself_left_alone": 92128,
+      "new_payments_to_oneself": 0,
+      "pairs": 611068,
+      "pairs_left_real": 61,
+      "pairs_merged": 0,
+      "share_changed": 0.999659733262735,
+      "share_false": 0.999659733262735,
+      "accounts_receiving_a_different_number": 0,
+      "accounts_per_batch": 27808,
+      "links_per_batch": 93783,
+      "learning_seconds": 2.38,
+      "scoring_seconds": 0.57,
+      "written_to_swap_gb": 0.0
+    },
+    {
+      "seed": 3,
+      "payments": 3733389,
+      "to_oneself_left_alone": 92128,
+      "new_payments_to_oneself": 0,
+      "pairs": 611068,
+      "pairs_left_real": 64,
+      "pairs_merged": 0,
+      "share_changed": 0.999659733262735,
+      "share_false": 0.999659733262735,
+      "accounts_receiving_a_different_number": 0,
+      "accounts_per_batch": 27846,
+      "links_per_batch": 93760,
+      "learning_seconds": 2.44,
+      "scoring_seconds": 0.59,
+      "written_to_swap_gb": 0.0
+    }
+  ],
+  "judged": {
+    "accounts_against_real": [
+      0.9832463706385547,
+      0.9870443332268484,
+      0.9883931423703546
+    ],
+    "average_passes_of_the_real_seeds": 12.0,
+    "long_runs_against_short_timing": 1.0,
+    "forecast_hours": 7.1,
+    "forecast_hours_if_every_run_uses_all_passes": 11.6,
+    "checks": {
+      "accounts": true,
+      "false_links": true,
+      "no_merged_pairs_or_new_payments_to_oneself": true,
+      "swapping": true,
+      "forecast": true
+    },
+    "passes_all": true
+  }
+}
