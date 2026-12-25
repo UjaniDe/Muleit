@@ -92,16 +92,20 @@ def labels(folder: Path, name: str) -> np.ndarray:
     return pq.read_table(folder / label_file(name))[amlworld.LABEL].to_numpy()
 
 
-def open_test(
-    folder: Path, lock: Path = LOCK, *, plan: Path = PLAN, log: Path = LOG, uncommitted: bool
-) -> np.ndarray:
-    """The locked labels, once. The opening is logged before anything is returned."""
+def check_may_open(plan: Path = PLAN, log: Path = LOG, *, uncommitted: bool) -> None:
     if APPROVED not in plan.read_text().splitlines():
         raise ValueError(f"{plan} is not approved")
     if uncommitted:
         raise ValueError("Commit everything first, so the result can be traced to its code")
     if log.exists():
         raise ValueError("The test days have already been opened")
+
+
+def open_test(
+    folder: Path, lock: Path = LOCK, *, plan: Path = PLAN, log: Path = LOG, uncommitted: bool
+) -> np.ndarray:
+    """The locked labels, once. The opening is logged before anything is returned."""
+    check_may_open(plan, log, uncommitted=uncommitted)
     record = json.loads(lock.read_text())
     table = pq.read_table(folder / label_file("test"))
     if (fingerprint(table), file_hash(folder / PAYMENTS)) != (
