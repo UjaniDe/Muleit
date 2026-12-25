@@ -1,0 +1,61 @@
+{
+  "run_id": "amlworld-links-20261225T060817Z-a558ebd",
+  "commit": "a558ebda09efecf2e7ad1750bfd8070a68ca1d02",
+  "uncommitted_changes": false,
+  "python": "3.12.4",
+  "data_source": "IBM AMLworld HI-Small (synthetic). Trained 1-6 September, scored 7-8",
+  "test_days_used": false,
+  "tuning_run": "amlworld-graph-tuning-20261224T171804Z-54158bb",
+  "shuffles": [
+    {
+      "seed": 1,
+      "payments": 3733389,
+      "to_oneself_left_alone": 92128,
+      "share_changed": 0.974706359289107,
+      "share_changed_without_payments_to_oneself": 0.9993675267990951,
+      "share_whose_pair_never_really_happened": 0.9942327671650013,
+      "groups": 1152,
+      "groups_put_back": 0
+    },
+    {
+      "seed": 2,
+      "payments": 3733389,
+      "to_oneself_left_alone": 92128,
+      "share_changed": 0.974684395330891,
+      "share_changed_without_payments_to_oneself": 0.9993450071280252,
+      "share_whose_pair_never_really_happened": 0.9942377105074314,
+      "groups": 1152,
+      "groups_put_back": 0
+    },
+    {
+      "seed": 3,
+      "payments": 3733389,
+      "to_oneself_left_alone": 92128,
+      "share_changed": 0.974696180869446,
+      "share_changed_without_payments_to_oneself": 0.9993570908539652,
+      "share_whose_pair_never_really_happened": 0.9941698768640864,
+      "groups": 1152,
+      "groups_put_back": 0
+    },
+    {
+      "seed": 4,
+      "payments": 3733389,
+      "to_oneself_left_alone": 92128,
+      "share_changed": 0.974695913016297,
+      "share_changed_without_payments_to_oneself": 0.9993568162238301,
+      "share_whose_pair_never_really_happened": 0.9942316686444613,
+      "groups": 1152,
+      "groups_put_back": 0
+    },
+    {
+      "seed": 5,
+      "payments": 3733389,
+      "to_oneself_left_alone": 92128,
+      "share_changed": 0.9746913595127644,
+      "share_changed_without_payments_to_oneself": 0.9993521475115351,
+      "share_whose_pair_never_really_happened": 0.9942053041515013,
+      "groups": 1152,
+      "groups_put_back": 0
+    }
+  ]
+}

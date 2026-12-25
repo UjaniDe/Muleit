@@ -425,6 +425,7 @@ Added on 24 December 2026, before any validation score for the network.
 |---|---|
 | Pause | `uv run python -m muleit.models.amlworld_graph_train pause` |
 | Start or resume | `uv run python -m muleit.models.amlworld_graph_train resume` |
+| The 9 later runs | The same two, with `amlworld_graph_seeds` in place of `amlworld_graph_train` |
 
 Training keeps the Mac awake, and stops if free disk space falls below 5 GB. Closing the lid still puts it to sleep.
 
@@ -501,6 +502,17 @@ validation first, and is scored on the test in the same single opening.
 6. **The scored payment's receiver is false too,** in training and validation, as the rule above says.
 7. The network's degree counts and scales are worked out again from the false links.
 
+#### What the shuffle changes, run `amlworld-links-20261225T060817Z-a558ebd`
+
+Training and validation payments, no labels. All 5 shuffles agree to the digits shown.
+
+| | Share |
+|---|---|
+| Payments whose receiver changed | 97.5% |
+| The same, leaving out the 92,128 payments to oneself | 99.9% |
+| Of those, false pairs that never really paid each other in that direction | 99.4% |
+| Hours and types put back to their real links | 0 of 1,152 |
+
 #### The 9 runs, fixed before they start
 
 All use width 40 and learning rate 0.002, the setting chosen above, and the training rules above.
@@ -509,6 +521,7 @@ All use width 40 and learning rate 0.002, the setting chosen above, and the trai
 - Then shuffled links: seeds 1 to 5.
 - Before they start, the first pass of seed 1 is repeated with the new code. Its loss and early-stopping score must
   match the saved run exactly. If not, nothing starts.
+  **Done: both match to every digit**, run `amlworld-repeat-20261225T060928Z-a558ebd`.
 - Afterwards: each seed's PR-AUC, the averages, and two differences with the grouped interval from section 6:
   network minus trees, and real minus shuffled links. These are validation scores and decide nothing.
 
