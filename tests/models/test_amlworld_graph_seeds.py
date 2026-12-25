@@ -44,22 +44,18 @@ def fake_training(monkeypatch: pytest.MonkeyPatch, stop_at: int | None = None) -
     return done
 
 
-def test_real_seeds_run_first_then_each_shuffled_seed_gets_its_own_false_links(
+def test_each_shuffle_trains_on_its_own_false_links(
     payments: inputs.Payments, labels: np.ndarray, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     done = fake_training(monkeypatch)
-    results = seeds.train_all(payments, labels, SETTING, tmp_path, train.nothing)
-    order = [(setting["links"], seed) for setting, seed, _ in done]
-    assert order == [("real", s) for s in (2, 3, 4, 5)] + [("shuffled", s) for s in range(1, 6)]
-    assert all((s["width"], s["rate"]) == (40, 0.002) for s, _, _ in done)
-    for _, _, receiver in done[:4]:
-        np.testing.assert_array_equal(receiver, payments.receiver)
-    false = {receiver.tobytes() for _, _, receiver in done[4:]}
-    assert len(false | {payments.receiver.tobytes()}) == 6
-    assert [one["seed"] for one in results["shuffled"]] == [1, 2, 3, 4, 5]
+    results = seeds.train_shuffles(payments, labels, SETTING, tmp_path, train.nothing)
+    assert [seed for _, seed, _ in done] == [one["seed"] for one in results] == [1, 2, 3]
+    assert all(setting == SETTING | {"links": "shuffled"} for setting, _, _ in done)
+    false = {receiver.tobytes() for _, _, receiver in done}
+    assert len(false | {payments.receiver.tobytes()}) == 4
 
 
-@pytest.mark.parametrize("stop_at", [2, 6])
+@pytest.mark.parametrize("stop_at", [0, 2])
 def test_resuming_skips_finished_runs_and_keeps_the_same_false_links(
     payments: inputs.Payments,
     labels: np.ndarray,
@@ -68,16 +64,41 @@ def test_resuming_skips_finished_runs_and_keeps_the_same_false_links(
     stop_at: int,
 ) -> None:
     whole = fake_training(monkeypatch)
-    seeds.train_all(payments, labels, SETTING, tmp_path / "whole", train.nothing)
+    seeds.train_shuffles(payments, labels, SETTING, tmp_path / "whole", train.nothing)
     first = fake_training(monkeypatch, stop_at)
     with pytest.raises(train.Paused):
-        seeds.train_all(payments, labels, SETTING, tmp_path / "parts", train.nothing)
+        seeds.train_shuffles(payments, labels, SETTING, tmp_path / "parts", train.nothing)
     second = fake_training(monkeypatch)
-    seeds.train_all(payments, labels, SETTING, tmp_path / "parts", train.nothing)
+    seeds.train_shuffles(payments, labels, SETTING, tmp_path / "parts", train.nothing)
     assert len(first) == stop_at
     for one, other in zip(whole, first + second, strict=True):
         assert one[:2] == other[:2]
         np.testing.assert_array_equal(one[2], other[2])
+
+
+def test_the_limits_decide_whether_training_may_start() -> None:
+    timing = {"accounts_per_batch": 100, "learning_seconds": 1.0, "scoring_seconds": 0.5}
+    good = timing | {
+        "share_false": 0.95,
+        "pairs_merged": 0,
+        "new_payments_to_oneself": 0,
+        "written_to_swap_gb": 0.1,
+        "accounts_per_batch": 200,
+    }
+    a_run = {"passes": 10, "history": [{"seconds": 720}] * 10, "final_scoring_seconds": 0}
+    found = seeds.judge(timing, [good] * 3, [a_run])
+    assert found["passes_all"]
+    # Same speed as real links, so three runs of the two hours the real one took.
+    assert found["forecast_hours"] == pytest.approx(6, abs=0.1)
+    for name, bad, check in (
+        ("accounts_per_batch", 201, "accounts"),
+        ("share_false", 0.89, "false_links"),
+        ("pairs_merged", 1, "no_merged_pairs_or_new_payments_to_oneself"),
+        ("written_to_swap_gb", 1.1, "swapping"),
+        ("learning_seconds", 30.0, "forecast"),
+    ):
+        checks = seeds.judge(timing, [good, good, good | {name: bad}], [a_run])["checks"]
+        assert [name for name, passed in checks.items() if not passed] == [check]
 
 
 def test_the_comparison_pairs_the_right_models(
@@ -115,7 +136,8 @@ def test_without_a_control_only_the_trees_are_compared(
     assert "real_minus_shuffled" not in found
 
 
-def write_real_results(models: Path, folder: Path, data: simple.Data) -> dict:
+def write_real_results(models: Path, data: simple.Data) -> dict:
+    folder = models / "graph-seeds"
     rng, truth = np.random.default_rng(4), data.labels[data.held]
     scores = [rng.random(len(truth)).astype(np.float32) for _ in range(5)]
     chosen = SETTING | {"pr_auc": simple.pr_auc(scores[0], truth)}
@@ -142,14 +164,15 @@ def test_real_results_are_read_back_and_checked(
     monkeypatch.setattr(
         seeds, "compare", lambda scores, data: {name: len(scores) for name in scores}
     )
-    folder = tmp_path / "seeds"
-    tuning = write_real_results(tmp_path, folder, data)
-    found = seeds.real_results(tmp_path, folder, tuning, data)
+    tuning = write_real_results(tmp_path, data)
+    found = seeds.real_results(tmp_path, tuning, data)
     assert [one["seed"] for one in found["seeds"]] == [1, 2, 3, 4, 5]
     assert found["trained_in"] == {"run_id": "training"}
-    np.save(folder / "real-seed-3/validation-scores.npy", np.zeros(SIZE - data.held.start))
+    np.save(
+        tmp_path / "graph-seeds/real-seed-3/validation-scores.npy", np.zeros(SIZE - data.held.start)
+    )
     with pytest.raises(RuntimeError, match="Seed 3"):
-        seeds.real_results(tmp_path, folder, tuning, data)
+        seeds.real_results(tmp_path, tuning, data)
 
 
 def test_changed_code_cannot_resume_a_run(tmp_path: Path) -> None:
