@@ -168,11 +168,15 @@ def fit(
     return network, progress | {"reached_the_limit_while_still_improving": ran_out}
 
 
-def load(derived: Path) -> tuple[Problem, simple.Data]:
+def load(derived: Path) -> tuple[amlworld_inputs.Payments, np.ndarray]:
     names = ["train", "validation"]
     payments = amlworld_inputs.load(derived, names, DATA_SEED)
     labels = np.concatenate([split.labels(derived, name) for name in names])[payments.kept]
-    labels = labels.astype(np.int64)
+    return payments, labels.astype(np.int64)
+
+
+def prepare(payments: amlworld_inputs.Payments, labels: np.ndarray) -> tuple[Problem, simple.Data]:
+    """Everything the network learns about links comes from the payments given here."""
     data = simple.Data(np.empty((len(labels), 0)), labels, payments)
     stopping, share = simple.stopping_sample(data)  # the trees' own sample
     details = Details(Graph(payments), data.training)
@@ -216,42 +220,62 @@ def memorise(problem: Problem, width: int) -> dict:
     return {"steps": found, "passed": found[-1]["pr_auc"] >= MEMORISE["pass_mark"]}
 
 
-def code_hash() -> str:
+def code_hash(*more: str) -> str:
     """Resuming with changed code would mix two different trainings."""
     files = [amlworld_inputs.__file__, amlworld_graph.__file__, amlworld_network.__file__, __file__]
-    return hashlib.sha256(b"".join(Path(file).read_bytes() for file in files)).hexdigest()
+    return hashlib.sha256(b"".join(Path(file).read_bytes() for file in [*files, *more])).hexdigest()
 
 
-def tune(problem: Problem, data: simple.Data, folder: Path, runs: Path) -> Path:
+def begin(folder: Path, kind: str, code: str) -> dict:
+    """The run's description, kept from its first start through every pause."""
     begun = folder / "begun.json"
     if not begun.exists():
-        run = start_run("amlworld-graph-tuning")
-        begun.write_text(json.dumps({"run": run, "code": code_hash()}))
+        begun.write_text(json.dumps({"run": start_run(kind), "code": code}))
     known = json.loads(begun.read_text())
-    if known["code"] != code_hash():
+    if known["code"] != code:
         raise RuntimeError("The training code has changed since this run began")
+    return known["run"]
 
+
+def stop_if_asked(folder: Path) -> Callable[[], None]:
     def before_each() -> None:
         if (folder / "pause").exists():
             raise Paused
         check_disk()
 
-    numbers = np.arange(data.held.start, data.held.stop)
+    return before_each
+
+
+def train_and_score(
+    problem: Problem,
+    data: simple.Data,
+    setting: dict,
+    seed: int,
+    place: Path,
+    before_each: Callable[[], None],
+) -> dict:
+    """One whole training, then a score for every validation payment."""
+    network, progress = fit(problem, setting, seed, place, before_each)
+    start = time.perf_counter()
+    found = problem.scores(network, np.arange(data.held.start, data.held.stop), before_each)
+    np.save(place / "validation-scores.npy", found)
+    torch.save(network.state_dict(), place / "model.pt")
+    result = setting | {"pr_auc": simple.pr_auc(found, data.labels[data.held])} | progress
+    result["final_scoring_seconds"] = round(time.perf_counter() - start, 1)
+    (place / "done.json").write_text(json.dumps(result))
+    print("finished", setting, f"seed {seed} validation PR-AUC", result["pr_auc"], flush=True)
+    return result
+
+
+def tune(problem: Problem, data: simple.Data, folder: Path, runs: Path) -> Path:
+    run = begin(folder, "amlworld-graph-tuning", code_hash())
     labels = data.labels[data.held]
     tried = []
     for setting in SETTINGS:
         place = folder / f"width-{setting['width']}-rate-{setting['rate']}"
         done = place / "done.json"
         if not done.exists():
-            network, progress = fit(problem, setting, TUNING_SEED, place, before_each)
-            start = time.perf_counter()
-            found = problem.scores(network, numbers, before_each)
-            np.save(place / "validation-scores.npy", found)
-            torch.save(network.state_dict(), place / "model.pt")
-            result = setting | {"pr_auc": simple.pr_auc(found, labels)} | progress
-            result["final_scoring_seconds"] = round(time.perf_counter() - start, 1)
-            done.write_text(json.dumps(result))
-            print("finished", setting, "validation PR-AUC", result["pr_auc"], flush=True)
+            train_and_score(problem, data, setting, TUNING_SEED, place, stop_if_asked(folder))
         tried.append(json.loads(done.read_text()))
     best = max(tried, key=lambda one: one["pr_auc"])
     record = {
@@ -264,12 +288,45 @@ def tune(problem: Problem, data: simple.Data, folder: Path, runs: Path) -> Path:
         "tried": tried,
         "chosen": {name: best[name] for name in ("width", "rate")},
     }
-    return save_run(runs, known["run"] | record)
+    return save_run(runs, run | record)
 
 
 def stay_awake() -> None:
     if sys.platform == "darwin":
         subprocess.Popen(["caffeinate", "-i", "-w", str(os.getpid())])
+
+
+def run_command(folder: Path, action: str, work: Callable[[], None]) -> int:
+    """Pauses the training in this folder, or does the work if nothing else is doing it."""
+    folder.mkdir(parents=True, exist_ok=True)
+    with (folder / "lock").open("w") as lock:
+        if action == "pause":
+            (folder / "pause").touch()
+            fcntl.flock(lock, fcntl.LOCK_EX)  # waits for the training to let go
+            print("Paused. Every finished pass is saved.")
+            return 0
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print("Training is already running.")
+            return 1
+        (folder / "pause").unlink(missing_ok=True)
+        stay_awake()
+        try:
+            work()
+        except Paused:
+            print("Paused. Every finished pass is saved.")
+    return 0
+
+
+def check(derived: Path, runs: Path) -> None:
+    run = start_run("amlworld-memorise")
+    problem, _ = prepare(*load(derived))
+    found = {str(width): memorise(problem, width) for width in (20, 40)}
+    source = "IBM AMLworld HI-Small (synthetic), 1-6 September only"
+    print(save_run(runs, run | {"data_source": source, "rules": MEMORISE, "by_width": found}))
+    if not all(one["passed"] for one in found.values()):
+        raise SystemExit("The network could not memorise a small set. Look for a bug.")
 
 
 def main() -> int:
@@ -279,33 +336,14 @@ def main() -> int:
     parser.add_argument("--folder", type=Path, default=HOME / "models/amlworld/graph-tuning")
     parser.add_argument("--runs", type=Path, default=Path("runs"))
     args = parser.parse_args()
-    args.folder.mkdir(parents=True, exist_ok=True)
-    with (args.folder / "lock").open("w") as lock:
-        if args.action == "pause":
-            (args.folder / "pause").touch()
-            fcntl.flock(lock, fcntl.LOCK_EX)  # waits for the training to let go
-            print("Paused. Every finished pass is saved.")
-            return 0
-        try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            print("Training is already running.")
-            return 1
-        (args.folder / "pause").unlink(missing_ok=True)
-        stay_awake()
-        run = start_run("amlworld-memorise")
-        problem, data = load(args.derived)
+
+    def work() -> None:
         if args.action == "check":
-            found = {str(width): memorise(problem, width) for width in (20, 40)}
-            source = "IBM AMLworld HI-Small (synthetic), 1-6 September only"
-            record = {"data_source": source, "rules": MEMORISE, "by_width": found}
-            print(save_run(args.runs, run | record))
-            return 0 if all(one["passed"] for one in found.values()) else 1
-        try:
-            print(tune(problem, data, args.folder, args.runs))
-        except Paused:
-            print("Paused. Every finished pass is saved.")
-    return 0
+            check(args.derived, args.runs)
+        else:
+            print(tune(*prepare(*load(args.derived)), args.folder, args.runs))
+
+    return run_command(args.folder, args.action, work)
 
 
 if __name__ == "__main__":
