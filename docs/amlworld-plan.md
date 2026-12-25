@@ -1,6 +1,6 @@
 # Plan: the graph model on AMLworld
 
-Status: step 5, the 6 settings are done. The other 9 runs need approval
+Status: step 5, the 6 settings are done. The other 9 runs are approved, then stop
 
 Approved on 24 December 2026: the M1 gate wording and step 1. Later steps need approval one at a time.
 The rules below were committed in `a51edf8`, before anything was downloaded. Since then the results
@@ -482,8 +482,35 @@ Within each hour and payment type, the receivers are swapped between payments. E
 account still makes and receives the same number of payments, and every payment keeps its sender, amount,
 time and label. Only the pairing of sender and receiver is false. If the network scores the same with false
 links, it wasn't using the real ones. Payments to oneself are left alone. Port numbers and ego IDs are
-rebuilt from the false links, so no trace of the real ones is left. This runs on training and
+rebuilt from the false links, so the graph itself holds no trace of the real ones. This runs on training and
 validation first, and is scored on the test in the same single opening.
+
+#### Details fixed on 25 December 2026, before any shuffled score
+
+1. **An hour is one hour of one day**, so nothing moves between days, or between training, validation and test.
+2. **Seeding.** Training seed `s`, from 1 to 5, gets its own shuffle from `np.random.default_rng([20261224, s])`.
+   So the interval covers luck in the shuffle as well as in training. Training itself uses seed `s` as before.
+3. **Real payments to oneself** stay as they are and take no part in the swap.
+4. **If a swap makes an account pay itself,** that payment swaps receivers with another one picked at random from
+   the same hour and type. The swap is kept only if neither account then pays itself. After 100 failed picks, that
+   whole hour and type goes back to its real links. The report says how often that happened.
+5. **The payment's own seven inputs stay with it,** including whether the two banks are the same. For a swapped
+   payment that flag still describes the real pair, so it is one yes/no trace of the real links. I keep it because
+   it is a detail of the payment, which the simpler models also see. Changing it would mix two effects. If it
+   matters, it helps the shuffled network, so it makes the claim that links help harder to pass, not easier.
+6. **The scored payment's receiver is false too,** in training and validation, as the rule above says.
+7. The network's degree counts and scales are worked out again from the false links.
+
+#### The 9 runs, fixed before they start
+
+All use width 40 and learning rate 0.002, the setting chosen above, and the training rules above.
+
+- Real links: seeds 2 to 5. Seed 1 is the chosen setting's own tuning run and is not repeated in full.
+- Then shuffled links: seeds 1 to 5.
+- Before they start, the first pass of seed 1 is repeated with the new code. Its loss and early-stopping score must
+  match the saved run exactly. If not, nothing starts.
+- Afterwards: each seed's PR-AUC, the averages, and two differences with the grouped interval from section 6:
+  network minus trees, and real minus shuffled links. These are validation scores and decide nothing.
 
 ## 6. What decides it
 
