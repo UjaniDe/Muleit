@@ -1,0 +1,506 @@
+{
+  "run_id": "amlworld-real-seeds-20261225T184132Z-dd2bc73",
+  "commit": "dd2bc7339a0fa3308ac0a5aeabecb26d04ccb694",
+  "uncommitted_changes": false,
+  "python": "3.12.4",
+  "data_source": "IBM AMLworld HI-Small (synthetic). Trained 1-6 September, scored 7-8",
+  "test_days_used": false,
+  "tuning_run": "amlworld-graph-tuning-20261224T171804Z-54158bb",
+  "trained_in": {
+    "run_id": "amlworld-graph-seeds-20261225T062250Z-2dddb5a",
+    "commit": "2dddb5ae433b52a4d7c4fd497625c4ff80424b50",
+    "uncommitted_changes": false,
+    "python": "3.12.4"
+  },
+  "trees_run": "amlworld-simple-20261224T153556Z-da66881",
+  "setting": {
+    "width": 40,
+    "rate": 0.002
+  },
+  "seeds": [
+    {
+      "seed": 1,
+      "width": 40,
+      "rate": 0.002,
+      "pr_auc": 0.5490014438604764,
+      "passes": 15,
+      "best": 0.5481812921956184,
+      "best_pass": 12,
+      "without_improvement": 3,
+      "history": [
+        {
+          "loss": 0.04188534365594387,
+          "stopping_pr_auc": 0.25125995948099145,
+          "seconds": 577.9
+        },
+        {
+          "loss": 0.019530332768335937,
+          "stopping_pr_auc": 0.3651875782575916,
+          "seconds": 586.5
+        },
+        {
+          "loss": 0.018280910558998584,
+          "stopping_pr_auc": 0.4570748682874785,
+          "seconds": 592.6
+        },
+        {
+          "loss": 0.017497365936636925,
+          "stopping_pr_auc": 0.41049164623780926,
+          "seconds": 630.9
+        },
+        {
+          "loss": 0.017060037640854717,
+          "stopping_pr_auc": 0.5057187344432769,
+          "seconds": 583.3
+        },
+        {
+          "loss": 0.01670421245135367,
+          "stopping_pr_auc": 0.4725537616098664,
+          "seconds": 579.2
+        },
+        {
+          "loss": 0.01646217544749379,
+          "stopping_pr_auc": 0.507757467730253,
+          "seconds": 593.6
+        },
+        {
+          "loss": 0.01611186704132706,
+          "stopping_pr_auc": 0.5319872962510693,
+          "seconds": 595.1
+        },
+        {
+          "loss": 0.015612165877595544,
+          "stopping_pr_auc": 0.5217340564457497,
+          "seconds": 585.7
+        },
+        {
+          "loss": 0.015505403686314822,
+          "stopping_pr_auc": 0.5371203211841712,
+          "seconds": 593.3
+        },
+        {
+          "loss": 0.015451118462719023,
+          "stopping_pr_auc": 0.519279234718735,
+          "seconds": 592.2
+        },
+        {
+          "loss": 0.01528297116793692,
+          "stopping_pr_auc": 0.5481812921956184,
+          "seconds": 591.9
+        },
+        {
+          "loss": 0.015050332532264293,
+          "stopping_pr_auc": 0.5452686954112588,
+          "seconds": 558.1
+        },
+        {
+          "loss": 0.014904863517731428,
+          "stopping_pr_auc": 0.5241926549666257,
+          "seconds": 590.6
+        },
+        {
+          "loss": 0.014795603698119521,
+          "stopping_pr_auc": 0.5275558839283394,
+          "seconds": 570.5
+        }
+      ],
+      "reached_the_limit_while_still_improving": false,
+      "final_scoring_seconds": 655.0
+    },
+    {
+      "seed": 2,
+      "width": 40,
+      "rate": 0.002,
+      "links": "real",
+      "pr_auc": 0.51268303574646,
+      "passes": 11,
+      "best": 0.5135718439090327,
+      "best_pass": 8,
+      "without_improvement": 3,
+      "history": [
+        {
+          "loss": 0.036580817913636564,
+          "stopping_pr_auc": 0.2319260912948174,
+          "seconds": 687.2
+        },
+        {
+          "loss": 0.01970431584119797,
+          "stopping_pr_auc": 0.3720354172592495,
+          "seconds": 759.2
+        },
+        {
+          "loss": 0.018363640984520316,
+          "stopping_pr_auc": 0.4237372045900488,
+          "seconds": 724.3
+        },
+        {
+          "loss": 0.017474396739155053,
+          "stopping_pr_auc": 0.46706648907742754,
+          "seconds": 765.3
+        },
+        {
+          "loss": 0.017052635504864157,
+          "stopping_pr_auc": 0.45279914416606365,
+          "seconds": 781.7
+        },
+        {
+          "loss": 0.016640236740931867,
+          "stopping_pr_auc": 0.4824722361272033,
+          "seconds": 602.7
+        },
+        {
+          "loss": 0.0162653082087636,
+          "stopping_pr_auc": 0.5116194285338755,
+          "seconds": 627.2
+        },
+        {
+          "loss": 0.015859060764312743,
+          "stopping_pr_auc": 0.5135718439090327,
+          "seconds": 620.6
+        },
+        {
+          "loss": 0.015827593578025698,
+          "stopping_pr_auc": 0.49376120726663736,
+          "seconds": 607.5
+        },
+        {
+          "loss": 0.015500879736617207,
+          "stopping_pr_auc": 0.5039897744033752,
+          "seconds": 617.8
+        },
+        {
+          "loss": 0.015145059390924871,
+          "stopping_pr_auc": 0.485761907209758,
+          "seconds": 665.5
+        }
+      ],
+      "reached_the_limit_while_still_improving": false,
+      "final_scoring_seconds": 737.5
+    },
+    {
+      "seed": 3,
+      "width": 40,
+      "rate": 0.002,
+      "links": "real",
+      "pr_auc": 0.5293278365437232,
+      "passes": 10,
+      "best": 0.5175092793951962,
+      "best_pass": 7,
+      "without_improvement": 3,
+      "history": [
+        {
+          "loss": 0.03422709308192134,
+          "stopping_pr_auc": 0.27386906501624136,
+          "seconds": 727.5
+        },
+        {
+          "loss": 0.01955633235629648,
+          "stopping_pr_auc": 0.39161806284033,
+          "seconds": 909.5
+        },
+        {
+          "loss": 0.018210159549489617,
+          "stopping_pr_auc": 0.441275085416208,
+          "seconds": 793.6
+        },
+        {
+          "loss": 0.017350018959492446,
+          "stopping_pr_auc": 0.4383318634799926,
+          "seconds": 855.6
+        },
+        {
+          "loss": 0.01694218189269304,
+          "stopping_pr_auc": 0.4855814759076779,
+          "seconds": 826.0
+        },
+        {
+          "loss": 0.01650025807507336,
+          "stopping_pr_auc": 0.47913144329804663,
+          "seconds": 688.5
+        },
+        {
+          "loss": 0.016110778158530594,
+          "stopping_pr_auc": 0.5175092793951962,
+          "seconds": 631.8
+        },
+        {
+          "loss": 0.015892294066026807,
+          "stopping_pr_auc": 0.42816665129524206,
+          "seconds": 613.8
+        },
+        {
+          "loss": 0.015609831536188721,
+          "stopping_pr_auc": 0.45988515384692336,
+          "seconds": 633.3
+        },
+        {
+          "loss": 0.015373323540203274,
+          "stopping_pr_auc": 0.5002591510856722,
+          "seconds": 636.5
+        }
+      ],
+      "reached_the_limit_while_still_improving": false,
+      "final_scoring_seconds": 688.5
+    },
+    {
+      "seed": 4,
+      "width": 40,
+      "rate": 0.002,
+      "links": "real",
+      "pr_auc": 0.5332161146899023,
+      "passes": 10,
+      "best": 0.5242566313744638,
+      "best_pass": 7,
+      "without_improvement": 3,
+      "history": [
+        {
+          "loss": 0.03862289868295193,
+          "stopping_pr_auc": 0.30101748929824307,
+          "seconds": 617.4
+        },
+        {
+          "loss": 0.019855100875720382,
+          "stopping_pr_auc": 0.41761864408902744,
+          "seconds": 801.7
+        },
+        {
+          "loss": 0.0184747774284333,
+          "stopping_pr_auc": 0.46169479154737475,
+          "seconds": 720.5
+        },
+        {
+          "loss": 0.017338586157187818,
+          "stopping_pr_auc": 0.47426634674247725,
+          "seconds": 767.6
+        },
+        {
+          "loss": 0.017245492465794085,
+          "stopping_pr_auc": 0.43558282181758734,
+          "seconds": 729.6
+        },
+        {
+          "loss": 0.01643512191064656,
+          "stopping_pr_auc": 0.5048050702119488,
+          "seconds": 733.3
+        },
+        {
+          "loss": 0.01620527504198253,
+          "stopping_pr_auc": 0.5242566313744638,
+          "seconds": 868.0
+        },
+        {
+          "loss": 0.015855387695133685,
+          "stopping_pr_auc": 0.514425652514015,
+          "seconds": 664.8
+        },
+        {
+          "loss": 0.01567590887285769,
+          "stopping_pr_auc": 0.5085788597258891,
+          "seconds": 640.3
+        },
+        {
+          "loss": 0.015499450637958944,
+          "stopping_pr_auc": 0.5109564182035502,
+          "seconds": 640.1
+        }
+      ],
+      "reached_the_limit_while_still_improving": false,
+      "final_scoring_seconds": 701.4
+    },
+    {
+      "seed": 5,
+      "width": 40,
+      "rate": 0.002,
+      "links": "real",
+      "pr_auc": 0.5459260532223656,
+      "passes": 14,
+      "best": 0.54381818850704,
+      "best_pass": 11,
+      "without_improvement": 3,
+      "history": [
+        {
+          "loss": 0.04234487238712609,
+          "stopping_pr_auc": 0.16510848458692717,
+          "seconds": 732.9
+        },
+        {
+          "loss": 0.019713461838662624,
+          "stopping_pr_auc": 0.40273764931859485,
+          "seconds": 664.5
+        },
+        {
+          "loss": 0.018272780435159803,
+          "stopping_pr_auc": 0.44648130170590183,
+          "seconds": 613.5
+        },
+        {
+          "loss": 0.017348594424314797,
+          "stopping_pr_auc": 0.4202361483580091,
+          "seconds": 681.6
+        },
+        {
+          "loss": 0.01677438885346055,
+          "stopping_pr_auc": 0.4692549356040851,
+          "seconds": 882.1
+        },
+        {
+          "loss": 0.016552095064893364,
+          "stopping_pr_auc": 0.47459847612335465,
+          "seconds": 973.0
+        },
+        {
+          "loss": 0.01605422681942582,
+          "stopping_pr_auc": 0.5315977204268261,
+          "seconds": 924.4
+        },
+        {
+          "loss": 0.015937536804005503,
+          "stopping_pr_auc": 0.5056775268006858,
+          "seconds": 874.2
+        },
+        {
+          "loss": 0.015661962041631342,
+          "stopping_pr_auc": 0.5187914223331235,
+          "seconds": 736.8
+        },
+        {
+          "loss": 0.015248436568304897,
+          "stopping_pr_auc": 0.5358957116808508,
+          "seconds": 826.6
+        },
+        {
+          "loss": 0.015420168792828917,
+          "stopping_pr_auc": 0.54381818850704,
+          "seconds": 858.0
+        },
+        {
+          "loss": 0.015084284494630992,
+          "stopping_pr_auc": 0.5326909003767936,
+          "seconds": 822.6
+        },
+        {
+          "loss": 0.014838009472936392,
+          "stopping_pr_auc": 0.5190961925317931,
+          "seconds": 854.5
+        },
+        {
+          "loss": 0.014911836398765446,
+          "stopping_pr_auc": 0.5247635428610715,
+          "seconds": 787.7
+        }
+      ],
+      "reached_the_limit_while_still_improving": false,
+      "final_scoring_seconds": 996.6
+    }
+  ],
+  "comparison": {
+    "validation": {
+      "graph network": {
+        "all": {
+          "payments": 965524,
+          "laundering": 1036,
+          "chance": 0.0010729924890525767,
+          "pr_auc": 0.5340308968125855,
+          "pr_auc_by_seed": [
+            0.5490014438604764,
+            0.51268303574646,
+            0.5293278365437232,
+            0.5332161146899023,
+            0.5459260532223656
+          ]
+        },
+        "ACH only": {
+          "payments": 116910,
+          "laundering": 890,
+          "chance": 0.00761269352493371,
+          "pr_auc": 0.6193024979366244,
+          "pr_auc_by_seed": [
+            0.6369928654843923,
+            0.5945216881803339,
+            0.6136021263481638,
+            0.6183084846472401,
+            0.6330873250229918
+          ]
+        },
+        "accounts not seen laundering in training": {
+          "payments": 849472,
+          "laundering": 510,
+          "chance": 0.0006003729375423793,
+          "pr_auc": 0.332294565163443,
+          "pr_auc_by_seed": [
+            0.3460405769404793,
+            0.3122686850942338,
+            0.3243591668702536,
+            0.3320397294717119,
+            0.3467646674405364
+          ]
+        },
+        "laundering_in_top_100": 97.2,
+        "laundering_in_top_1000": 537.8
+      },
+      "boosted trees with links": {
+        "all": {
+          "payments": 965524,
+          "laundering": 1036,
+          "chance": 0.0010729924890525767,
+          "pr_auc": 0.5446634260523219,
+          "pr_auc_by_seed": [
+            0.5558432153197587,
+            0.5352643709552838,
+            0.5393932050343075,
+            0.5453251749658966,
+            0.5474911639863624
+          ]
+        },
+        "ACH only": {
+          "payments": 116910,
+          "laundering": 890,
+          "chance": 0.00761269352493371,
+          "pr_auc": 0.6332415500205213,
+          "pr_auc_by_seed": [
+            0.6454810861524859,
+            0.6228015605700035,
+            0.6265057319365501,
+            0.6337660638373643,
+            0.6376533076062025
+          ]
+        },
+        "accounts not seen laundering in training": {
+          "payments": 849472,
+          "laundering": 510,
+          "chance": 0.0006003729375423793,
+          "pr_auc": 0.3717480379231605,
+          "pr_auc_by_seed": [
+            0.38555013904891067,
+            0.36020696676786906,
+            0.3590580374985783,
+            0.37263432942202823,
+            0.3812907168784162
+          ]
+        },
+        "laundering_in_top_100": 99.8,
+        "laundering_in_top_1000": 550.2
+      }
+    },
+    "pr_auc": {
+      "graph network": {
+        "value": 0.5340308968125855,
+        "low": 0.4477010555783339,
+        "high": 0.6124653962841429
+      },
+      "boosted trees with links": {
+        "value": 0.5446634260523219,
+        "low": 0.46113939275332194,
+        "high": 0.6189691702587583
+      }
+    },
+    "network_minus_trees": {
+      "difference": -0.010632529239736344,
+      "low": -0.032935589740757644,
+      "high": 0.010158304451135396
+    },
+    "draws": 2000,
+    "laundering_groups": 509,
+    "largest_group_share_of_laundering": 0.04826254826254826
+  }
+}

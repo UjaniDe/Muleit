@@ -1,12 +1,12 @@
 # Plan: the graph model on AMLworld
 
-Status: step 5, the 6 settings are done. The other 9 runs are approved, then stop
+Status: step 5, real links are done. The first shuffle was withdrawn before it gave a score
 
 Approved on 24 December 2026: the M1 gate wording and step 1. Later steps need approval one at a time.
 The rules below were committed in `a51edf8`, before anything was downloaded. Since then the results
 of each step have been added. Details the rules left open, such as the tree settings and the sampler's
 choice of payments, were each fixed before the results they affect. The graph network
-has been trained once with each of its 6 settings, and scored on validation only. Our own figures name their run; the rest are published by others, with a source, or marked as estimates.
+has been trained with each of its 6 settings, then with 4 more seeds at the chosen one, and scored on validation only. Our own figures name their run; the rest are published by others, with a source, or marked as estimates.
 
 ## The question
 
@@ -454,6 +454,24 @@ Run `amlworld-graph-tuning-20261224T171804Z-54158bb`. Validation, 7-8 September,
 **Forecast for the other 9 runs: about 24 hours, from 13 to 31.** The chosen setting took 588 seconds a pass and 655 to
 score validation. The middle figure assumes 15 passes a run, as this one took; the range is 8 to 20 passes. It
 assumes shuffled links take as long as real ones, which has not been timed.
+
+#### Result: 5 seeds with real links
+
+Run `amlworld-real-seeds-20261225T184132Z-dd2bc73`. Validation, 7-8 September. Not a final result.
+
+| Seed | PR-AUC | Passes | Best pass | Hours |
+|---|---|---|---|---|
+| 1, from the 6 settings | 0.549 | 15 | 12 | 2.6 |
+| 2 | 0.513 | 11 | 8 | 2.3 |
+| 3 | 0.529 | 10 | 7 | 2.2 |
+| 4 | 0.533 | 10 | 7 | 2.2 |
+| 5 | 0.546 | 14 | 11 | 3.4 |
+| **Average (95% interval)** | **0.534 (0.448 to 0.612)** | | | |
+| Trees with link features, 5 seeds | 0.545 (0.461 to 0.619) | | | |
+
+**Network minus trees: -0.011 (-0.033 to +0.010).** The interval includes 0, so on validation we could not show that
+the network is better or worse. No seed was still improving when it stopped. Seed 1 also chose the setting, so
+its score may be a little high. This decides nothing; the locked days do.
 
 ### Link features for model 3, fixed now
 
