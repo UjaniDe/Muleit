@@ -1,6 +1,6 @@
 # Plan: the graph model on AMLworld
 
-Status: step 5, real links are done. The first shuffle was withdrawn before it gave a score
+Status: step 5, real links are done and 3 runs with a new shuffle are approved. Then step 6, then stop
 
 Approved on 24 December 2026: the M1 gate wording and step 1. Later steps need approval one at a time.
 The rules below were committed in `a51edf8`, before anything was downloaded. Since then the results
@@ -58,7 +58,7 @@ was higher than my first guess of 5 to 13, because the stronger design does more
   Copying that setup here would take days, so we don't.
 - We sample 15 and 10 neighbours, not 100 and 100. We train on every laundering payment and 100 ordinary
   payments for each one.
-- That is 15 runs: 6 settings, 4 more seeds with real links and 5 with shuffled links. The best setting's own run
+- That was 15 runs as first planned: 6 settings, 4 more seeds with real links and 5 with shuffled links (now 3). The best setting's own run
   counts as the first seed, as it did for the trees.
 - **Timed on 24 December 2026: 9 to 52 hours for step 5, over the limit.** Run `amlworld-timing-20261224T170624Z-bbbba35`.
   A pass is 255,530 payments, about 250 batches. One batch takes 1.3 seconds at width 20 and 2.4 at width 40, and
@@ -285,7 +285,7 @@ training and test, so this tests later days, not new customers.
 | 2. Boosted trees | The same |
 | 3. Boosted trees with link features | Also the history of both accounts: payments in and out, different partners, amounts, time since last payment, whether this pair has paid before, money passed straight on, and averages over their partners |
 | 4. Graph network | The payment, plus sampled earlier payments up to two steps away |
-| 5. Graph network, **shuffled links** | The same design, settings, seeds and training, with false connections |
+| 5. Graph network, **shuffled links** | The same design, settings and training, with false connections and 3 seeds |
 
 **Keeping it fair**
 
@@ -384,7 +384,7 @@ result. A bug may be fixed only if a failing test shows it, and the report must 
 | Boosted trees | Depth 4, 6 or 8, with learning rate 0.05 or 0.1 | 5 |
 | Boosted trees with link features | The same six | 5 |
 | Graph network | Width 20 or 40, with learning rate 0.0003, 0.0006 or 0.002 | 5 |
-| Shuffled links | None. It takes the network's chosen settings | 5 |
+| Shuffled links | None. It takes the network's chosen settings | 3, changed from 5 on 26 December 2026 |
 
 - Each setting is tried once with the same seed, fitted on 1-6 September and scored by PR-AUC on 7-8
   September. The highest wins.
@@ -400,7 +400,7 @@ result. A bug may be fixed only if a failing test shows it, and the report must 
 - **Equal tries, not equal time.** The network will use far more computing than the others, and the report
   gives the time for each.
 - Giving shuffled links the settings chosen for real links could slightly favour real links. The report says so.
-- Five seeds is above your minimum of three, and matches the M1 gate.
+- Five seeds is above your minimum of three. The shuffled links have three, see below.
 
 ### Training rules for the network, fixed before training
 
@@ -425,7 +425,7 @@ Added on 24 December 2026, before any validation score for the network.
 |---|---|
 | Pause | `uv run python -m muleit.models.amlworld_graph_train pause` |
 | Start or resume | `uv run python -m muleit.models.amlworld_graph_train resume` |
-| The 9 later runs | The same two, with `amlworld_graph_seeds` in place of `amlworld_graph_train` |
+| The 3 shuffled runs | The same two, with `amlworld_graph_seeds` in place of `amlworld_graph_train` |
 
 Training keeps the Mac awake, and stops if free disk space falls below 5 GB. Closing the lid still puts it to sleep.
 
@@ -451,7 +451,7 @@ Run `amlworld-graph-tuning-20261224T171804Z-54158bb`. Validation, 7-8 September,
 - No setting was still improving when it reached 20 passes.
 - The early-stopping score once fell by 0.13 from one pass to the next, so differences between settings may partly be luck.
 
-**Forecast for the other 9 runs: about 24 hours, from 13 to 31.** The chosen setting took 588 seconds a pass and 655 to
+**Forecast for the other 9 runs, as made then: about 24 hours, from 13 to 31.** The chosen setting took 588 seconds a pass and 655 to
 score validation. The middle figure assumes 15 passes a run, as this one took; the range is 8 to 20 passes. It
 assumes shuffled links take as long as real ones, which has not been timed.
 
@@ -497,51 +497,80 @@ converted between currencies, for either model. That may hurt both.
 
 ### Shuffled links
 
-Within each hour and payment type, the receivers are swapped between payments. Each
-account still makes and receives the same number of payments, and every payment keeps its sender, amount,
-time and label. Only the pairing of sender and receiver is false. If the network scores the same with false
-links, it wasn't using the real ones. Payments to oneself are left alone. Port numbers and ego IDs are
-rebuilt from the false links, so the graph itself holds no trace of the real ones. This runs on training and
-validation first, and is scored on the test in the same single opening.
+**Changed on 26 December 2026, before any shuffled score existed.** The first version was withdrawn part-way through
+its first training pass. It had produced no score, on any day.
 
-#### Details fixed on 25 December 2026, before any shuffled score
+#### Why the first shuffle was withdrawn
 
-1. **An hour is one hour of one day**, so nothing moves between days, or between training, validation and test.
-2. **Seeding.** Training seed `s`, from 1 to 5, gets its own shuffle from `np.random.default_rng([20261224, s])`.
-   So the interval covers luck in the shuffle as well as in training. Training itself uses seed `s` as before.
-3. **Real payments to oneself** stay as they are and take no part in the swap.
-4. **If a swap makes an account pay itself,** that payment swaps receivers with another one picked at random from
-   the same hour and type. The swap is kept only if neither account then pays itself. After 100 failed picks, that
-   whole hour and type goes back to its real links. The report says how often that happened.
-5. **The payment's own seven inputs stay with it,** including whether the two banks are the same. For a swapped
-   payment that flag still describes the real pair, so it is one yes/no trace of the real links. I keep it because
-   it is a detail of the payment, which the simpler models also see. Changing it would mix two effects. If it
-   matters, it helps the shuffled network, so it makes the claim that links help harder to pass, not easier.
-6. **The scored payment's receiver is false too,** in training and validation, as the rule above says.
-7. The network's degree counts and scales are worked out again from the false links.
+It swapped receivers payment by payment, within each hour and payment type
+(run `amlworld-links-20261225T060817Z-a558ebd`). Real accounts mostly pay the same few partners again and again. That
+shuffle sent every repeat payment to a different stranger, which did two things:
 
-#### What the shuffle changes, run `amlworld-links-20261225T060817Z-a558ebd`
+- **It wasn't a fair control.** It removed repeat payments as well as real links. A lower score could have come
+  from either.
+- **It didn't fit on this Mac.** In a rough check of 6 batches, not saved as a run, each batch reached about 11 times as
+  many accounts. Training needed up to 19 GB of memory, on 8 GB.
 
-Training and validation payments, no labels. All 5 shuffles agree to the digits shown.
+#### The rules now
 
-| | Share |
-|---|---|
-| Payments whose receiver changed | 97.5% |
-| The same, leaving out the 92,128 payments to oneself | 99.9% |
-| Of those, false pairs that never really paid each other in that direction | 99.4% |
-| Hours and types put back to their real links | 0 of 1,152 |
+1. **What is swapped.** A pair is one sender and one receiver, with every payment between them in that direction. Two
+   pairs swap receivers and take all their payments with them, so repeat payments still go to one partner.
+2. **Which pairs may swap.** Only pairs with exactly the same number of payments and the same main payment type.
+   Those are sorted by the day of their first payment, the day of their last, then the minute of their first. Each
+   pair picks at random among its 20 nearest on either side, looking twice as far after every 10 failed picks.
+3. **When a swap is refused.** If either new pair would be one account paying itself, a pair that really exists, or a
+   false pair already in use. So no pairs are merged. After 100 failed picks a pair keeps its real receiver.
+4. **What never changes:** each payment's sender, amounts, time, type and label, and how many payments and partners
+   each account has. Real payments to oneself stay as they are.
+5. **Seeding.** Training seed `s`, now 1, 2 or 3, gets its own shuffle from `np.random.default_rng([20261224, s])`.
+6. **The payment's own seven inputs stay with it,** including whether the two banks are the same. For a swapped
+   payment that still describes the real pair, so it is one yes/no trace of the real links. If it matters, it helps
+   the shuffled network.
+7. Port numbers, ego IDs, degree counts and scales are all worked out again from the false links. The scored
+   payment's receiver is false too.
+8. **On the test days,** pairs already met by 8 September keep the false receiver they had in training. Pairs that
+   first appear on 9 or 10 September swap among themselves, by the same rules.
 
-#### The 9 runs, fixed before they start
+Matching uses each pair's whole history, including later payments. That is allowed because this is a control, not a
+model input: it decides only which false partner an account gets.
 
-All use width 40 and learning rate 0.002, the setting chosen above, and the training rules above.
+#### Does it do its job? Yes, on every limit
 
-- Real links: seeds 2 to 5. Seed 1 is the chosen setting's own tuning run and is not repeated in full.
-- Then shuffled links: seeds 1 to 5.
-- Before they start, the first pass of seed 1 is repeated with the new code. Its loss and early-stopping score must
-  match the saved run exactly. If not, nothing starts.
-  **Done: both match to every digit**, run `amlworld-repeat-20261225T060928Z-a558ebd`.
-- Afterwards: each seed's PR-AUC, the averages, and two differences with the grouped interval from section 6:
-  network minus trees, and real minus shuffled links. These are validation scores and decide nothing.
+Run `amlworld-shuffle-check-20261225T184932Z-6a552bf`. The limits were committed in `6a552bf`, before it was measured. No
+training: 14 batches with labels that were all zero, then the network was thrown away.
+
+| Check | Limit | Real links | Shuffles 1, 2 and 3 |
+|---|---|---|---|
+| Accounts per batch | At most 2 times real links | 28,173 | 27,701 to 27,846 (0.98 to 0.99 times) |
+| Payments between different accounts that are now false | At least 90% | | 99.96% |
+| Merged pairs, or new payments to oneself | None | | None |
+| Written to swap in 12 batches | At most 1 GB | 0.06 GB | 0.00 GB |
+| Forecast for the 3 runs | Under 18 hours | | 7.1 hours, or 11.6 if all use 20 passes |
+
+"False" means the two accounts never really paid each other in that direction. Of 611,068 pairs, 61 to 72 found no
+partner and kept their real one.
+
+**Real-links training is unaffected.** The first pass of seed 1 was repeated with the new code. Its loss and
+early-stopping score match the saved run to every digit, run `amlworld-repeat-20261225T185353Z-8fd458c`.
+
+#### Three shuffled seeds instead of five
+
+- **Why:** time. This is a supporting check, not the deciding number, and each run takes 2 to 3 hours. Three is the
+  minimum agreed at the start.
+- **The cost:** the interval covers luck in only three trainings and shuffles, so it is less certain and may be too narrow.
+- The network with real links and the trees keep five each, so the deciding number is unchanged.
+- The number was cut before any shuffled score existed, so no result influenced it.
+
+#### What this shuffle can and can't show
+
+It asks one thing: **does it matter which account is at the other end?**
+
+- **It keeps** repeat payments, how many payments and partners each account has, and everything an account sends.
+- **It breaks** which two accounts are joined. So it also breaks money coming back, loops, shared partners, what
+  a partner did before, and the match between the money an account receives and the money it sends on.
+- **If real links score higher,** the network used something in that second list. We can't say which part.
+- **If they don't,** we could not show that it matters which accounts are joined. The network may still use repeat
+  payments or partner counts, which this shuffle keeps. So we may not say that it "ignores the graph".
 
 ## 6. What decides it
 
@@ -581,9 +610,14 @@ number of groups and the largest one.
 
 **A second sentence is always added**, from real links minus shuffled links, using the same kind of interval:
 
-- Whole interval above 0: "It did use who pays whom: with shuffled links it scored lower by Y."
-- Otherwise: "We could not show that it used who pays whom." **After a win, this means we may not say that
-  links were the reason.**
+- Whole interval above 0: "It used which accounts were joined: when similar pairs of accounts swapped partners, it
+  scored lower by Y (low to high, 3 shuffles)."
+- Otherwise: "We could not show that it used which accounts were joined, beyond repeat payments and how active each
+  account was (difference Y, low to high, 3 shuffles)." **After a win, this means we may not say that knowing
+  who pays whom was the reason.**
+
+This wording was changed on 26 December 2026, with the shuffle and before any shuffled score. The first version said "who
+pays whom", which claims more than this shuffle tests.
 
 Also reported, but deciding nothing: laundering found in the top 100 and top 1,000 payments, F1 at a
 threshold chosen on validation, results for each day and seed, and the training time.
@@ -603,11 +637,14 @@ Approved and applied to SPEC.md.
 
 > **RBIH:** Q1 answered once on locked accounts, 5 seeds, shortcut test clean, and links checked against
 > shuffled links. **AMLworld:** a graph network compared once with the best simpler model on locked later
-> days, 5 seeds, with a shuffled-links control. The two are reported separately. **A win, draw or loss
+> days, 5 seeds, with a shuffled-links control on 3 seeds. The two are reported separately. **A win, draw or loss
 > passes if the plan was fixed first and the result is published with its run ID.** An unfixed leak, a test
 > opened twice or a missing control does not pass. **Add to resume**
 
-**Why.** The current gate asks for a graph model on both datasets. We agreed not to train one on RBIH,
+**Changed on 26 December 2026,** before any shuffled score: the control has 3 seeds, not 5. The gate had said "5 seeds, with
+a shuffled-links control".
+
+**Why.** The first gate asked for a graph model on both datasets. We agreed not to train one on RBIH,
 because real links did no better than shuffled ones there. The new wording rewards an honest answer, not a
 winning one.
 
@@ -623,7 +660,7 @@ instead of being built up from GraphSAGE (section 5).
    (0.461 to 0.619) on validation, run `amlworld-simple-20261224T153556Z-da66881`. See `docs/reports/amlworld-validation.md`.
 4. Install PyTorch 2.15 and PyTorch Geometric. Build the network, test that it can't see later payments,
    and time a short run.
-5. Train with real and shuffled links. Report validation.
+5. Train with real and shuffled links. Report validation. **Real links done, 3 shuffled runs approved.**
 6. Freeze everything, rehearse on validation, commit the final plan. **You approve opening the test.**
 7. Open once, report, update SPEC, README and the M1 gate.
 

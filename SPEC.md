@@ -241,7 +241,7 @@ For the "later" features. Kept in a versioned config file, never hard-coded: pro
 - Split by **time** and by **scam ring**, never randomly by transaction.
 - Fit scalers, thresholds and calibration on training or validation data only.
 - Lock the test scenarios by hash. Log every time the test set is used.
-- Report mean and 95% interval over at least 5 training seeds, using the same scenarios for every method.
+- Report mean and 95% interval over at least 5 training seeds, using the same scenarios for every method. One exception: AMLworld's shuffled-links control has 3.
 - Give the rules and XGBoost a fair tuning budget too.
 - Train a "shortcut" model on account ID, creation order and timestamp alone. If it does well, the data leaks. Fix that first.
 - Test the graph network on IBM AMLworld, for account-to-account payments. On RBIH, compare link features with shuffled links instead: real links did no better there, so no graph network is trained on it.
@@ -294,7 +294,7 @@ The ML starts in week 2. A milestone is finished only when its gate passes.
 | | Weeks | Build | Gate |
 |---|---|---|---|
 | **M0** | 1 | Repo, CI, ledger, event queue; load and inspect the RBIH data | Money-conservation test passes on 10,000 random runs |
-| **M1** | 2-5 | **Mule detector:** simple rules, boosted trees, then a graph neural network on sampled neighbourhoods, with reasons for each alert | **RBIH:** Q1 answered once on locked accounts, 5 seeds, shortcut test clean, and links checked against shuffled links. **AMLworld:** a graph network compared once with the best simpler model on locked later days, 5 seeds, with a shuffled-links control. The two are reported separately. A win, draw or loss passes if the plan was fixed first and the result is published with its run ID. An unfixed leak, a test opened twice or a missing control does not pass. **Add to resume** |
+| **M1** | 2-5 | **Mule detector:** simple rules, boosted trees, then a graph neural network on sampled neighbourhoods, with reasons for each alert | **RBIH:** Q1 answered once on locked accounts, 5 seeds, shortcut test clean, and links checked against shuffled links. **AMLworld:** a graph network compared once with the best simpler model on locked later days, 5 seeds, with a shuffled-links control on 3 seeds. The two are reported separately. A win, draw or loss passes if the plan was fixed first and the result is published with its run ID. An unfixed leak, a test opened twice or a missing control does not pass. **Add to resume** |
 | **M2** | 6-7 | Simulator, scripted criminals, simple hold rules, oracle; basic case screen | Oracle beats the best rule by 15+ points at equal harm. If not, fix the simulator before any RL. **5 conversations** with bank staff done |
 | **M3** | 8-10 | **Learned hold policy and learned criminal**, trained against pools of past opponents; stress-test report | Q2 and Q3 answered, either way |
 | **M4** | 11-12 | **Explanation checker:** agent, retrieval, claim checker, attack set | Q4 answered; no unchecked claim shown |

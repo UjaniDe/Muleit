@@ -1,0 +1,20 @@
+{
+  "run_id": "amlworld-repeat-20261225T185353Z-8fd458c",
+  "commit": "8fd458c030a555c9ae171ed27f1472a51221a86c",
+  "uncommitted_changes": false,
+  "python": "3.12.4",
+  "data_source": "IBM AMLworld HI-Small (synthetic). Trained 1-6 September, scored 7-8",
+  "test_days_used": false,
+  "tuning_run": "amlworld-graph-tuning-20261224T171804Z-54158bb",
+  "first_pass": {
+    "saved": {
+      "loss": 0.04188534365594387,
+      "stopping_pr_auc": 0.25125995948099145
+    },
+    "repeated": {
+      "loss": 0.04188534365594387,
+      "stopping_pr_auc": 0.25125995948099145
+    },
+    "matches_exactly": true
+  }
+}
