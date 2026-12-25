@@ -9,11 +9,14 @@ See [SPEC.md](SPEC.md) for the full specification.
 
 **M1, the mule detector, is in progress.** Rules, logistic regression and boosted trees are trained, and
 the final test on the first dataset is done. On a second dataset, IBM's synthetic AMLworld, three simpler
-models are trained and scored on [validation only](docs/reports/amlworld-validation.md). Still to do in M1: a
-graph network to compare with them.
+models are trained and scored on [validation only](docs/reports/amlworld-validation.md). A graph
+network has been tried with 6 settings on validation, one seed each: the best scored PR-AUC 0.549
+(run `amlworld-graph-tuning-20261224T171804Z-54158bb`), level with the best simpler
+model's 0.545 (run `amlworld-simple-20261224T153556Z-da66881`). Still to do in M1: more seeds,
+a shuffled-links control, and one final test on locked days.
 
-Built: ledger, event queue, dataset checks, detectors, links between accounts.
-Not built yet: graph neural network, simulator, hold recommendations, explanation checker, demo.
+Built: ledger, event queue, dataset checks, detectors, links between accounts, graph neural network.
+Not built yet: simulator, hold recommendations, explanation checker, demo.
 
 ## Results
 

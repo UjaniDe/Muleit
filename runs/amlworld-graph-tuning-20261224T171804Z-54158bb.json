@@ -1,0 +1,524 @@
+{
+  "run_id": "amlworld-graph-tuning-20261224T171804Z-54158bb",
+  "commit": "54158bbf01b64941328e7acdf43c6a56e39cc3c9",
+  "uncommitted_changes": false,
+  "python": "3.12.4",
+  "data_source": "IBM AMLworld HI-Small (synthetic). Trained 1-6 September, scored 7-8",
+  "test_days_used": false,
+  "data_seed": 20261224,
+  "training_seed": 1,
+  "threads": 4,
+  "validation": {
+    "payments": 965524,
+    "laundering": 1036
+  },
+  "tried": [
+    {
+      "width": 20,
+      "rate": 0.0003,
+      "pr_auc": 0.48632525600372756,
+      "passes": 17,
+      "best": 0.47693396910982894,
+      "best_pass": 14,
+      "without_improvement": 3,
+      "history": [
+        {
+          "loss": 0.15977669712156056,
+          "stopping_pr_auc": 0.028511180401467714,
+          "seconds": 339.8
+        },
+        {
+          "loss": 0.026463531892746688,
+          "stopping_pr_auc": 0.10127818010303238,
+          "seconds": 332.5
+        },
+        {
+          "loss": 0.022596339032053946,
+          "stopping_pr_auc": 0.2090155634246414,
+          "seconds": 350.2
+        },
+        {
+          "loss": 0.020686141058802603,
+          "stopping_pr_auc": 0.32599149718484444,
+          "seconds": 345.4
+        },
+        {
+          "loss": 0.019739399926736952,
+          "stopping_pr_auc": 0.38642494048351994,
+          "seconds": 345.8
+        },
+        {
+          "loss": 0.01903223585151136,
+          "stopping_pr_auc": 0.38777158467563133,
+          "seconds": 340.5
+        },
+        {
+          "loss": 0.01837330009788275,
+          "stopping_pr_auc": 0.39522044060770056,
+          "seconds": 344.4
+        },
+        {
+          "loss": 0.018017074182629586,
+          "stopping_pr_auc": 0.43412399010571423,
+          "seconds": 357.6
+        },
+        {
+          "loss": 0.01745874354429543,
+          "stopping_pr_auc": 0.4452125318476319,
+          "seconds": 353.3
+        },
+        {
+          "loss": 0.01721126838028431,
+          "stopping_pr_auc": 0.45204297938885707,
+          "seconds": 389.6
+        },
+        {
+          "loss": 0.017090076345950365,
+          "stopping_pr_auc": 0.4306861116156347,
+          "seconds": 410.8
+        },
+        {
+          "loss": 0.016979183873161673,
+          "stopping_pr_auc": 0.44657076207315327,
+          "seconds": 417.6
+        },
+        {
+          "loss": 0.016692466344684364,
+          "stopping_pr_auc": 0.46910812639477384,
+          "seconds": 454.3
+        },
+        {
+          "loss": 0.016446867980994283,
+          "stopping_pr_auc": 0.47693396910982894,
+          "seconds": 468.1
+        },
+        {
+          "loss": 0.0161977965477854,
+          "stopping_pr_auc": 0.45411376332078784,
+          "seconds": 416.6
+        },
+        {
+          "loss": 0.016019884752109647,
+          "stopping_pr_auc": 0.4743610159408793,
+          "seconds": 416.8
+        },
+        {
+          "loss": 0.015645974149927497,
+          "stopping_pr_auc": 0.47210710012442303,
+          "seconds": 366.1
+        }
+      ],
+      "reached_the_limit_while_still_improving": false,
+      "final_scoring_seconds": 427.5
+    },
+    {
+      "width": 20,
+      "rate": 0.0006,
+      "pr_auc": 0.5084919972397899,
+      "passes": 20,
+      "best": 0.5019003708145661,
+      "best_pass": 17,
+      "without_improvement": 3,
+      "history": [
+        {
+          "loss": 0.10132551940530539,
+          "stopping_pr_auc": 0.05282363014401411,
+          "seconds": 409.3
+        },
+        {
+          "loss": 0.02271615199558437,
+          "stopping_pr_auc": 0.2169659709908199,
+          "seconds": 385.6
+        },
+        {
+          "loss": 0.02050777627155185,
+          "stopping_pr_auc": 0.3480662648226183,
+          "seconds": 361.1
+        },
+        {
+          "loss": 0.019011103354394435,
+          "stopping_pr_auc": 0.40980269524294977,
+          "seconds": 357.7
+        },
+        {
+          "loss": 0.01834434803202748,
+          "stopping_pr_auc": 0.4398195120401186,
+          "seconds": 377.7
+        },
+        {
+          "loss": 0.01796614557132125,
+          "stopping_pr_auc": 0.41798376482213784,
+          "seconds": 358.8
+        },
+        {
+          "loss": 0.0174091778146103,
+          "stopping_pr_auc": 0.4201748610575391,
+          "seconds": 365.6
+        },
+        {
+          "loss": 0.017176591783761977,
+          "stopping_pr_auc": 0.4581032947653452,
+          "seconds": 375.1
+        },
+        {
+          "loss": 0.01662355802208185,
+          "stopping_pr_auc": 0.4734302732467451,
+          "seconds": 358.1
+        },
+        {
+          "loss": 0.016396664872765542,
+          "stopping_pr_auc": 0.4885686477113562,
+          "seconds": 359.4
+        },
+        {
+          "loss": 0.016395937877707184,
+          "stopping_pr_auc": 0.4509389637804142,
+          "seconds": 357.8
+        },
+        {
+          "loss": 0.016314733639359473,
+          "stopping_pr_auc": 0.4955473248116985,
+          "seconds": 360.1
+        },
+        {
+          "loss": 0.015875326455570757,
+          "stopping_pr_auc": 0.4972469184122838,
+          "seconds": 337.6
+        },
+        {
+          "loss": 0.015754360961727797,
+          "stopping_pr_auc": 0.5018904205315695,
+          "seconds": 323.5
+        },
+        {
+          "loss": 0.015561863620765507,
+          "stopping_pr_auc": 0.4856540846849392,
+          "seconds": 323.2
+        },
+        {
+          "loss": 0.015318267428316176,
+          "stopping_pr_auc": 0.4953089874572331,
+          "seconds": 324.2
+        },
+        {
+          "loss": 0.014920742492191493,
+          "stopping_pr_auc": 0.5019003708145661,
+          "seconds": 326.8
+        },
+        {
+          "loss": 0.014981712164357305,
+          "stopping_pr_auc": 0.4814714531591401,
+          "seconds": 330.9
+        },
+        {
+          "loss": 0.014934989115223288,
+          "stopping_pr_auc": 0.4750254301856752,
+          "seconds": 330.2
+        },
+        {
+          "loss": 0.014551384365186095,
+          "stopping_pr_auc": 0.5017924127866292,
+          "seconds": 334.1
+        }
+      ],
+      "reached_the_limit_while_still_improving": false,
+      "final_scoring_seconds": 424.7
+    },
+    {
+      "width": 20,
+      "rate": 0.002,
+      "pr_auc": 0.47923287668743475,
+      "passes": 8,
+      "best": 0.4909050723207373,
+      "best_pass": 5,
+      "without_improvement": 3,
+      "history": [
+        {
+          "loss": 0.05259538170322776,
+          "stopping_pr_auc": 0.16489800053029674,
+          "seconds": 337.8
+        },
+        {
+          "loss": 0.020431676406413316,
+          "stopping_pr_auc": 0.3175706884416602,
+          "seconds": 375.6
+        },
+        {
+          "loss": 0.019044740468263627,
+          "stopping_pr_auc": 0.41275473579453176,
+          "seconds": 318.3
+        },
+        {
+          "loss": 0.018055091006681324,
+          "stopping_pr_auc": 0.46678321227508296,
+          "seconds": 318.2
+        },
+        {
+          "loss": 0.01762302265316248,
+          "stopping_pr_auc": 0.4909050723207373,
+          "seconds": 318.5
+        },
+        {
+          "loss": 0.01727297776378691,
+          "stopping_pr_auc": 0.4561086718485705,
+          "seconds": 317.2
+        },
+        {
+          "loss": 0.016701772660948334,
+          "stopping_pr_auc": 0.4582950388434956,
+          "seconds": 318.3
+        },
+        {
+          "loss": 0.016572672509588302,
+          "stopping_pr_auc": 0.47037276916840465,
+          "seconds": 319.8
+        }
+      ],
+      "reached_the_limit_while_still_improving": false,
+      "final_scoring_seconds": 395.4
+    },
+    {
+      "width": 40,
+      "rate": 0.0003,
+      "pr_auc": 0.4168822529886685,
+      "passes": 9,
+      "best": 0.46653785446838725,
+      "best_pass": 6,
+      "without_improvement": 3,
+      "history": [
+        {
+          "loss": 0.1115672411173582,
+          "stopping_pr_auc": 0.09611899518318859,
+          "seconds": 596.4
+        },
+        {
+          "loss": 0.022344599137082696,
+          "stopping_pr_auc": 0.2865574325720951,
+          "seconds": 652.1
+        },
+        {
+          "loss": 0.020148573011159895,
+          "stopping_pr_auc": 0.3813860017758266,
+          "seconds": 596.3
+        },
+        {
+          "loss": 0.018804572029039263,
+          "stopping_pr_auc": 0.41772609060975774,
+          "seconds": 594.2
+        },
+        {
+          "loss": 0.01809385921806097,
+          "stopping_pr_auc": 0.4401248105003924,
+          "seconds": 576.6
+        },
+        {
+          "loss": 0.017576681211590766,
+          "stopping_pr_auc": 0.46653785446838725,
+          "seconds": 569.9
+        },
+        {
+          "loss": 0.017238759802654387,
+          "stopping_pr_auc": 0.45481218611242685,
+          "seconds": 594.5
+        },
+        {
+          "loss": 0.016809933645650744,
+          "stopping_pr_auc": 0.4350059100396967,
+          "seconds": 594.5
+        },
+        {
+          "loss": 0.01630345386825502,
+          "stopping_pr_auc": 0.4553868506607721,
+          "seconds": 597.1
+        }
+      ],
+      "reached_the_limit_while_still_improving": false,
+      "final_scoring_seconds": 666.4
+    },
+    {
+      "width": 40,
+      "rate": 0.0006,
+      "pr_auc": 0.539827415811691,
+      "passes": 16,
+      "best": 0.5328138769982105,
+      "best_pass": 13,
+      "without_improvement": 3,
+      "history": [
+        {
+          "loss": 0.07226834680885076,
+          "stopping_pr_auc": 0.2114516833496295,
+          "seconds": 604.8
+        },
+        {
+          "loss": 0.02070635555125773,
+          "stopping_pr_auc": 0.3535160662693805,
+          "seconds": 621.6
+        },
+        {
+          "loss": 0.01886887074261904,
+          "stopping_pr_auc": 0.44852485048363383,
+          "seconds": 592.9
+        },
+        {
+          "loss": 0.01786511053517461,
+          "stopping_pr_auc": 0.4424222461802168,
+          "seconds": 596.2
+        },
+        {
+          "loss": 0.017474228098988534,
+          "stopping_pr_auc": 0.47016830914638646,
+          "seconds": 584.9
+        },
+        {
+          "loss": 0.016952245231717823,
+          "stopping_pr_auc": 0.4855845140604249,
+          "seconds": 578.0
+        },
+        {
+          "loss": 0.01674412769265473,
+          "stopping_pr_auc": 0.4652280744850868,
+          "seconds": 585.9
+        },
+        {
+          "loss": 0.016394898573867975,
+          "stopping_pr_auc": 0.4706721370021188,
+          "seconds": 586.9
+        },
+        {
+          "loss": 0.01587554958369583,
+          "stopping_pr_auc": 0.4864543854418454,
+          "seconds": 589.4
+        },
+        {
+          "loss": 0.01567768229916692,
+          "stopping_pr_auc": 0.49816679044357504,
+          "seconds": 590.6
+        },
+        {
+          "loss": 0.015584225496277214,
+          "stopping_pr_auc": 0.4980663609919911,
+          "seconds": 638.2
+        },
+        {
+          "loss": 0.015580080710351467,
+          "stopping_pr_auc": 0.5147167584795758,
+          "seconds": 585.4
+        },
+        {
+          "loss": 0.015107724755071104,
+          "stopping_pr_auc": 0.5328138769982105,
+          "seconds": 593.4
+        },
+        {
+          "loss": 0.014933549805544316,
+          "stopping_pr_auc": 0.5307998874124223,
+          "seconds": 570.7
+        },
+        {
+          "loss": 0.01469591280259192,
+          "stopping_pr_auc": 0.4046446617681504,
+          "seconds": 576.6
+        },
+        {
+          "loss": 0.014443278400227428,
+          "stopping_pr_auc": 0.5185920173093138,
+          "seconds": 592.9
+        }
+      ],
+      "reached_the_limit_while_still_improving": false,
+      "final_scoring_seconds": 660.2
+    },
+    {
+      "width": 40,
+      "rate": 0.002,
+      "pr_auc": 0.5490014438604764,
+      "passes": 15,
+      "best": 0.5481812921956184,
+      "best_pass": 12,
+      "without_improvement": 3,
+      "history": [
+        {
+          "loss": 0.04188534365594387,
+          "stopping_pr_auc": 0.25125995948099145,
+          "seconds": 577.9
+        },
+        {
+          "loss": 0.019530332768335937,
+          "stopping_pr_auc": 0.3651875782575916,
+          "seconds": 586.5
+        },
+        {
+          "loss": 0.018280910558998584,
+          "stopping_pr_auc": 0.4570748682874785,
+          "seconds": 592.6
+        },
+        {
+          "loss": 0.017497365936636925,
+          "stopping_pr_auc": 0.41049164623780926,
+          "seconds": 630.9
+        },
+        {
+          "loss": 0.017060037640854717,
+          "stopping_pr_auc": 0.5057187344432769,
+          "seconds": 583.3
+        },
+        {
+          "loss": 0.01670421245135367,
+          "stopping_pr_auc": 0.4725537616098664,
+          "seconds": 579.2
+        },
+        {
+          "loss": 0.01646217544749379,
+          "stopping_pr_auc": 0.507757467730253,
+          "seconds": 593.6
+        },
+        {
+          "loss": 0.01611186704132706,
+          "stopping_pr_auc": 0.5319872962510693,
+          "seconds": 595.1
+        },
+        {
+          "loss": 0.015612165877595544,
+          "stopping_pr_auc": 0.5217340564457497,
+          "seconds": 585.7
+        },
+        {
+          "loss": 0.015505403686314822,
+          "stopping_pr_auc": 0.5371203211841712,
+          "seconds": 593.3
+        },
+        {
+          "loss": 0.015451118462719023,
+          "stopping_pr_auc": 0.519279234718735,
+          "seconds": 592.2
+        },
+        {
+          "loss": 0.01528297116793692,
+          "stopping_pr_auc": 0.5481812921956184,
+          "seconds": 591.9
+        },
+        {
+          "loss": 0.015050332532264293,
+          "stopping_pr_auc": 0.5452686954112588,
+          "seconds": 558.1
+        },
+        {
+          "loss": 0.014904863517731428,
+          "stopping_pr_auc": 0.5241926549666257,
+          "seconds": 590.6
+        },
+        {
+          "loss": 0.014795603698119521,
+          "stopping_pr_auc": 0.5275558839283394,
+          "seconds": 570.5
+        }
+      ],
+      "reached_the_limit_while_still_improving": false,
+      "final_scoring_seconds": 655.0
+    }
+  ],
+  "chosen": {
+    "width": 40,
+    "rate": 0.002
+  }
+}

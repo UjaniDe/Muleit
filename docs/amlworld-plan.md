@@ -1,12 +1,12 @@
 # Plan: the graph model on AMLworld
 
-Status: step 4 done. Step 5 approved for the 6 settings only, then stop
+Status: step 5, the 6 settings are done. The other 9 runs need approval
 
 Approved on 24 December 2026: the M1 gate wording and step 1. Later steps need approval one at a time.
 The rules below were committed in `a51edf8`, before anything was downloaded. Since then the results
 of each step have been added. Details the rules left open, such as the tree settings and the sampler's
 choice of payments, were each fixed before the results they affect. The graph network
-is built and tested, but not trained. Our own figures name their run; the rest are published by others, with a source, or marked as estimates.
+has been trained once with each of its 6 settings, and scored on validation only. Our own figures name their run; the rest are published by others, with a source, or marked as estimates.
 
 ## The question
 
@@ -427,6 +427,32 @@ Added on 24 December 2026, before any validation score for the network.
 | Start or resume | `uv run python -m muleit.models.amlworld_graph_train resume` |
 
 Training keeps the Mac awake, and stops if free disk space falls below 5 GB. Closing the lid still puts it to sleep.
+
+#### Result: width 40 and learning rate 0.002 chosen
+
+Run `amlworld-graph-tuning-20261224T171804Z-54158bb`. Validation, 7-8 September, one training seed. Not a final result.
+
+| Width | Learning rate | PR-AUC | Passes | Best pass | Hours |
+|---|---|---|---|---|---|
+| 20 | 0.0003 | 0.486 | 17 | 14 | 1.9 |
+| 20 | 0.0006 | 0.508 | 20 | 17 | 2.1 |
+| 20 | 0.002 | 0.479 | 8 | 5 | 0.8 |
+| 40 | 0.0003 | 0.417 | 9 | 6 | 1.7 |
+| 40 | 0.0006 | 0.540 | 16 | 13 | 2.8 |
+| **40** | **0.002** | **0.549** | 15 | 12 | 2.6 |
+
+- **Level with the trees so far, not ahead.** The trees with link features scored 0.545 (0.461 to 0.619) on the same
+  days, run `amlworld-simple-20261224T153556Z-da66881`. The network's 0.549 is one seed and has no interval yet.
+- It is also the best of 6 tries on the days that chose it, so it is probably a little high. The trees' settings
+  were chosen the same way.
+- **The chosen setting is the largest of both ranges**, so a better one may lie outside them. That is a limitation.
+  The ranges were fixed first, so nothing is added.
+- No setting was still improving when it reached 20 passes.
+- The early-stopping score once fell by 0.13 from one pass to the next, so differences between settings may partly be luck.
+
+**Forecast for the other 9 runs: about 24 hours, from 13 to 31.** The chosen setting took 588 seconds a pass and 655 to
+score validation. The middle figure assumes 15 passes a run, as this one took; the range is 8 to 20 passes. It
+assumes shuffled links take as long as real ones, which has not been timed.
 
 ### Link features for model 3, fixed now
 
