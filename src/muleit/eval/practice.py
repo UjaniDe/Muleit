@@ -291,7 +291,11 @@ def tune(settings: Settings, run: Callable) -> dict:
     }
 
 
-def _compare(name: CaseName, settings: Settings) -> dict:
+LOOSER = {"5_times_the": 0.5, "no": 1_000.0}
+"""The budget only limits the oracle's holds on innocent accounts, in each case separately."""
+
+
+def _compare(case_name: CaseName, settings: Settings) -> dict:
     """The oracle against "follow the money" at its loosest, then with one obstacle removed."""
     method = ProportionalTracer
     no_limit = replace(settings, hold_requests=1_000)
@@ -304,20 +308,26 @@ def _compare(name: CaseName, settings: Settings) -> dict:
         openings = {account.name: account.opening for account in case.world.accounts}
         return FollowTheMoney(method, openings=openings)
 
-    prepared = prepare(*name, settings)
+    prepared = prepare(*case_name, settings)
     case, _ = prepared.copy(method)
     victim = case.victim
     said = victim.complaints[0]
     return {
-        "seed": name[0],
-        "tactic": name[1].value,
+        "seed": case_name[0],
+        "tactic": case_name[1].value,
         "complaint_was_right": (said.paid_to, said.amount) == (victim.paid_to, victim.amount),
         "scores": {
             "oracle": play_oracle(prepared, method),
             "rule": rule(prepared),
-            "rule_without_request_limit": rule(prepare(*name, no_limit)),
-            "rule_without_reporting_delay": rule(prepare(*name, no_delay)),
+            "rule_without_request_limit": rule(prepare(*case_name, no_limit)),
+            "rule_without_reporting_delay": rule(prepare(*case_name, no_delay)),
             "rule_told_balances": play_rule(prepared, told_balances, method),
+            **{
+                f"oracle_with_{name}_innocent_limit": play_oracle(
+                    prepare(*case_name, replace(settings, harm_budget=budget)), method
+                )
+                for name, budget in LOOSER.items()
+            },
         },
     }
 
@@ -328,7 +338,7 @@ def why_the_gap(settings: Settings, run: Callable) -> dict:
     rows = list(run(_compare, cases, [settings] * len(cases)))
 
     def table(chosen: list[dict]) -> dict:
-        wanted = "money_saved", "rupee_share_saved", "harm"
+        wanted = "money_saved", "rupee_share_saved", "harm", "harm_average_of_cases"
         players = chosen[0]["scores"]
         summaries = {p: summarise([row["scores"][p] for row in chosen]) for p in players}
         return {"cases": len(chosen)} | {
