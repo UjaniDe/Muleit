@@ -297,8 +297,12 @@ def _compare(name: CaseName, settings: Settings) -> dict:
     no_limit = replace(settings, hold_requests=1_000)
     no_delay = replace(settings, reporting_delay_minutes=0)
 
-    def rule(prepared: PreparedCase) -> float:
-        return play_rule(prepared, lambda _: FollowTheMoney(method), method).saved_share
+    def rule(prepared: PreparedCase) -> Score:
+        return play_rule(prepared, lambda _: FollowTheMoney(method), method)
+
+    def told_balances(case: Case) -> Rule:
+        openings = {account.name: account.opening for account in case.world.accounts}
+        return FollowTheMoney(method, openings=openings)
 
     prepared = prepare(*name, settings)
     case, _ = prepared.copy(method)
@@ -307,19 +311,14 @@ def _compare(name: CaseName, settings: Settings) -> dict:
     return {
         "seed": name[0],
         "tactic": name[1].value,
-        "left_rupees": prepared.left[method] / 100,
         "complaint_was_right": (said.paid_to, said.amount) == (victim.paid_to, victim.amount),
-        "oracle": play_oracle(prepared, method).saved_share,
-        "rule": rule(prepared),
-        "rule_without_request_limit": rule(prepare(*name, no_limit)),
-        "rule_without_reporting_delay": rule(prepare(*name, no_delay)),
-        "rule_told_balances": play_rule(
-            prepared,
-            lambda case: FollowTheMoney(
-                method, openings={a.name: a.opening for a in case.world.accounts}
-            ),
-            method,
-        ).saved_share,
+        "scores": {
+            "oracle": play_oracle(prepared, method),
+            "rule": rule(prepared),
+            "rule_without_request_limit": rule(prepare(*name, no_limit)),
+            "rule_without_reporting_delay": rule(prepare(*name, no_delay)),
+            "rule_told_balances": play_rule(prepared, told_balances, method),
+        },
     }
 
 
@@ -327,33 +326,43 @@ def why_the_gap(settings: Settings, run: Callable) -> dict:
     """Uses the same practice cases as `tune`. It explains the result and changes nothing."""
     cases, _ = find_cases(first_seeds(PRACTICE_START), share_out(PRACTICE_CASES), settings, run)
     rows = list(run(_compare, cases, [settings] * len(cases)))
-    players = (
-        "oracle",
-        "rule",
-        "rule_without_request_limit",
-        "rule_without_reporting_delay",
-        "rule_told_balances",
-    )
-    gaps = [row["oracle"] - row["rule_told_balances"] for row in rows]
 
-    def averages(chosen: list[dict]) -> dict:
-        return {"cases": len(chosen)} | {p: mean(row[p] for row in chosen) for p in players}
+    def table(chosen: list[dict]) -> dict:
+        wanted = "money_saved", "rupee_share_saved", "harm"
+        players = chosen[0]["scores"]
+        summaries = {p: summarise([row["scores"][p] for row in chosen]) for p in players}
+        return {"cases": len(chosen)} | {
+            player: {name: summary[name] for name in wanted}
+            for player, summary in summaries.items()
+        }
 
+    def rupees_left(row: dict) -> float:
+        return row["scores"]["oracle"].left_paise / 100
+
+    gaps = [
+        row["scores"]["oracle"].saved_share - row["scores"]["rule_told_balances"].saved_share
+        for row in rows
+    ]
     sizes = {"under 1,000": (0, 1_000), "1,000 to 10,000": (1_000, 10_000)}
     sizes["10,000 or more"] = 10_000, float("inf")
     return {
-        "all": averages(rows),
+        "all": table(rows),
         "gap_if_told_balances": mean(gaps),
         "gap_if_told_balances_interval": gap_interval(gaps),
         "by_rupees_left": {
-            size: averages([row for row in rows if low <= row["left_rupees"] < high])
+            size: table([row for row in rows if low <= rupees_left(row) < high])
             for size, (low, high) in sizes.items()
         },
         "by_complaint": {
-            word: averages([row for row in rows if row["complaint_was_right"] is right])
+            word: table([row for row in rows if row["complaint_was_right"] is right])
             for word, right in (("right", True), ("wrong", False))
         },
-        "each_case": rows,
+        "each_case": [
+            {key: row[key] for key in ("seed", "tactic", "complaint_was_right")}
+            | {"rupees_left": rupees_left(row)}
+            | {player: score.saved_share for player, score in row["scores"].items()}
+            for row in rows
+        ],
     }
 
 
