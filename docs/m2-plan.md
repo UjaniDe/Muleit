@@ -343,6 +343,26 @@ measured after step 3.
      Removing the request limit, or the reporting delay, changes the average by less than 3 points.
    - So on these cases the gap mostly measures missing balances, not better decisions. And section 4 says a rule beating the oracle at equal harm means the oracle has a flaw.
    - The changes that followed are in section 11. This table is kept as the first result.
+
+   **Second tuning, after those changes.** Same 200 practice cases, same settings. Run [`m2-tune-20261226T214341Z-132cf32`](../runs/m2-tune-20261226T214341Z-132cf32.json), proportional tracing, rules told balances:
+
+   | Player | Best setting | Money saved, average case | Of all rupees left | Harm, average case (budget 0.10) | Harm in rupees | People / shops held per 100 cases |
+   |---|---|---|---|---|---|---|
+   | Do nothing | | 0% | 0% | 0 | 0 | 0 / 0 |
+   | First account | 25% of the reported amount | 17.7% | 12.2% | 0.056 | 0.011 | 7 / 6 |
+   | **Follow the money (best rule)** | At least ₹500, any share | 75.7% | 78.1% | 0.087 | 0.016 | 4 / 18 |
+   | With mule scores, AUC 0.87 | Loosest level, 50%; at least ₹500 | 71.5% | 76.9% | 0.070 | 0.014 | 3 / 16 |
+   | Freeze everything (comparison) | | 89.9% | 78.4% | 377 | 8.6 | 33 / 86 |
+   | Oracle | | 89.1% | 73.2% | 0.066 | 0.012 | 30 / 66 |
+
+   - **The gap is 13.5 points,** interval 9.2 to 18.0. That is below the 15-point pass mark. With first-in-first-out it is 11.2.
+   - **Counted in rupees the oracle loses,** by 4.8 points. "Follow the money" with a 10% share limit even saves more rupees (75.5%) with less harm on both measures. So the oracle still has a weakness in large cases. Not investigated yet.
+   - **The new condition is met as worded:** no rule inside the budget saves more in the average case. In rupees it would not be met.
+   - **The gap depends on the gaps between settings.** With no minimum amount, the rule saves 89.6%, a little more than the oracle, but its harm is 0.136. The next setting, ₹500, drops it to 75.7%.
+     Using each in the right share of cases to land on 0.10 would save about 79.2%, a gap of about 9.9. That is arithmetic on this run, not a run of its own.
+   - **Balances hidden, reported beside it:** the best rule is the one with mule scores, at 57.5%, a gap of 31.6 points (26.5 to 36.9). "Follow the money" at ₹500 saved 60.9% but missed the budget by a hair, at 0.1003.
+   - **The oracle's check on tiny cases still passes:** 1.7 points from the best (run [`m2-oracle-check-20261226T214000Z-50588fe`](../runs/m2-oracle-check-20261226T214000Z-50588fe.json)).
+   - Across all 508 practice cases, too-late ones included, the best rule saved 20.6% of all stolen money. The rough government figure in section 7 is about 20%. Nothing was tuned to match it.
 5. Freeze everything and rehearse. **You approve opening the test cases.**
 6. Open once, report the round, and update SPEC and the README.
 
