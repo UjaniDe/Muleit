@@ -23,7 +23,7 @@ def cases():
     return [
         (create_case(np.random.default_rng(seed), tactic, SETTINGS), tactic)
         for tactic in Tactic
-        for seed in range(100, 145)
+        for seed in range(100, 120)
     ]
 
 

@@ -5,6 +5,7 @@ fails, it tries the same money once more, to another mule. If that fails too, it
 up and carries on with the rest.
 """
 
+from collections.abc import Callable
 from dataclasses import dataclass, replace
 from enum import Enum
 
@@ -13,6 +14,7 @@ import numpy as np
 from muleit.sim.actors import Actor, Own, Wake
 from muleit.sim.events import Event, Withdraw
 from muleit.sim.payments import (
+    HOUR,
     MINUTE,
     NOTE,
     SECOND,
@@ -23,11 +25,29 @@ from muleit.sim.payments import (
     new_id,
 )
 from muleit.sim.settings import Settings
+from muleit.sim.world import draw_paise
 
 
 class Tactic(Enum):
     FAN_OUT = "fan-out"
     CHAIN = "chain"
+    SMALL_AMOUNTS = "many small amounts"
+    SHOP = "mix with a shop"
+    WAIT = "wait, then move"
+
+    @property
+    def kept_back(self) -> bool:
+        """Never used for tuning rules or for training, to show how they cope with something new."""
+        return self in (Tactic.SHOP, Tactic.WAIT)
+
+
+TUNING_TACTICS = tuple(tactic for tactic in Tactic if not tactic.kept_back)
+
+
+class Route(Enum):
+    MULE = "to another mule"
+    SHOP = "to an innocent shop"
+    OUT = "out of the system"
 
 
 @dataclass(frozen=True)
@@ -38,8 +58,7 @@ class Job:
     amount: int
     step: int
     """How many mules the money has passed through before this one."""
-    leaves: bool
-    """Whether it goes out of the system, or on to another mule."""
+    route: Route
     failed_dest: str | None = None
     failed: bool = False
 
@@ -50,6 +69,7 @@ class Criminal(Actor):
     def __init__(
         self,
         mules: list[str],
+        shops: list[str],
         victim: str,
         first_mule: str,
         amount: int,
@@ -60,6 +80,7 @@ class Criminal(Actor):
         self.attempted: list[Event] = []
         """Everything it tried, for tests and scoring. No rule ever sees this."""
         self._expected = victim, first_mule, amount
+        self._shops = shops
         self._rng = rng
         self._settings = settings
         others = [mule for mule in mules if mule != first_mule]
@@ -94,7 +115,7 @@ class Criminal(Actor):
             return []
         job = replace(job, amount=amount)
         # One microsecond later, because nothing can be added to the past.
-        if job.leaves:
+        if job.route is Route.OUT:
             event = self._take_out(job, now + 1, account.instant_left, account.cash_left)
         else:
             event = self._pass_on(job, now + 1, account.instant_left)
@@ -110,7 +131,7 @@ class Criminal(Actor):
             self._given_up.add(job.account)
             return []
         dest = event.dest if isinstance(event, Payment) else None
-        retry = replace(job, leaves=False, failed=True, failed_dest=dest)
+        retry = replace(job, route=Route.MULE, failed=True, failed_dest=dest)
         return [self.plan(retry, now + self.draw_delay())]
 
     # Tools for the tactics
@@ -125,14 +146,14 @@ class Criminal(Actor):
         return max(1, round(middle * MINUTE * self._rng.lognormal(0, width)))
 
     def leave(self, account: str, amount: int, step: int, now: int) -> list[Event]:
-        return [self.plan(Job(account, amount, step, leaves=True), now + self.draw_delay())]
+        return [self.plan(Job(account, amount, step, Route.OUT), now + self.draw_delay())]
 
     def send_all(self, account: str, amounts: list[int], step: int, start: int) -> list[Event]:
         """One payment to a mule for each amount, a few seconds apart."""
         low, high = self._settings.seconds_between
         gaps = self._rng.integers(low * SECOND, high * SECOND + 1, size=len(amounts))
         return [
-            self.plan(Job(account, amount, step, leaves=False), start + int(gap))
+            self.plan(Job(account, amount, step, Route.MULE), start + int(gap))
             for amount, gap in zip(amounts, np.cumsum(gaps), strict=True)
         ]
 
@@ -144,8 +165,23 @@ class Criminal(Actor):
         sizes = [end - start for start, end in zip([0, *ends], ends, strict=False)]
         return [size for size in sizes if size > 0]
 
+    def split_by_size(self, amount: int, draw_size: Callable[[], int]) -> list[int]:
+        """Pieces of the sizes drawn; the last is what remains. Very large amounts get larger pieces
+        instead of more of them, so that no case takes forever."""
+        most, sizes = self._settings.most_payments, []
+        left = amount
+        while left > 0:
+            if len(sizes) == most:
+                return self.split_unevenly(amount, most)
+            sizes.append(min(draw_size(), left))
+            left -= sizes[-1]
+        return sizes
+
     def _pass_on(self, job: Job, time: int, instant_left: int) -> Payment:
-        dest = self._next_mule(job.account, job.failed_dest)
+        if job.route is Route.SHOP:
+            dest = self._shops[self._rng.integers(len(self._shops))]
+        else:
+            dest = self._next_mule(job.account, job.failed_dest)
         channel = choose_channel(self._rng, job.amount, instant_left, self._settings)
         arrives = arrival_time(self._rng, channel, time, self._settings)
         name = new_id(self._rng)
@@ -193,7 +229,54 @@ class Chain(Criminal):
     def receive(self, account: str, amount: int, step: int, now: int) -> list[Event]:
         if step + 1 >= self._layers:
             return self.leave(account, amount, step, now)
-        return [self.plan(Job(account, amount, step, leaves=False), now + self.draw_delay())]
+        return [self.plan(Job(account, amount, step, Route.MULE), now + self.draw_delay())]
 
 
-CRIMINALS = {Tactic.FAN_OUT: FanOut, Tactic.CHAIN: Chain}
+class SmallAmounts(Criminal):
+    """Breaks the money into many small payments. Each mule takes out what it gets."""
+
+    def receive(self, account: str, amount: int, step: int, now: int) -> list[Event]:
+        if step > 0:
+            return self.leave(account, amount, step, now)
+        low, high = self._settings.small_payment
+        amounts = self.split_by_size(amount, lambda: int(self._rng.integers(low, high + 1)))
+        return self.send_all(account, amounts, step, now + self.draw_delay())
+
+
+class ShopMix(FanOut):
+    """Spreads the money over a few mules, who spend it at innocent shops.
+
+    They walk away with goods, or with cash from the till. Neither shows in any account, so the
+    trail ends with the shop, which did nothing wrong.
+    """
+
+    def receive(self, account: str, amount: int, step: int, now: int) -> list[Event]:
+        if step == 0:
+            return super().receive(account, amount, step, now)
+        purchases = self.split_by_size(
+            amount, lambda: draw_paise(self._rng, self._settings.shop_purchase)
+        )
+        events: list[Event] = []
+        for purchase in purchases:
+            now += self.draw_delay()
+            events.append(self.plan(Job(account, purchase, step, Route.SHOP), now))
+        return events
+
+
+class WaitThenMove(FanOut):
+    """Leaves the money alone for hours or days, then moves it quickly."""
+
+    def receive(self, account: str, amount: int, step: int, now: int) -> list[Event]:
+        if step == 0:
+            middle, width = self._settings.wait_hours
+            now += round(middle * HOUR * self._rng.lognormal(0, width))
+        return super().receive(account, amount, step, now)
+
+
+CRIMINALS = {
+    Tactic.FAN_OUT: FanOut,
+    Tactic.CHAIN: Chain,
+    Tactic.SMALL_AMOUNTS: SmallAmounts,
+    Tactic.SHOP: ShopMix,
+    Tactic.WAIT: WaitThenMove,
+}

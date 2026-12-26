@@ -188,3 +188,19 @@ source = "ASSUMPTION: docs/m2-plan.md section 7. One real case had 13: https://w
 [cash_out_share]
 value = 0.5
 source = "ASSUMPTION: the rest leaves by transfer, for example to a crypto exchange"
+
+[small_payment]
+value = [50_000, 500_000]
+source = "Rs 500 to Rs 5,000, from one police case: https://www.theweek.in/theweek/current/2026/08/14/the-mule-network-how-cybercriminals-exploit-bank-accounts-for-money-laundering.html"
+
+[most_payments]
+value = 300
+source = "ASSUMPTION: limits the size of a case. A larger scam is split into larger payments instead of more"
+
+[shop_purchase]
+value = [200_000, 0.8]
+source = "ASSUMPTION: middle purchase Rs 2,000 when a mule spends stolen money at a shop"
+
+[wait_hours]
+value = [24.0, 0.7]
+source = "ASSUMPTION: middle wait one day. Sources describe accounts left quiet, not stolen money left waiting"

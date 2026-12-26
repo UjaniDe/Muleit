@@ -1,4 +1,4 @@
-from dataclasses import fields
+from dataclasses import fields, replace
 
 import numpy as np
 import pytest
@@ -7,11 +7,11 @@ from muleit.ledger import Ledger
 from muleit.sim import settings
 from muleit.sim.actors import OwnAccount
 from muleit.sim.case import Case, create_case
-from muleit.sim.criminals import Tactic
+from muleit.sim.criminals import TUNING_TACTICS, Tactic
 from muleit.sim.events import EventQueue, PlaceHold, SettleTransfer, Withdraw
-from muleit.sim.payments import HOUR, Outside, Payment, payer_of
+from muleit.sim.payments import HOUR, SECOND, Outside, Payment, payer_of
 from muleit.sim.simulation import Simulation
-from muleit.sim.world import Account, World
+from muleit.sim.world import Account, Kind, World
 
 SETTINGS = settings.load()
 SEEDS = range(6)
@@ -50,7 +50,7 @@ def test_fan_out_splits_the_money_at_once_and_each_mule_takes_it_out(seed: int) 
     low, high = SETTINGS.fan_out
     assert {payment.source for payment in sent} == {first}
     assert low <= len(sent) == len({payment.dest for payment in sent}) <= high
-    assert sent[-1].time - sent[0].time <= len(sent) * SETTINGS.seconds_between[1] * 1_000_000
+    assert sent[-1].time - sent[0].time <= len(sent) * SETTINGS.seconds_between[1] * SECOND
     assert sum(p.amount for p in sent) >= case.victim.amount * (1 - SETTINGS.mule_cut[1]) - 1
     assert {payer_of(e) for e in exits(case)} <= {payment.dest for payment in sent}
 
@@ -66,6 +66,56 @@ def test_chain_passes_it_from_mule_to_mule_and_each_keeps_a_cut(seed: int) -> No
     for before, after in zip(amounts, amounts[1:], strict=False):
         assert before * (1 - SETTINGS.mule_cut[1]) - 1 <= after <= before
     assert {payer_of(e) for e in exits(case)} <= {path[-1]}
+
+
+@pytest.mark.parametrize("seed", SEEDS)
+def test_small_amounts_go_to_many_mules_in_small_payments(seed: int) -> None:
+    case = play(seed, Tactic.SMALL_AMOUNTS)
+    sent = moves(case)
+    low, high = SETTINGS.small_payment
+    assert {payment.source for payment in sent} == {case.victim.paid_to}
+    assert len(sent) <= SETTINGS.most_payments
+    if len(sent) < SETTINGS.most_payments:
+        # The last one is whatever is left over.
+        assert all(low <= payment.amount <= high for payment in sent[:-1])
+        assert sent[-1].amount <= high
+    assert len(sent) == 1 or len({payment.dest for payment in sent}) > 1
+
+
+def test_a_huge_scam_does_not_become_thousands_of_payments() -> None:
+    huge = replace(SETTINGS, scam_amount=(500_000_000, 0.1))
+    case = create_case(np.random.default_rng(1), Tactic.SMALL_AMOUNTS, huge)
+    case.simulation.run_until(case.end)
+    assert len(moves(case)) == SETTINGS.most_payments
+
+
+@pytest.mark.parametrize("seed", SEEDS)
+def test_shop_mix_spends_the_money_at_innocent_shops(seed: int) -> None:
+    case = play(seed, Tactic.SHOP)
+    kinds = {account.name: account.kind for account in case.world.accounts}
+    sent = moves(case)
+    first = case.victim.paid_to
+    assert all(kinds[p.dest].is_mule for p in sent if p.source == first)
+    assert all(kinds[p.dest] is Kind.SHOP for p in sent if p.source != first)
+    assert not exits(case)
+
+
+def test_wait_leaves_the_money_alone_then_fans_out() -> None:
+    waits = []
+    for seed in range(15):
+        case = play(seed, Tactic.WAIT)
+        if sent := moves(case):
+            waits.append((sent[0].time - case.victim.payment.arrives) / HOUR)
+            assert {payment.source for payment in sent} == {case.victim.paid_to}
+            assert sent[-1].time - sent[0].time < HOUR
+    assert len(waits) > 10
+    assert min(waits) > 2
+    assert np.median(waits) == pytest.approx(SETTINGS.wait_hours[0], rel=0.5)
+
+
+def test_two_tactics_are_never_used_for_tuning() -> None:
+    assert {tactic for tactic in Tactic if tactic.kept_back} == {Tactic.SHOP, Tactic.WAIT}
+    assert set(TUNING_TACTICS) == {Tactic.FAN_OUT, Tactic.CHAIN, Tactic.SMALL_AMOUNTS}
 
 
 # What every tactic must obey
@@ -102,7 +152,8 @@ def test_only_mules_move_the_money_and_never_more_than_was_taken(tactic: Tactic)
         assert not {e.event_id for e in case.simulation.refused} & {
             e.event_id for e in case.criminal.attempted
         }
-    assert taken_out
+    # The shop tactic ends in the shops' accounts instead.
+    assert bool(taken_out) is (tactic is not Tactic.SHOP)
 
 
 @pytest.mark.parametrize("tactic", Tactic)
@@ -116,11 +167,13 @@ def test_a_hold_changes_nothing_until_a_payment_fails(tactic: Tactic) -> None:
 
     tried = held.criminal.attempted
     assert tried[0] == free.criminal.attempted[0]
-    # The first try fails, then the same money is tried once more, to another mule.
     refused = {event.event_id for event in held.simulation.refused}
     assert all(event.event_id in refused for event in tried)
-    retry = next(e for e in tried[1:] if e.amount == tried[0].amount)
-    assert retry.dest != tried[0].dest
+    # Several payments may fail before the first second try. That one is some earlier payment's
+    # money going to another mule. When it fails too, the account is given up.
+    *failed, second_try = tried
+    [original] = [event for event in failed if event.amount == second_try.amount]
+    assert second_try.dest != original.dest
     assert {payer_of(event) for event in tried} == {first}
 
 

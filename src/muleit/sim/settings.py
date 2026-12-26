@@ -64,6 +64,10 @@ class Settings:
     fan_out: Range
     layers: Range
     cash_out_share: float
+    small_payment: Range
+    most_payments: int
+    shop_purchase: Spread
+    wait_hours: Spread
 
 
 def _read(path: Path) -> dict[str, dict[str, Any]]:

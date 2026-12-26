@@ -37,6 +37,7 @@ def create_case(rng: np.random.Generator, tactic: Tactic, settings: Settings) ->
     world = create_world(world_rng, settings)
     names = [account.name for account in world.accounts]
     people = [account.name for account in world.accounts if account.kind is Kind.PERSON]
+    shops = [account.name for account in world.accounts if account.kind is Kind.SHOP]
     mules = [account.name for account in world.accounts if account.kind.is_mule]
 
     payer, mistaken = (people[n] for n in choice_rng.choice(len(people), 2, replace=False))
@@ -54,7 +55,9 @@ def create_case(rng: np.random.Generator, tactic: Tactic, settings: Settings) ->
         simulation.schedule(event)
     simulation.add_actor(victim)
     simulation.schedule(victim.start())
-    criminal = CRIMINALS[tactic](mules, payer, first_mule, victim.amount, criminal_rng, settings)
+    criminal = CRIMINALS[tactic](
+        mules, shops, payer, first_mule, victim.amount, criminal_rng, settings
+    )
     simulation.add_actor(criminal)
     if mistaken_rng.random() < settings.false_complaint_chance:
         start = int(mistaken_rng.integers(scam_time))
