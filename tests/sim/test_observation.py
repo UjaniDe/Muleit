@@ -5,8 +5,8 @@ import pytest
 
 from muleit.sim import settings
 from muleit.sim.events import Deposit, SettleTransfer, Withdraw
-from muleit.sim.observation import Observation, SeenPayment, observe
-from muleit.sim.payments import DAY, MINUTE, Channel, Payment, normal_events
+from muleit.sim.observation import Observation, SeenComplaint, SeenPayment, observe
+from muleit.sim.payments import DAY, MINUTE, Channel, Outside, Payment, normal_events
 from muleit.sim.simulation import Simulation
 from muleit.sim.world import Kind, World, create_world
 
@@ -20,8 +20,8 @@ def world_from(seed: int) -> World:
 
 
 def run(world: World, seed: int) -> Simulation:
-    simulation = Simulation(world)
-    for event in normal_events(world, np.random.default_rng(seed).spawn(2)[1], SETTINGS):
+    simulation = Simulation(world, SETTINGS)
+    for event in normal_events(world, np.random.default_rng(seed).spawn(2)[1], SETTINGS, 7):
         simulation.schedule(event)
     simulation.run_until(NOW)
     return simulation
@@ -54,7 +54,7 @@ def test_a_rule_can_never_see_who_is_a_mule(seed: int) -> None:
 def test_an_observation_holds_only_plain_values() -> None:
     # So there is no path from it back to the world, the ledger or a random generator.
     seen = observe(run(world_from(1), 1), NOW, SETTINGS)
-    allowed = {Observation, SeenPayment, Channel, tuple, str, int, type(None)}
+    allowed = {Observation, SeenPayment, SeenComplaint, Channel, tuple, str, int, type(None)}
     assert {type(thing) for thing in everything_inside(seen)} <= allowed
 
 
@@ -97,13 +97,15 @@ def test_what_is_seen_matches_what_happened() -> None:
             continue
         if isinstance(e, Payment):
             sides = (e.source, e.dest, bank[e.source], bank[e.dest], e.amount, e.channel)
+        elif isinstance(e, Outside):
+            sides = (e.account, None, bank[e.account], None, e.amount, e.channel)
         elif isinstance(e, Withdraw):
             sides = (e.account, None, bank[e.account], None, e.amount, None)
         else:
             sides = (None, e.account, None, bank[e.account], e.amount, None)
         assert seen[e.event_id] == (e.event_id, e.time, *sides)
         checked.add(type(e))
-    assert checked == {Payment, Withdraw, Deposit}
+    assert checked == {Payment, Outside, Withdraw, Deposit}
 
 
 def test_looking_changes_nothing() -> None:

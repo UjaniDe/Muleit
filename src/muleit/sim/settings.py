@@ -28,6 +28,7 @@ class Settings:
     shop_opening: Spread
     normal_days: int
     waking_hours: Range
+    night_share: float
     person_payments_a_day: float
     shop_payments_a_day: float
     person_payment: Spread
@@ -36,6 +37,8 @@ class Settings:
     """Centre is the average."""
     paid_to_shops_share: float
     contacts: int
+    stranger_share: float
+    outside_share: float
     salary_chance_a_day: float
     salary: Spread
     withdrawals_a_day: float
@@ -47,6 +50,14 @@ class Settings:
     batch_every_minutes: int
     batch_credit_minutes: int
     reporting_delay_minutes: int
+    scam_amount: Spread
+    complaint_hours: Spread
+    hours_after_complaint: int
+    wrong_complaint_chance: float
+    wrong_amount_factor: tuple[float, float]
+    repeat_complaint_chance: float
+    repeat_after_hours: Range
+    false_complaint_chance: float
 
 
 def _read(path: Path) -> dict[str, dict[str, Any]]:

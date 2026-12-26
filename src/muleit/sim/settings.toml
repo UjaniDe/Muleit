@@ -53,6 +53,10 @@ source = "ASSUMPTION: docs/m2-plan.md section 1"
 value = [7, 23]
 source = "ASSUMPTION: normal customers pay between 7 am and 11 pm"
 
+[night_share]
+value = 0.05
+source = "ASSUMPTION: payments made outside waking hours. Without any, every night payment would be a scam"
+
 [person_payments_a_day]
 value = 1.0
 source = "ASSUMPTION: set so that people spend about what they earn, at Rs 1,260 a payment"
@@ -76,6 +80,14 @@ source = "ASSUMPTION: the rest goes to people the payer knows"
 [contacts]
 value = 5
 source = "ASSUMPTION: how many people each account pays regularly"
+
+[stranger_share]
+value = 0.2
+source = "ASSUMPTION: payments to a person that go to someone new. Without any, a new payee would point to a scam"
+
+[outside_share]
+value = 0.1
+source = "ASSUMPTION: payments to accounts outside the 5 banks, such as bills"
 
 [salary_chance_a_day]
 value = 0.033
@@ -120,3 +132,35 @@ source = "NEFT credit is due within 2 hours of the batch: https://rbi.org.in/Scr
 [reporting_delay_minutes]
 value = 15
 source = "ASSUMPTION: how long before a bank reports a payment to the fraud desk. No figure found"
+
+[scam_amount]
+value = [760_000, 2.18]
+source = "Our fit to RBI's 2025 figures, average about Rs 81,900 and 45% above Rs 10,000: https://rbi.org.in/Scripts/PublicationsView.aspx?id=23810 See docs/m2-plan.md section 7"
+
+[complaint_hours]
+value = [6.0, 1.3]
+source = "ASSUMPTION: half of victims complain within 6 hours, and about one in seven takes over a day. No study found"
+
+[hours_after_complaint]
+value = 72
+source = "ASSUMPTION: docs/m2-plan.md section 1"
+
+[wrong_complaint_chance]
+value = 0.1
+source = "ASSUMPTION: the wrong account or the wrong amount, equally often"
+
+[wrong_amount_factor]
+value = [0.5, 1.5]
+source = "ASSUMPTION: a wrong amount is between half and one and a half times the real one"
+
+[repeat_complaint_chance]
+value = 0.15
+source = "ASSUMPTION"
+
+[repeat_after_hours]
+value = [1, 24]
+source = "ASSUMPTION"
+
+[false_complaint_chance]
+value = 0.1
+source = "ASSUMPTION: cases where someone else also disputes a payment that was not a scam"

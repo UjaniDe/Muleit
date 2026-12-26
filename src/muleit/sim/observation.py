@@ -1,13 +1,14 @@
 """Everything a rule is allowed to know. If it isn't here, a rule can't use it.
 
-Values are copied out one by one, so an observation has no way back to the world. Complaints and the
-rule's own holds will be added when they are built.
+Values are copied out one by one, so an observation has no way back to the world. The rule's own
+holds will be added when they are built.
 """
 
 from dataclasses import dataclass
 
 from muleit.sim.events import Deposit, Withdraw
-from muleit.sim.payments import MINUTE, Channel, Payment
+from muleit.sim.payments import MINUTE, Channel, Outside, Payment
+from muleit.sim.scam import Complaint
 from muleit.sim.settings import Settings
 from muleit.sim.simulation import Simulation
 
@@ -25,7 +26,19 @@ class SeenPayment:
     dest_bank: int | None
     amount: int
     channel: Channel | None
-    """None for money coming in from outside, or leaving."""
+    """None for salaries and cash."""
+
+
+@dataclass(frozen=True)
+class SeenComplaint:
+    """What the caller said. It may be late, wrong, a repeat or false, and nothing here says so."""
+
+    complaint_id: str
+    time: int
+    account: str
+    """Whose money it was."""
+    paid_to: str
+    amount: int
 
 
 @dataclass(frozen=True)
@@ -33,6 +46,8 @@ class Observation:
     now: int
     payments: tuple[SeenPayment, ...]
     """Payments reported so far, oldest first. Refused payments are not reported."""
+    complaints: tuple[SeenComplaint, ...]
+    """Oldest first. The desk takes these itself, so there is no delay."""
 
 
 def observe(simulation: Simulation, now: int, settings: Settings) -> Observation:
@@ -49,6 +64,8 @@ def observe(simulation: Simulation, now: int, settings: Settings) -> Observation
         match event:
             case Payment(source=source, dest=dest, amount=amount, channel=channel):
                 pass
+            case Outside(account=source, amount=amount, channel=channel):
+                dest = None
             case Withdraw(account=source, amount=amount):
                 dest = channel = None
             case Deposit(account=dest, amount=amount):
@@ -67,4 +84,9 @@ def observe(simulation: Simulation, now: int, settings: Settings) -> Observation
                 channel=channel,
             )
         )
-    return Observation(now, tuple(seen))
+    complaints = tuple(
+        SeenComplaint(c.event_id, c.time, c.account, c.paid_to, c.amount)
+        for c in simulation.done
+        if isinstance(c, Complaint) and c.time <= now
+    )
+    return Observation(now, tuple(seen), complaints)

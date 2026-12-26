@@ -5,7 +5,16 @@ import pytest
 
 from muleit.sim import settings
 from muleit.sim.events import Deposit, PlaceHold, SettleTransfer, Withdraw
-from muleit.sim.payments import DAY, HOUR, MINUTE, SECOND, Channel, Payment, normal_events
+from muleit.sim.payments import (
+    DAY,
+    HOUR,
+    MINUTE,
+    SECOND,
+    Channel,
+    Outside,
+    Payment,
+    normal_events,
+)
 from muleit.sim.simulation import Simulation
 from muleit.sim.world import Kind, World, create_world
 
@@ -16,11 +25,11 @@ WEEK = SETTINGS.normal_days * DAY
 def make(seed: int = 1, chosen: settings.Settings = SETTINGS):
     world_rng, payments_rng = np.random.default_rng(seed).spawn(2)
     world = create_world(world_rng, chosen)
-    return world, normal_events(world, payments_rng, chosen)
+    return world, normal_events(world, payments_rng, chosen, chosen.normal_days)
 
 
 def run(world: World, events) -> Simulation:
-    simulation = Simulation(world)
+    simulation = Simulation(world, SETTINGS)
     for event in events:
         simulation.schedule(event)
     simulation.run_until(WEEK + DAY)
@@ -31,10 +40,14 @@ def payments(events, channel: Channel) -> list[Payment]:
     return [e for e in events if isinstance(e, Payment) and e.channel is channel]
 
 
+def payer(event) -> str:
+    return event.source if isinstance(event, Payment) else event.account
+
+
 def daily_totals(events) -> dict[tuple[str, int], int]:
     totals: dict[tuple[str, int], int] = {}
     for event in events:
-        key = (event.source if isinstance(event, Payment) else event.account, event.time // DAY)
+        key = (payer(event), event.time // DAY)
         totals[key] = totals.get(key, 0) + event.amount
     return totals
 
@@ -47,11 +60,15 @@ def test_the_same_seed_gives_the_same_week_and_another_seed_does_not() -> None:
     assert first.refused == second.refused
 
 
-def test_every_event_is_inside_the_week_and_in_waking_hours() -> None:
+def test_every_event_is_inside_the_week_and_few_are_at_night() -> None:
     first, last = SETTINGS.waking_hours
-    for event in make()[1]:
-        assert 0 <= event.time < WEEK
-        assert first * HOUR <= event.time % DAY < last * HOUR
+    events = [event for seed in range(5) for event in make(seed)[1]]
+    assert all(0 <= event.time < WEEK for event in events)
+    hours = [event.time % DAY // HOUR for event in events]
+    # Every hour must be used, or a criminal moving money at 3 am would be the only one awake.
+    assert set(hours) == set(range(24))
+    at_night = np.mean([not first <= hour < last for hour in hours])
+    assert at_night == pytest.approx(SETTINGS.night_share, abs=0.01)
 
 
 def test_instant_payments_arrive_within_seconds() -> None:
@@ -73,8 +90,10 @@ def test_daily_limits_hold_for_instant_transfers_and_cash() -> None:
     # Big payments, so that both limits really matter.
     big = replace(SETTINGS, person_payment=(6e6, 1.0), withdrawal=(1.5e6, 0.7), withdrawals_a_day=2)
     events = make(1, big)[1]
-    instant = daily_totals(payments(events, Channel.INSTANT))
-    cash = daily_totals([e for e in events if isinstance(e, Withdraw)])
+    instant = daily_totals(
+        e for e in events if isinstance(e, Payment | Outside) and e.channel is Channel.INSTANT
+    )
+    cash = daily_totals(e for e in events if type(e) is Withdraw)
     assert big.instant_day_limit * 0.9 < max(instant.values()) <= big.instant_day_limit
     assert big.cash_day_limit * 0.9 < max(cash.values()) <= big.cash_day_limit
 
@@ -119,7 +138,7 @@ def test_only_payments_that_were_made_arrive() -> None:
 
 def test_stopping_halfway_changes_nothing() -> None:
     world, events = make()
-    straight, paused = run(world, events), Simulation(world)
+    straight, paused = run(world, events), Simulation(world, SETTINGS)
     for event in events:
         paused.schedule(event)
     for day in range(SETTINGS.normal_days + 1):
@@ -150,8 +169,7 @@ def test_busier_shops_do_not_change_what_people_do() -> None:
     shops = {account.name for account in world.accounts if account.kind is Kind.SHOP}
 
     def by_shops(some, wanted: bool):
-        # Event IDs start with the name of the account that acts.
-        return [e for e in some if (e.event_id.split("-")[0] in shops) is wanted]
+        return [e for e in some if (payer(e) in shops) is wanted]
 
     assert by_shops(events, False) == by_shops(busy, False)
     assert len(by_shops(busy, True)) > 2 * len(by_shops(events, True))
@@ -162,4 +180,44 @@ def test_mules_look_like_ordinary_people_before_the_scam() -> None:
     innocent = World(
         tuple(replace(a, kind=Kind.PERSON) if a.kind.is_mule else a for a in world.accounts)
     )
-    assert normal_events(innocent, np.random.default_rng(1).spawn(2)[1], SETTINGS) == events
+    assert normal_events(innocent, np.random.default_rng(1).spawn(2)[1], SETTINGS, 7) == events
+
+
+def test_more_days_only_add_to_the_end() -> None:
+    world, week = make()
+    longer = normal_events(world, np.random.default_rng(1).spawn(2)[1], SETTINGS, 10)
+    assert [e for e in longer if e.time < WEEK] == week
+
+
+def test_people_also_pay_strangers_and_accounts_outside() -> None:
+    world, events = make()
+    shops = {account.name for account in world.accounts if account.kind is Kind.SHOP}
+    paid: dict[str, set[str]] = {}
+    for event in normal_events(world, np.random.default_rng(2), SETTINGS, 60):
+        if isinstance(event, Payment) and event.dest not in shops:
+            paid.setdefault(event.source, set()).add(event.dest)
+    assert max(len(payees) for payees in paid.values()) > SETTINGS.contacts
+    assert any(isinstance(event, Outside) for event in events)
+
+
+def test_the_bank_refuses_what_is_over_the_daily_limit() -> None:
+    world, _ = make()
+    name, other = world.accounts[0].name, world.accounts[1].name
+    limit = SETTINGS.instant_day_limit
+    simulation = Simulation(world, SETTINGS)
+    simulation.schedule(Deposit(0, "in", name, 10 * limit))
+
+    def pay(time: int, event_id: str, amount: int, channel: Channel = Channel.INSTANT) -> None:
+        simulation.schedule(
+            Payment(time, event_id, event_id, name, other, amount, channel, time + SECOND)
+        )
+
+    pay(1, "all", limit)
+    pay(2, "over", 1)
+    pay(3, "batch", limit, Channel.BATCH)
+    simulation.schedule(Outside(4, "outside", name, 1, Channel.INSTANT))
+    simulation.schedule(Withdraw(5, "cash", name, SETTINGS.cash_day_limit))
+    simulation.schedule(Withdraw(6, "more cash", name, 10_000))
+    pay(DAY, "tomorrow", limit)
+    simulation.run_until(2 * DAY)
+    assert [e.event_id for e in simulation.refused] == ["over", "outside", "more cash"]
