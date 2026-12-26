@@ -313,6 +313,13 @@ def _compare(name: CaseName, settings: Settings) -> dict:
         "rule": rule(prepared),
         "rule_without_request_limit": rule(prepare(*name, no_limit)),
         "rule_without_reporting_delay": rule(prepare(*name, no_delay)),
+        "rule_told_balances": play_rule(
+            prepared,
+            lambda case: FollowTheMoney(
+                method, openings={a.name: a.opening for a in case.world.accounts}
+            ),
+            method,
+        ).saved_share,
     }
 
 
@@ -320,7 +327,14 @@ def why_the_gap(settings: Settings, run: Callable) -> dict:
     """Uses the same practice cases as `tune`. It explains the result and changes nothing."""
     cases, _ = find_cases(first_seeds(PRACTICE_START), share_out(PRACTICE_CASES), settings, run)
     rows = list(run(_compare, cases, [settings] * len(cases)))
-    players = "oracle", "rule", "rule_without_request_limit", "rule_without_reporting_delay"
+    players = (
+        "oracle",
+        "rule",
+        "rule_without_request_limit",
+        "rule_without_reporting_delay",
+        "rule_told_balances",
+    )
+    gaps = [row["oracle"] - row["rule_told_balances"] for row in rows]
 
     def averages(chosen: list[dict]) -> dict:
         return {"cases": len(chosen)} | {p: mean(row[p] for row in chosen) for p in players}
@@ -329,6 +343,8 @@ def why_the_gap(settings: Settings, run: Callable) -> dict:
     sizes["10,000 or more"] = 10_000, float("inf")
     return {
         "all": averages(rows),
+        "gap_if_told_balances": mean(gaps),
+        "gap_if_told_balances_interval": gap_interval(gaps),
         "by_rupees_left": {
             size: averages([row for row in rows if low <= row["left_rupees"] < high])
             for size, (low, high) in sizes.items()

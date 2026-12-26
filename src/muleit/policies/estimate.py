@@ -8,7 +8,7 @@ Three things are missing from the reports, so they are filled in the simplest wa
 """
 
 from collections import defaultdict
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 
 from muleit.ledger.tracing import Tracer
 from muleit.ledger.trail import MoneyTrail
@@ -16,8 +16,13 @@ from muleit.sim.observation import Observation, SeenComplaint, SeenHold, SeenPay
 
 
 class MoneyEstimate:
-    def __init__(self, new_tracer: Callable[[], Tracer]) -> None:
+    def __init__(
+        self, new_tracer: Callable[[], Tracer], openings: Mapping[str, int] | None = None
+    ) -> None:
+        """`openings` are the balances before the first report, if someone knows them. No rule in
+        the main comparison does."""
         self._new_tracer = new_tracer
+        self._openings = openings or {}
         self._sent: defaultdict[str, list[SeenPayment]] = defaultdict(list)
         self._sorted_payments = 0
         self._claimed: set[str] = set()
@@ -25,7 +30,7 @@ class MoneyEstimate:
 
     def _start_again(self) -> None:
         self._trail = MoneyTrail(self._new_tracer())
-        self._balance: defaultdict[str, int] = defaultdict(int)
+        self._balance: defaultdict[str, int] = defaultdict(int, self._openings)
         self._held: defaultdict[str, int] = defaultdict(int)
         self._followed = 0
         self._counted: set[str] = set()

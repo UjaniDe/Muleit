@@ -183,3 +183,11 @@ def test_e13_no_pointless_holds_when_all_the_money_has_gone(method) -> None:
     payments = [SCAM, ("cash", 20, "m1", None, 1_000)]
     for rule in (FollowTheMoney(method), FreezeEverything(method)):
         assert asked(rule, seen(payments)) == {}
+
+
+def test_knowing_the_opening_balance_changes_where_the_money_seems_to_be() -> None:
+    # The mule had 9,000 of its own, so only a tenth of the 1,000 it sends on is stolen.
+    payments = [SCAM, ("p1", 20, "m1", "m2", 1_000)]
+    told = FollowTheMoney(ProportionalTracer, openings={"m1": 9_000})
+    assert asked(FollowTheMoney(ProportionalTracer), seen(payments)) == {"m2": 1_000}
+    assert asked(told, seen(payments)) == {"m1": 900, "m2": 100}
