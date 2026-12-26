@@ -74,6 +74,9 @@ class Settings:
     bank_delay_minutes: Range
     hold_requests: int
     harm_budget: float
+    mule_score_auc: float
+    weak_mule_score_auc: float
+    shop_looks_like_mule: float
 
 
 def _read(path: Path) -> dict[str, dict[str, Any]]:

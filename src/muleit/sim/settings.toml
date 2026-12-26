@@ -224,3 +224,15 @@ source = "ASSUMPTION: docs/m2-plan.md section 3. The most any player may ask for
 [harm_budget]
 value = 0.10
 source = "ASSUMPTION: docs/m2-plan.md section 5, approved before any result"
+
+[mule_score_auc]
+value = 0.87
+source = "ASSUMPTION: that M1's figure applies here. AUC of logistic regression outside part_0396, run final-test-20261224T141204Z-654c9b1"
+
+[weak_mule_score_auc]
+value = 0.68
+source = "ASSUMPTION: as above. The same model and run, on all accounts. Reported beside the main result"
+
+[shop_looks_like_mule]
+value = 0.5
+source = "ASSUMPTION: 0 would score shops like people, 1 like mules. Shops are busy, as mules are"
