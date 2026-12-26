@@ -163,6 +163,7 @@ or money already at shops are left. Without this, a case with a few hundred rupe
 - **100 scored cases for each tactic.** Seeds are tried in order until there are 100, and every seed tried is kept and reported. The same rule picks the practice cases.
 - **Expected number of cases:** about 1,470 for the fresh set. At the shares in section 10: 278 for fan-out, 455 for chain, 323 for small amounts, 217 for the shop
   and 200 for waiting. Those shares come from 100 cases each, so anything from about 1,300 to 1,750 is likely. The practice set needs about 700.
+- **One exception, found on the practice cases:** first-in-first-out can say nothing stolen is left, because a mule's own spending used it up. Such a case is left out of that method's average and counted. It happened in 1 of 200, and not with proportional tracing, which decides the result.
 - Money saved is still divided by *all* the stolen money left in the system, including cuts and money at shops.
 
 **How the headline is worded:** "when there was still something to save, the oracle saved X points more than the best rule". The too-late share is always

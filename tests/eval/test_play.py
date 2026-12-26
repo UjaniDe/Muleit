@@ -5,10 +5,11 @@ import pytest
 from muleit.eval.play import finish_oracle, play_oracle, play_rule, prepare
 from muleit.ledger.tracing import ProportionalTracer
 from muleit.policies.base import HoldRequest
-from muleit.policies.rules import DoNothing, FollowTheMoney
+from muleit.policies.rules import DoNothing, FirstAccount, FollowTheMoney
 from muleit.sim import settings
 from muleit.sim.criminals import Tactic
 from muleit.sim.payments import MINUTE
+from muleit.sim.scam import Complaint
 
 SETTINGS = settings.load()
 SEEDS = range(90001, 90011)
@@ -116,3 +117,24 @@ def test_the_oracle_saves_more_than_nothing_and_gives_the_same_score_twice(cases
     scores = [play_oracle(case, ProportionalTracer) for case in cases]
     assert sum(score.saved_paise for score in scores) > 0
     assert play_oracle(cases[0], ProportionalTracer) == scores[0]
+
+
+def test_e10_a_hold_after_a_false_complaint_counts_as_harm() -> None:
+    always = replace(SETTINGS, false_complaint_chance=1.0)
+    harmed = 0
+    for seed in SEEDS:
+        prepared = prepare(seed, Tactic.WAIT, always)
+        case, _ = prepared.copy(ProportionalTracer)
+        case.simulation.run_until(case.end)
+        people = {a.name for a in case.world.accounts if not a.kind.is_mule}
+        falsely_named = {
+            event.paid_to
+            for event in case.simulation.done
+            if isinstance(event, Complaint) and event.account != case.victim.account
+        }
+        score = play_rule(prepared, lambda _: FirstAccount(percent=100), ProportionalTracer)
+        held = {person.account for person in score.held}
+        if held & falsely_named & people:
+            harmed += 1
+            assert score.paise_hours > 0
+    assert harmed > 0

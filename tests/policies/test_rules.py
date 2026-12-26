@@ -170,3 +170,16 @@ def test_rules_cannot_even_import_the_truth() -> None:
         found = {n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)}
         found |= {a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
         assert {module for module in found if module.startswith("muleit")} <= modules
+
+
+@pytest.mark.parametrize("method", METHODS)
+def test_e06_a_shop_is_never_asked_for_more_than_the_traced_share(method) -> None:
+    payments = [("in", 5, None, "shop", 9_700), SCAM, ("p1", 20, "m1", "shop", 300)]
+    assert asked(FollowTheMoney(method), seen(payments))["shop"] == 300
+
+
+@pytest.mark.parametrize("method", METHODS)
+def test_e13_no_pointless_holds_when_all_the_money_has_gone(method) -> None:
+    payments = [SCAM, ("cash", 20, "m1", None, 1_000)]
+    for rule in (FollowTheMoney(method), FreezeEverything(method)):
+        assert asked(rule, seen(payments)) == {}

@@ -84,6 +84,7 @@ def summarise(scores: Sequence[Score]) -> dict[str, float | None]:
     """One player over many cases."""
     held = [person for score in scores for person in score.held]
     left = sum(score.left_paise for score in scores)
+    can_save = [score for score in scores if score.left_paise]
 
     def per_100(count: int) -> float:
         return 100 * count / len(scores)
@@ -93,11 +94,12 @@ def summarise(scores: Sequence[Score]) -> dict[str, float | None]:
 
     return {
         "cases": len(scores),
-        "money_saved": mean(score.saved_share for score in scores),
+        "cases_with_nothing_left": len(scores) - len(can_save),
+        "money_saved": mean(score.saved_share for score in can_save),
         "rupee_share_saved": sum(score.saved_paise for score in scores) / left,
         # Added up first, so one tiny case can't decide it. This is what the budget is checked on.
         "harm": sum(score.paise_hours for score in scores) / (left * DAY_HOURS),
-        "harm_average_of_cases": mean(score.harm for score in scores),
+        "harm_average_of_cases": mean(score.harm for score in can_save),
         "people_held_per_100_cases": per_100(sum(not person.is_shop for person in held)),
         "shops_held_per_100_cases": per_100(sum(person.is_shop for person in held)),
         "held_over_24_hours_per_100_cases": per_100(sum(p.hours > DAY_HOURS for p in held)),

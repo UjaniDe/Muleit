@@ -119,3 +119,12 @@ def test_e04_money_leaves_during_bank_delay() -> None:
     landed = case.simulation.holds["r"]
     assert landed.applied < landed.requested == 10**12
     assert landed.applied == case.simulation.ledger.held(account)
+
+
+def test_a_case_with_nothing_left_to_save_is_counted_but_not_averaged() -> None:
+    # First in, first out can say so when the mule's own spending came after the stolen money.
+    nothing = score(saved=0, left=0, paise_hours=2_400.0)
+    summary = summarise([nothing, score(500, 1_000)])
+    assert (summary["cases"], summary["cases_with_nothing_left"]) == (2, 1)
+    assert summary["money_saved"] == 0.5
+    assert summary["harm"] == pytest.approx(0.1)  # its harm still counts
