@@ -183,6 +183,16 @@ def test_released_money_keeps_its_place_in_the_order():
     assert tracer.stolen("other") == {"c1": 100}
 
 
+def test_first_in_first_out_releases_the_newest_stolen_money_first():
+    tracer = start(FirstInFirstOutTracer, mule=0)
+    pay(tracer, "scam1", "victim", "mule", 100, claim="c1")
+    pay(tracer, "scam2", "victim2", "mule", 100, claim="c2")
+    tracer.hold("mule", 200)
+    tracer.release("mule", 100)  # c2's money arrived last, so it is freed first
+    assert tracer.held_stolen("mule") == {"c1": 100}
+    assert tracer.stolen("mule") == {"c1": 100, "c2": 100}
+
+
 # Edge cases from SPEC section 6
 
 

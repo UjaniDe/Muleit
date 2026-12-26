@@ -82,9 +82,9 @@ a random mule scores above a random ordinary person. 0.5 is a coin toss and 1.0 
 
 ### Tuning on one set, judging on another
 
-1. **Practice set:** 200 cases, using fan-out, chain and small amounts. Every setting of every rule is tried on the same cases.
+1. **Practice set:** 200 scored cases, using fan-out, chain and small amounts equally. Section 5 says which cases are scored. Every setting of every rule is tried on the same cases.
 2. For each rule, the setting that saves most within the harm budget is frozen. The rule that saves most is named the **best rule**.
-3. **Fresh set:** 500 new cases, never used before. The frozen rules and the oracle all play them, once.
+3. **Fresh set:** 500 new scored cases, never used before. The frozen rules and the oracle all play them, once.
 
 The oracle has nothing to tune. If another rule does better than the chosen one on the fresh cases, we say so, and whether the oracle would still pass against it.
 
@@ -133,8 +133,27 @@ That gives the true best. The oracle passes if it is within 5 points of it on av
 
 *Example:* ₹1,00,000 is stolen and ₹60,000 is left when the victim complains. Holding ₹30,000 saves 50%.
 
-- If nothing is left, the case is counted separately, not scored as 0%.
-- The headline averages the cases equally. Otherwise a few huge scams would decide it. The rupee total is reported too.
+- The headline averages the scored cases equally. Otherwise a few huge scams would decide it. The rupee total is reported too.
+
+### Which cases are scored
+
+**A case is scored only if the criminal still has stolen money to move when the victim first complains.** Otherwise it is **too late**: only mules' cuts, scraps
+or money already at shops are left. Without this, a case with a few hundred rupees of scraps would count as much as one with ₹50,000 still moving.
+
+- **Decided before anyone acts.** Each case is first run up to the victim's first complaint with no player in it. So the answer is the same for every rule and the oracle.
+- **Any amount counts,** even a small one. Money on its way to a mule counts too.
+- **100 scored cases for each tactic.** Seeds are tried in order until there are 100, and every seed tried is kept and reported. The same rule picks the practice cases.
+- **Expected number of cases:** about 1,470 for the fresh set. At the shares in section 10: 278 for fan-out, 455 for chain, 323 for small amounts, 217 for the shop
+  and 200 for waiting. Those shares come from 100 cases each, so anything from about 1,300 to 1,750 is likely. The practice set needs about 700.
+- Money saved is still divided by *all* the stolen money left in the system, including cuts and money at shops.
+
+**How the headline is worded:** "when there was still something to save, the oracle saved X points more than the best rule". The too-late share is always
+beside it, overall and for each tactic. The overall share depends on running tactics until each has 100 scored cases, so the shares for each tactic matter more.
+
+**Also reported, deciding nothing:** the share of *all* stolen money saved, across every case including the too-late ones. This is money held at the end ÷ money stolen,
+added up in rupees, so large scams weigh more. Every rule and the oracle therefore also play the too-late cases.
+
+### Harm
 
 **Harm is reported as money, people and time,** because blocking ₹500 may hurt a poor person badly. These sit beside money saved in the main table, for every rule and the oracle:
 
@@ -152,6 +171,7 @@ are tricked into it. False complaints count towards harm.
 
 **The harm budget.** To compare fairly, rupee-hours are divided by the stolen money still in the system × 24 hours. The budget is **0.10**
 (`ASSUMPTION`, approved before any result). That is like blocking innocent money worth a tenth of the stolen amount for one day. Results at 0.02 and 0.50 are shown too, but decide nothing.
+The budget is checked on the scored cases, the same ones as the headline. Harm in the too-late cases is reported beside it.
 
 ## 6. The pass mark
 
@@ -162,8 +182,8 @@ room a learned policy could fill. With no gap, there is nothing worth learning.
 
 **How it is decided**
 
-- 500 fresh, locked cases, 100 for each tactic, opened once. Their settings, seeds and code are fixed and hashed first.
-- The deciding number is the average gap over all 500, at the 0.10 budget, with proportional tracing.
+- 500 fresh, locked, scored cases, 100 for each tactic, opened once, plus the too-late ones found on the way. Their settings, seeds and code are fixed and hashed first.
+- The deciding number is the average gap over the 500 scored cases, at the 0.10 budget, with proportional tracing.
 - It passes at 15 points or more. The 95% interval comes from resampling whole cases. If it dips below 15, we say the pass is uncertain.
 - If the best rule goes over the budget on the fresh cases, it had an unfair advantage. The gap is still counted, and we say so.
 - First-in-first-out tracing, the weaker mule scores and each tactic are reported beside it. If the conclusion changes, we say so first.
@@ -186,7 +206,7 @@ before any result.
 1. **A bug,** shown by a failing test. It is fixed even if that makes the gap smaller.
 2. **A better source** for a number, named in the plan before the new run. A different guess is not a source.
 
-- Each change is committed with its reason before the next round. That round uses 500 new cases, and the rules are tuned again.
+- Each change is committed with its reason before the next round. That round uses 500 new scored cases, and the rules are tuned again.
 - **Every round is reported,** in one table with the first round first: what changed, why, the bug or source, the gap with its interval, and the run ID.
 - A later pass never replaces an earlier fail. The headline says "passed on round 2, after failing round 1".
 - After two failed rounds we stop, publish both and rethink M3. SPEC says to fix the simulator before any learning, so M3 would need your decision.
@@ -238,8 +258,10 @@ measured after step 3.
 | | Estimate |
 |---|---|
 | One case | 0.1 to 0.6 seconds. SPEC's target of 1,000 cases in 10 minutes means 0.6 |
-| Main runs: about 18,400, with both tracing methods | 30 minutes to 3 hours on one core |
-| Checks after the test: 4 timing guesses halved and doubled, and the weaker mule scores. About 8,500 runs | 15 to 85 minutes |
+| Finding the cases: about 2,200 runs with no player | 4 to 20 minutes on one core |
+| Main runs: about 30,000, with both tracing methods. 12,400 for tuning, the rest on all 1,470 fresh cases | 50 minutes to 5 hours |
+| Thailand's speed, on the same 1,470 cases: about 8,800 runs | 15 to 90 minutes |
+| Checks after the test: 4 timing guesses halved and doubled, and the weaker mule scores. About 25,000 runs, as they also use all 1,470 cases | 40 minutes to 4 hours |
 | Trying every choice on 100 tiny cases | Not estimated yet. Measured in step 4 |
 | Memory | Under 1 GB. Cases run one at a time and only summaries are kept |
 | Disk | Under 200 MB |
@@ -271,10 +293,10 @@ measured after step 3.
    | Wait, then move | 51% | 0% | 41% | 7% | 50 of 100 | 59 of 100 |
 
    - A full case takes about 0.13 seconds, 0.58 at the slowest, with two runs at once. Memory peaked at 52.4 MB.
-   - **Open question for the 500-case test:** in 315 of 500 cases only mules' cuts, scraps or money at shops are left. Section 5 counts a case separately only
-     when *nothing* is left, which almost never happens because of those cuts. This must be decided before any result. Nothing has been changed.
+   - In 315 of 500 cases only mules' cuts, scraps or money at shops are left. Section 5 now says what happens to those.
+   - **Thailand's speed stays as it was,** a check on the same cases. Only about 130 of the 1,470 would still have money to move, most of them "wait, then move", so expect a wide interval.
 4. Rules, mule scores, oracle and scoring. Practice cases only, including the check on the oracle.
-5. Freeze everything and rehearse. **You approve opening the 500 test cases.**
+5. Freeze everything and rehearse. **You approve opening the test cases.**
 6. Open once, report the round, and update SPEC and the README.
 
 **Edge cases tested in M2:** E1 to E14, E16 to E20 and E22. E15 needs a trained model and E21 needs festivals, so they wait for M3.
@@ -282,7 +304,7 @@ measured after step 3.
 **Still needed for the full M2 gate, but not in this plan:** the basic case screen, and 5 conversations with bank staff. The conversations could start now, and
 are the best chance to replace guessed delays with real ones.
 
-## 11. Decisions made, 26 December 2026
+## 11. Decisions made
 
 | Question | Decision |
 |---|---|
@@ -291,7 +313,13 @@ are the best chance to replace guessed delays with real ones.
 | Case screen and web service | A separate plan, after the simulator passes |
 | RBIH raw files | Kept |
 
-The first two differ from SPEC. SPEC is updated in step 6, and until then this plan applies.
+| Which cases are scored, 27 December 2026 | Only those where the criminal still has stolen money to move when the victim complains |
+
+**About the last one.** It was changed *after* seeing how much money is left at the complaint (run `m2-case-speed-20261226T192922Z-55cde8c`), but *before* any rule
+or oracle existed, so before any result. The first version set a case aside only if nothing at all was left, which mules' cuts made almost impossible.
+The 15-point pass mark, the 0.10 harm budget and the Thai check did not change.
+
+The first two and the last differ from SPEC. SPEC is updated in step 6, and until then this plan applies.
 
 ## Sources
 
