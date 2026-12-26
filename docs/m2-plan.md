@@ -272,7 +272,7 @@ measured after step 3.
 
 ## 10. Steps, stopping after each
 
-1. **Tracing.** I write the interface and failing tests. **You write the first version**, and I review it.
+1. **Tracing. Built.** The plan was that Ujani would write the first version. In the end **Claude wrote it**, at Ujani's request, and all 81 tests pass.
 2. World, normal payments and `Observation`, with tests that rules can't see the truth. **Built,** before step 1 because it doesn't need tracing.
    Complaints and holds join `Observation` when they are built. Every number is in `src/muleit/sim/settings.toml`, with its source or marked `ASSUMPTION`.
 3. The five criminals. Measure the real speed and memory. **Built.** Run
