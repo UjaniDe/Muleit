@@ -1,0 +1,68 @@
+"""Loads the simulator's numbers from settings.toml, and refuses any without a source."""
+
+import tomllib
+from dataclasses import dataclass, fields
+from pathlib import Path
+from typing import Any
+
+FILE = Path(__file__).with_name("settings.toml")
+
+Range = tuple[int, int]
+"""Lowest and highest, both possible."""
+Spread = tuple[float, float]
+"""A log-normal curve: many small values, a few large ones. Its centre, then its width."""
+
+
+@dataclass(frozen=True)
+class Settings:
+    accounts: int
+    banks: int
+    shops: int
+    mules: Range
+    new_mule_share: float
+    new_person_share: float
+    new_account_days: int
+    oldest_account_days: int
+    person_opening: Spread
+    new_account_opening: Spread
+    shop_opening: Spread
+    normal_days: int
+    waking_hours: Range
+    person_payments_a_day: float
+    shop_payments_a_day: float
+    person_payment: Spread
+    """Centre is the average here, because that is what the source gives. Elsewhere, the middle."""
+    shop_payment: Spread
+    """Centre is the average."""
+    paid_to_shops_share: float
+    contacts: int
+    salary_chance_a_day: float
+    salary: Spread
+    withdrawals_a_day: float
+    withdrawal: Spread
+    cash_day_limit: int
+    batch_share: float
+    instant_day_limit: int
+    instant_seconds: Range
+    batch_every_minutes: int
+    batch_credit_minutes: int
+
+
+def _read(path: Path) -> dict[str, dict[str, Any]]:
+    entries = tomllib.loads(path.read_text())
+    expected = {field.name for field in fields(Settings)}
+    if wrong := expected ^ entries.keys():
+        raise ValueError(f"Settings missing or not recognised: {sorted(wrong)}")
+    for name, entry in entries.items():
+        if entry.keys() != {"value", "source"} or not entry["source"]:
+            raise ValueError(f"{name} needs exactly a value and a source")
+    return entries
+
+
+def load(path: Path = FILE) -> Settings:
+    values = {name: entry["value"] for name, entry in _read(path).items()}
+    return Settings(**{n: tuple(v) if isinstance(v, list) else v for n, v in values.items()})
+
+
+def sources(path: Path = FILE) -> dict[str, str]:
+    return {name: entry["source"] for name, entry in _read(path).items()}
