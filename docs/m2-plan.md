@@ -255,9 +255,24 @@ measured after step 3.
    Complaints and holds join `Observation` when they are built. Every number is in `src/muleit/sim/settings.toml`, with its source or marked `ASSUMPTION`.
 3. The five criminals. Measure the real speed and memory. **Built.** Run
    [`m2-case-speed-20261226T185948Z-ec6d70e`](../runs/m2-case-speed-20261226T185948Z-ec6d70e.json), 100 cases for each tactic, seeds 20000 to 20099:
-   - A full case takes about 0.10 seconds, 0.21 at the slowest. The whole run peaked at 48.5 MB. Tracing, rules and the oracle will add to this.
-   - **Warning for the gate:** with the guessed timings, 81 to 89% of the money is already out of the system when the victim complains, on average, for the three
-     tuning tactics. For "wait, then move" it is 12%. So in many cases there may be little left for any player to save. No number was changed because of this.
+   - This first run used guessed timings. 81 to 89% of the money was already out at the complaint for the three tuning tactics.
+   - Both timings were then replaced by published figures ([decision 0006](decisions/0006-timing-sources.md)) and measured again, on the same seeds: main run
+     [`m2-case-speed-20261226T192922Z-55cde8c`](../runs/m2-case-speed-20261226T192922Z-55cde8c.json), Thailand's speed
+     [`m2-case-speed-thai-check-20261226T192922Z-55cde8c`](../runs/m2-case-speed-thai-check-20261226T192922Z-55cde8c.json).
+
+   Where the money is when the victim first complains, on average:
+
+   | Tactic | Out of the system | At innocent shops | Criminal still has to move it | Left with mules as their cut | Cases with nothing left to move | The same, at Thailand's speed |
+   |---|---|---|---|---|---|---|
+   | Fan-out | 75% | 0% | 16% | 9% | 64 of 100 | 95 of 100 |
+   | Chain | 67% | 0% | 21% | 12% | 78 of 100 | 98 of 100 |
+   | Many small amounts | 76% | 0% | 14% | 9% | 69 of 100 | 95 of 100 |
+   | Mix with a shop | 0% | 77% | 16% | 7% | 54 of 100 | 94 of 100 |
+   | Wait, then move | 51% | 0% | 41% | 7% | 50 of 100 | 59 of 100 |
+
+   - A full case takes about 0.13 seconds, 0.58 at the slowest, with two runs at once. Memory peaked at 52.4 MB.
+   - **Open question for the 500-case test:** in 315 of 500 cases only mules' cuts, scraps or money at shops are left. Section 5 counts a case separately only
+     when *nothing* is left, which almost never happens because of those cuts. This must be decided before any result. Nothing has been changed.
 4. Rules, mule scores, oracle and scoring. Practice cases only, including the check on the oracle.
 5. Freeze everything and rehearse. **You approve opening the 500 test cases.**
 6. Open once, report the round, and update SPEC and the README.
