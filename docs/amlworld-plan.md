@@ -1,6 +1,6 @@
 # Plan: the graph model on AMLworld
 
-Status: step 6 is done, and the plan in section 9 waits for approval. The test days are locked
+Status: approved to open the test days
 
 Approved on 24 December 2026: the M1 gate wording and step 1. Later steps need approval one at a time.
 The rules below were committed in `a51edf8`, before anything was downloaded. Since then the results
