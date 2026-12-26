@@ -93,6 +93,10 @@ class Criminal(Actor):
         """Stolen money has reached `account`. Plan what happens to it, using `plan`."""
         raise NotImplementedError
 
+    def still_to_move(self) -> int:
+        """Money it has plans for but hasn't sent yet. For measuring; no rule ever sees this."""
+        return sum(job.amount for name, job in self._jobs.items() if name.startswith("wake-"))
+
     # What happens to the criminal's accounts
 
     def arrived(self, payment: Payment, now: int, own: Own) -> list[Event]:

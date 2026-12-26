@@ -1,4 +1,4 @@
-"""How long full cases take, how much memory they use, and one example of each tactic.
+"""How long full cases take, how much money is left, and one example of each tactic.
 
     uv run python -m muleit.eval.case_speed --cases 100 --first-seed 20000 --story-seed 20000 \
         --out runs/
@@ -28,6 +28,33 @@ from muleit.sim.scam import Complaint
 from muleit.sim.settings import Settings
 from muleit.sim.world import Kind
 
+MOMENTS = {"at_complaint": 0, "30_minutes_later": 30, "6_hours_later": 360}
+"""Minutes after the complaint. The last two are the fastest and slowest bank in docs/m2-plan.md."""
+
+
+def where_the_money_is(case: Case) -> dict[str, float]:
+    """The stolen money at this moment, as shares of what the victim lost. They add up to 1."""
+    now = case.simulation.now
+    done = {event.event_id for event in case.simulation.done}
+    shops = {account.name for account in case.world.accounts if account.kind is Kind.SHOP}
+    made = [event for event in case.criminal.attempted if event.event_id in done]
+    out = sum(event.amount for event in made if isinstance(event, Withdraw))
+    transfers = [event for event in made if isinstance(event, Payment)]
+    at_shops = sum(event.amount for event in transfers if event.dest in shops)
+    on_the_way = sum(
+        payment.amount
+        for payment in [case.victim.payment, *transfers]
+        if payment.arrives > now and payment.dest not in shops
+    )
+    still_to_move = case.criminal.still_to_move() + on_the_way
+    total = case.victim.amount
+    return {
+        "out": out / total,
+        "at_shops": at_shops / total,
+        "still_to_move": still_to_move / total,
+        "kept_by_mules": (total - out - at_shops - still_to_move) / total,
+    }
+
 
 def play(seed: int, tactic: Tactic, settings: Settings) -> Case:
     case = create_case(np.random.default_rng(seed), tactic, settings)
@@ -35,48 +62,39 @@ def play(seed: int, tactic: Tactic, settings: Settings) -> Case:
     return case
 
 
-def describe(case: Case) -> dict[str, float]:
-    """What happened to the money. Shares are of the amount the victim lost."""
-    done = {event.event_id for event in case.simulation.done}
-    shops = {account.name for account in case.world.accounts if account.kind is Kind.SHOP}
-    made = [event for event in case.criminal.attempted if event.event_id in done]
-    out = [event for event in made if isinstance(event, Withdraw)]
-    spent = [event for event in made if isinstance(event, Payment) and event.dest in shops]
-    early = [event for event in out if event.time <= case.first_complaint]
-    amount = case.victim.amount
-    return {
-        "criminal_payments": len(made),
-        "out_before_complaint": sum(event.amount for event in early) / amount,
-        "out_by_the_end": sum(event.amount for event in out) / amount,
-        "at_shops_by_the_end": sum(event.amount for event in spent) / amount,
-    }
-
-
-def measure(cases: int, first_seed: int, settings: Settings) -> dict[str, dict[str, float]]:
+def measure(cases: int, first_seed: int, settings: Settings) -> dict[str, dict]:
     results = {}
     for tactic in Tactic:
-        seconds, events, amounts, described = [], [], [], []
+        seconds, events, amounts = [], [], []
+        places: dict[str, list[dict[str, float]]] = {moment: [] for moment in MOMENTS}
         for seed in range(first_seed, first_seed + cases):
             clock = time.perf_counter()
-            case = play(seed, tactic, settings)
+            case = create_case(np.random.default_rng(seed), tactic, settings)
+            for moment, minutes in MOMENTS.items():
+                case.simulation.run_until(case.first_complaint + minutes * MINUTE)
+                places[moment].append(where_the_money_is(case))
+            case.simulation.run_until(case.end)
             observe(case.simulation, case.end, settings)
             seconds.append(time.perf_counter() - clock)
             events.append(len(case.simulation.done))
             amounts.append(case.victim.amount / 100)
-            described.append(describe(case))
         results[tactic.value] = {
             "cases": cases,
             "seconds_middle": round(median(seconds), 4),
             "seconds_slowest": round(max(seconds), 4),
             "events_middle": median(events),
             "scam_rupees_middle": round(median(amounts), 2),
-            "criminal_payments_middle": median(d["criminal_payments"] for d in described),
-            "criminal_payments_most": max(d["criminal_payments"] for d in described),
-        } | {
-            f"{name}_average": round(mean(d[name] for d in described), 3)
-            for name in ("out_before_complaint", "out_by_the_end", "at_shops_by_the_end")
+            "money": {moment: _summary(found) for moment, found in places.items()},
         }
     return results
+
+
+def _summary(places: list[dict[str, float]]) -> dict[str, float]:
+    return {
+        **{f"{name}_average": round(mean(p[name] for p in places), 3) for name in places[0]},
+        "cases_with_nothing_still_to_move": sum(p["still_to_move"] == 0 for p in places),
+        "cases_with_under_10_percent_in_the_system": sum(1 - p["out"] < 0.1 for p in places),
+    }
 
 
 def story(case: Case) -> list[dict]:
@@ -113,11 +131,16 @@ def main() -> int:
     parser.add_argument("--cases", type=int, default=100, help="for each tactic")
     parser.add_argument("--first-seed", type=int, required=True)
     parser.add_argument("--story-seed", type=int, required=True)
+    parser.add_argument(
+        "--thai-speed", action="store_true", help="the separate check, not the main result"
+    )
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
 
-    run = start_run("m2-case-speed")
+    run = start_run("m2-case-speed-thai-check" if args.thai_speed else "m2-case-speed")
     settings = sim_settings.load()
+    if args.thai_speed:
+        settings = sim_settings.with_thai_speed(settings)
     clock = time.perf_counter()
     result = measure(args.cases, args.first_seed, settings)
     seconds = round(time.perf_counter() - clock, 1)
@@ -130,6 +153,7 @@ def main() -> int:
         | {
             "data_source": "invented world; no real customers",
             "settings_sha256": hashlib.sha256(sim_settings.FILE.read_bytes()).hexdigest(),
+            "mule_delay_minutes": settings.mule_delay_minutes,
             "first_seed": args.first_seed,
             "story_seed": args.story_seed,
             "seconds": seconds,
