@@ -1,0 +1,199 @@
+"""The scripted criminals. Each moves one victim's money through invented mule accounts.
+
+A criminal knows its own mules and sees their balances. It is never told about a hold. If a payment
+fails, it tries the same money once more, to another mule. If that fails too, it gives the account
+up and carries on with the rest.
+"""
+
+from dataclasses import dataclass, replace
+from enum import Enum
+
+import numpy as np
+
+from muleit.sim.actors import Actor, Own, Wake
+from muleit.sim.events import Event, Withdraw
+from muleit.sim.payments import (
+    MINUTE,
+    NOTE,
+    SECOND,
+    Outside,
+    Payment,
+    arrival_time,
+    choose_channel,
+    new_id,
+)
+from muleit.sim.settings import Settings
+
+
+class Tactic(Enum):
+    FAN_OUT = "fan-out"
+    CHAIN = "chain"
+
+
+@dataclass(frozen=True)
+class Job:
+    """One planned payment."""
+
+    account: str
+    amount: int
+    step: int
+    """How many mules the money has passed through before this one."""
+    leaves: bool
+    """Whether it goes out of the system, or on to another mule."""
+    failed_dest: str | None = None
+    failed: bool = False
+
+
+class Criminal(Actor):
+    """What all tactics share. A tactic decides only what to do when money arrives."""
+
+    def __init__(
+        self,
+        mules: list[str],
+        victim: str,
+        first_mule: str,
+        amount: int,
+        rng: np.random.Generator,
+        settings: Settings,
+    ) -> None:
+        super().__init__("criminal", frozenset(mules))
+        self.attempted: list[Event] = []
+        """Everything it tried, for tests and scoring. No rule ever sees this."""
+        self._expected = victim, first_mule, amount
+        self._rng = rng
+        self._settings = settings
+        others = [mule for mule in mules if mule != first_mule]
+        self._unused = [others[n] for n in rng.permutation(len(others))]
+        self._used = [first_mule]
+        self._given_up: set[str] = set()
+        self._jobs: dict[str, Job] = {}
+
+    def receive(self, account: str, amount: int, step: int, now: int) -> list[Event]:
+        """Stolen money has reached `account`. Plan what happens to it, using `plan`."""
+        raise NotImplementedError
+
+    # What happens to the criminal's accounts
+
+    def arrived(self, payment: Payment, now: int, own: Own) -> list[Event]:
+        if (payment.source, payment.dest, payment.amount) == self._expected:
+            self._expected = None  # only once: the victim may know this account
+            step = 0
+        elif payment.event_id in self._jobs:
+            step = self._jobs[payment.event_id].step + 1
+        else:
+            return []  # the mule's own money
+        kept = round(payment.amount * self._rng.uniform(*self._settings.mule_cut))
+        return self.receive(payment.dest, payment.amount - kept, step, now)
+
+    def woke(self, wake: Wake, now: int, own: Own) -> list[Event]:
+        job = self._jobs.pop(wake.event_id)
+        account = own[job.account]
+        # The mule may have spent some of it since.
+        amount = min(job.amount, account.balance)
+        if job.account in self._given_up or amount < 1:
+            return []
+        job = replace(job, amount=amount)
+        # One microsecond later, because nothing can be added to the past.
+        if job.leaves:
+            event = self._take_out(job, now + 1, account.instant_left, account.cash_left)
+        else:
+            event = self._pass_on(job, now + 1, account.instant_left)
+        self._jobs[event.event_id] = job
+        self.attempted.append(event)
+        return [event]
+
+    def refused(self, event: Event, now: int, own: Own) -> list[Event]:
+        if event.event_id not in self._jobs:
+            return []  # the mule's own payment
+        job = self._jobs.pop(event.event_id)
+        if job.failed:
+            self._given_up.add(job.account)
+            return []
+        dest = event.dest if isinstance(event, Payment) else None
+        retry = replace(job, leaves=False, failed=True, failed_dest=dest)
+        return [self.plan(retry, now + self.draw_delay())]
+
+    # Tools for the tactics
+
+    def plan(self, job: Job, time: int) -> Wake:
+        wake = Wake(time, f"wake-{new_id(self._rng)}", self.name)
+        self._jobs[wake.event_id] = job
+        return wake
+
+    def draw_delay(self) -> int:
+        middle, width = self._settings.mule_delay_minutes
+        return max(1, round(middle * MINUTE * self._rng.lognormal(0, width)))
+
+    def leave(self, account: str, amount: int, step: int, now: int) -> list[Event]:
+        return [self.plan(Job(account, amount, step, leaves=True), now + self.draw_delay())]
+
+    def send_all(self, account: str, amounts: list[int], step: int, start: int) -> list[Event]:
+        """One payment to a mule for each amount, a few seconds apart."""
+        low, high = self._settings.seconds_between
+        gaps = self._rng.integers(low * SECOND, high * SECOND + 1, size=len(amounts))
+        return [
+            self.plan(Job(account, amount, step, leaves=False), start + int(gap))
+            for amount, gap in zip(amounts, np.cumsum(gaps), strict=True)
+        ]
+
+    def split_unevenly(self, amount: int, pieces: int) -> list[int]:
+        """Exact to the paisa. Fewer pieces if there isn't enough money for them all."""
+        weights = self._rng.uniform(0.5, 1.5, size=pieces)
+        ends = [round(amount * share) for share in np.cumsum(weights) / weights.sum()]
+        ends[-1] = amount
+        sizes = [end - start for start, end in zip([0, *ends], ends, strict=False)]
+        return [size for size in sizes if size > 0]
+
+    def _pass_on(self, job: Job, time: int, instant_left: int) -> Payment:
+        dest = self._next_mule(job.account, job.failed_dest)
+        channel = choose_channel(self._rng, job.amount, instant_left, self._settings)
+        arrives = arrival_time(self._rng, channel, time, self._settings)
+        name = new_id(self._rng)
+        return Payment(time, name, name, job.account, dest, job.amount, channel, arrives)
+
+    def _take_out(self, job: Job, time: int, instant_left: int, cash_left: int) -> Withdraw:
+        name, cash = new_id(self._rng), job.amount // NOTE * NOTE
+        by_cash = self._rng.random() < self._settings.cash_out_share
+        # Too much for one day at the machine leaves by transfer instead of waiting.
+        if by_cash and 0 < cash <= cash_left:
+            return Withdraw(time, name, job.account, cash)
+        channel = choose_channel(self._rng, job.amount, instant_left, self._settings)
+        return Outside(time, name, job.account, job.amount, channel)
+
+    def _next_mule(self, source: str, failed_dest: str | None) -> str:
+        """An unused mule if there is one, otherwise any that still seems to work."""
+        if self._unused:
+            self._used.append(self._unused.pop())
+            return self._used[-1]
+        working = [m for m in self._used if m not in self._given_up | {source, failed_dest}]
+        choices = working or [m for m in self._used if m != source]
+        return choices[self._rng.integers(len(choices))]
+
+
+class FanOut(Criminal):
+    """Splits the money across many mules at once. Each then takes its part out."""
+
+    def receive(self, account: str, amount: int, step: int, now: int) -> list[Event]:
+        if step > 0:
+            return self.leave(account, amount, step, now)
+        low, high = self._settings.fan_out
+        pieces = min(int(self._rng.integers(low, high + 1)), len(self._unused))
+        amounts = self.split_unevenly(amount, pieces)
+        return self.send_all(account, amounts, step, now + self.draw_delay())
+
+
+class Chain(Criminal):
+    """Passes the money from mule to mule. The last one takes it out."""
+
+    def __init__(self, *args) -> None:
+        super().__init__(*args)
+        low, high = self._settings.layers
+        self._layers = int(self._rng.integers(low, high + 1))
+
+    def receive(self, account: str, amount: int, step: int, now: int) -> list[Event]:
+        if step + 1 >= self._layers:
+            return self.leave(account, amount, step, now)
+        return [self.plan(Job(account, amount, step, leaves=False), now + self.draw_delay())]
+
+
+CRIMINALS = {Tactic.FAN_OUT: FanOut, Tactic.CHAIN: Chain}

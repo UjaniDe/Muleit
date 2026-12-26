@@ -4,6 +4,7 @@ from dataclasses import dataclass, replace
 
 import numpy as np
 
+from muleit.sim.criminals import CRIMINALS, Criminal, Tactic
 from muleit.sim.events import Event
 from muleit.sim.payments import DAY, HOUR, draw_time, normal_events, payer_of
 from muleit.sim.scam import MistakenCustomer, Victim
@@ -18,19 +19,21 @@ class Case:
 
     world: World
     simulation: Simulation
+    tactic: Tactic
     victim: Victim
+    criminal: Criminal
     first_complaint: int
     """When the victim first complains."""
     end: int
 
 
-def create_case(rng: np.random.Generator, settings: Settings) -> Case:
+def create_case(rng: np.random.Generator, tactic: Tactic, settings: Settings) -> Case:
     """Everything is ready but nothing has run. Use `case.simulation.run_until`.
 
     Each part gets its own random stream. The order here must not change, or old seeds would give
     different cases.
     """
-    world_rng, normal_rng, choice_rng, victim_rng, mistaken_rng = rng.spawn(5)
+    world_rng, normal_rng, choice_rng, victim_rng, mistaken_rng, criminal_rng = rng.spawn(6)
     world = create_world(world_rng, settings)
     names = [account.name for account in world.accounts]
     people = [account.name for account in world.accounts if account.kind is Kind.PERSON]
@@ -51,10 +54,12 @@ def create_case(rng: np.random.Generator, settings: Settings) -> Case:
         simulation.schedule(event)
     simulation.add_actor(victim)
     simulation.schedule(victim.start())
+    criminal = CRIMINALS[tactic](mules, payer, first_mule, victim.amount, criminal_rng, settings)
+    simulation.add_actor(criminal)
     if mistaken_rng.random() < settings.false_complaint_chance:
         start = int(mistaken_rng.integers(scam_time))
         simulation.add_actor(MistakenCustomer(mistaken, start, mistaken_rng, settings))
-    return Case(world, simulation, victim, first_complaint, end)
+    return Case(world, simulation, tactic, victim, criminal, first_complaint, end)
 
 
 def _give_savings(world: World, victim: Victim, normal: list[Event]) -> World:

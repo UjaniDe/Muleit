@@ -164,3 +164,27 @@ source = "ASSUMPTION"
 [false_complaint_chance]
 value = 0.1
 source = "ASSUMPTION: cases where someone else also disputes a payment that was not a scam"
+
+[mule_delay_minutes]
+value = [10.0, 1.0]
+source = "ASSUMPTION: docs/m2-plan.md section 7. Sources say 'rapidly', with no figure"
+
+[seconds_between]
+value = [20, 120]
+source = "ASSUMPTION: time between payments when a criminal sends several"
+
+[mule_cut]
+value = [0.01, 0.05]
+source = "ASSUMPTION: the share of what arrives that each mule keeps"
+
+[fan_out]
+value = [3, 20]
+source = "ASSUMPTION: how many mules get a part. Real cases were far bigger, such as 76 accounts, then 493: https://sumsub.com/media/news/india-trading-scam-probe-identifies-mule-accounts/"
+
+[layers]
+value = [2, 5]
+source = "ASSUMPTION: docs/m2-plan.md section 7. One real case had 13: https://www.theweek.in/theweek/current/2026/08/14/the-mule-network-how-cybercriminals-exploit-bank-accounts-for-money-laundering.html"
+
+[cash_out_share]
+value = 0.5
+source = "ASSUMPTION: the rest leaves by transfer, for example to a crypto exchange"

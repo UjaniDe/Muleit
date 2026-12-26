@@ -7,6 +7,7 @@ import pytest
 
 from muleit.sim import settings
 from muleit.sim.case import Case, create_case
+from muleit.sim.criminals import Tactic
 from muleit.sim.events import Deposit, SettleTransfer, StartTransfer
 from muleit.sim.observation import observe
 from muleit.sim.payments import DAY, HOUR, Payment
@@ -20,7 +21,7 @@ HONEST = replace(
 
 
 def play(seed: int, chosen: settings.Settings = HONEST) -> Case:
-    case = create_case(np.random.default_rng(seed), chosen)
+    case = create_case(np.random.default_rng(seed), Tactic.FAN_OUT, chosen)
     case.simulation.run_until(case.end)
     return case
 
@@ -144,7 +145,8 @@ def test_the_scam_does_not_change_what_anyone_else_tries_to_do() -> None:
 
     def tried_by_others(case: Case):
         events = [*case.simulation.done, *case.simulation.refused]
-        skip = {scam_payment(case).event_id, *(c.event_id for c in complaints(case))}
+        criminal = [event.event_id for event in case.criminal.attempted]
+        skip = {scam_payment(case).event_id, *(c.event_id for c in complaints(case)), *criminal}
         return {
             e.event_id: e
             for e in events

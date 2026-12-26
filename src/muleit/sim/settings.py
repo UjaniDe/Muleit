@@ -58,6 +58,12 @@ class Settings:
     repeat_complaint_chance: float
     repeat_after_hours: Range
     false_complaint_chance: float
+    mule_delay_minutes: Spread
+    seconds_between: Range
+    mule_cut: tuple[float, float]
+    fan_out: Range
+    layers: Range
+    cash_out_share: float
 
 
 def _read(path: Path) -> dict[str, dict[str, Any]]:
