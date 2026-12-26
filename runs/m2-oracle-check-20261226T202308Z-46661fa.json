@@ -1,0 +1,929 @@
+{
+  "run_id": "m2-oracle-check-20261226T202308Z-46661fa",
+  "commit": "46661fa72b5f400c03ab8b7f9af72acc4c0f1514",
+  "uncommitted_changes": false,
+  "python": "3.12.4",
+  "data_source": "invented world; no real customers",
+  "cases": "practice only; no test case was made or run",
+  "settings_sha256": "93e1094c67856981ec10f02c1ea39ff5e59fa6c9ffeca9375faecbe80367fe39",
+  "workers": 5,
+  "cores": 8,
+  "total_seconds": 249.4,
+  "result": {
+    "cases": 100,
+    "seeds_tried": 350,
+    "oracle": 0.8457226551341654,
+    "best": 0.8630791970048226,
+    "best_from_mules": 0.8548316430988533,
+    "gap": 0.017356541870657178,
+    "gap_interval": [
+      0.0077087646528660085,
+      0.029303834808793106
+    ],
+    "largest_gap": 0.3731302496478497,
+    "passes": true,
+    "choices_tried": 94776,
+    "each_case": [
+      {
+        "seed": 40000,
+        "tactic": "fan-out",
+        "left_paise": 3503487,
+        "oracle": 1.0,
+        "best": 1.0,
+        "best_from_mules": 0.9983650574413434,
+        "tried": 452
+      },
+      {
+        "seed": 40004,
+        "tactic": "fan-out",
+        "left_paise": 424469,
+        "oracle": 0.9436260362947588,
+        "best": 0.9537021549276862,
+        "best_from_mules": 0.9537021549276862,
+        "tried": 760
+      },
+      {
+        "seed": 40006,
+        "tactic": "fan-out",
+        "left_paise": 103630,
+        "oracle": 0.993351346135289,
+        "best": 0.993351346135289,
+        "best_from_mules": 0.993351346135289,
+        "tried": 2193
+      },
+      {
+        "seed": 40010,
+        "tactic": "fan-out",
+        "left_paise": 292240,
+        "oracle": 0.6586230495483164,
+        "best": 0.6586230495483164,
+        "best_from_mules": 0.6586230495483164,
+        "tried": 3122
+      },
+      {
+        "seed": 40011,
+        "tactic": "fan-out",
+        "left_paise": 950125,
+        "oracle": 0.9519694777003026,
+        "best": 1.0,
+        "best_from_mules": 0.9252593079857914,
+        "tried": 2789
+      },
+      {
+        "seed": 40016,
+        "tactic": "fan-out",
+        "left_paise": 214809,
+        "oracle": 1.0,
+        "best": 1.0,
+        "best_from_mules": 1.0,
+        "tried": 482
+      },
+      {
+        "seed": 40018,
+        "tactic": "fan-out",
+        "left_paise": 291579,
+        "oracle": 1.0,
+        "best": 1.0,
+        "best_from_mules": 1.0,
+        "tried": 777
+      },
+      {
+        "seed": 40020,
+        "tactic": "fan-out",
+        "left_paise": 2320585,
+        "oracle": 0.11870498171797197,
+        "best": 0.1195547674401067,
+        "best_from_mules": 0.11870498171797197,
+        "tried": 112
+      },
+      {
+        "seed": 40021,
+        "tactic": "fan-out",
+        "left_paise": 265453,
+        "oracle": 0.9924355723988804,
+        "best": 0.9924355723988804,
+        "best_from_mules": 0.9924355723988804,
+        "tried": 374
+      },
+      {
+        "seed": 40023,
+        "tactic": "fan-out",
+        "left_paise": 4884834,
+        "oracle": 0.7139286616495054,
+        "best": 0.7139286616495054,
+        "best_from_mules": 0.7139286616495054,
+        "tried": 944
+      },
+      {
+        "seed": 40024,
+        "tactic": "fan-out",
+        "left_paise": 30090843,
+        "oracle": 0.4145271038102854,
+        "best": 0.4720414114021332,
+        "best_from_mules": 0.4720414114021332,
+        "tried": 581
+      },
+      {
+        "seed": 40029,
+        "tactic": "fan-out",
+        "left_paise": 7459974,
+        "oracle": 1.0,
+        "best": 1.0,
+        "best_from_mules": 1.0,
+        "tried": 143
+      },
+      {
+        "seed": 40033,
+        "tactic": "fan-out",
+        "left_paise": 402527,
+        "oracle": 0.35749900006707624,
+        "best": 0.7306292497149259,
+        "best_from_mules": 0.5380384421417693,
+        "tried": 565
+      },
+      {
+        "seed": 40035,
+        "tactic": "fan-out",
+        "left_paise": 139862,
+        "oracle": 0.8310834965894953,
+        "best": 0.8310834965894953,
+        "best_from_mules": 0.8310834965894953,
+        "tried": 873
+      },
+      {
+        "seed": 40036,
+        "tactic": "fan-out",
+        "left_paise": 43469872,
+        "oracle": 0.18176041558162398,
+        "best": 0.39358422771523227,
+        "best_from_mules": 0.39358422771523227,
+        "tried": 3063
+      },
+      {
+        "seed": 40037,
+        "tactic": "fan-out",
+        "left_paise": 89789,
+        "oracle": 0.942654445422045,
+        "best": 0.9570660103130673,
+        "best_from_mules": 0.9570660103130673,
+        "tried": 1236
+      },
+      {
+        "seed": 40040,
+        "tactic": "fan-out",
+        "left_paise": 29602,
+        "oracle": 0.9875346260387812,
+        "best": 0.9887507600837782,
+        "best_from_mules": 0.9875346260387812,
+        "tried": 1388
+      },
+      {
+        "seed": 40046,
+        "tactic": "fan-out",
+        "left_paise": 36269764,
+        "oracle": 0.23467213627306757,
+        "best": 0.23467213627306757,
+        "best_from_mules": 0.23467213627306757,
+        "tried": 359
+      },
+      {
+        "seed": 40051,
+        "tactic": "fan-out",
+        "left_paise": 545441,
+        "oracle": 0.8080819007005341,
+        "best": 0.8080819007005341,
+        "best_from_mules": 0.8080819007005341,
+        "tried": 693
+      },
+      {
+        "seed": 40052,
+        "tactic": "fan-out",
+        "left_paise": 56805,
+        "oracle": 0.6535692280609101,
+        "best": 0.6535692280609101,
+        "best_from_mules": 0.6535692280609101,
+        "tried": 610
+      },
+      {
+        "seed": 40054,
+        "tactic": "fan-out",
+        "left_paise": 552755765,
+        "oracle": 1.0,
+        "best": 1.0,
+        "best_from_mules": 1.0,
+        "tried": 3234
+      },
+      {
+        "seed": 40062,
+        "tactic": "fan-out",
+        "left_paise": 3016972,
+        "oracle": 0.7187398490937271,
+        "best": 0.7187398490937271,
+        "best_from_mules": 0.7187398490937271,
+        "tried": 1706
+      },
+      {
+        "seed": 40064,
+        "tactic": "fan-out",
+        "left_paise": 15770824,
+        "oracle": 0.9532947041955449,
+        "best": 0.9532947041955449,
+        "best_from_mules": 0.9532947041955449,
+        "tried": 1531
+      },
+      {
+        "seed": 40071,
+        "tactic": "fan-out",
+        "left_paise": 4645295,
+        "oracle": 1.0,
+        "best": 1.0,
+        "best_from_mules": 1.0,
+        "tried": 76
+      },
+      {
+        "seed": 40076,
+        "tactic": "fan-out",
+        "left_paise": 1848991,
+        "oracle": 1.0,
+        "best": 1.0,
+        "best_from_mules": 1.0,
+        "tried": 1545
+      },
+      {
+        "seed": 40077,
+        "tactic": "fan-out",
+        "left_paise": 38341,
+        "oracle": 0.7629952270415482,
+        "best": 0.7629952270415482,
+        "best_from_mules": 0.7629952270415482,
+        "tried": 1615
+      },
+      {
+        "seed": 40078,
+        "tactic": "fan-out",
+        "left_paise": 341192,
+        "oracle": 1.0,
+        "best": 1.0,
+        "best_from_mules": 1.0,
+        "tried": 96
+      },
+      {
+        "seed": 40084,
+        "tactic": "fan-out",
+        "left_paise": 194197,
+        "oracle": 0.9831871759089996,
+        "best": 0.9831871759089996,
+        "best_from_mules": 0.9831871759089996,
+        "tried": 1278
+      },
+      {
+        "seed": 40085,
+        "tactic": "fan-out",
+        "left_paise": 344198457,
+        "oracle": 0.5206094924475504,
+        "best": 0.5206094924475504,
+        "best_from_mules": 0.5206094924475504,
+        "tried": 1173
+      },
+      {
+        "seed": 40094,
+        "tactic": "fan-out",
+        "left_paise": 196679,
+        "oracle": 0.988102441033359,
+        "best": 0.988102441033359,
+        "best_from_mules": 0.988102441033359,
+        "tried": 234
+      },
+      {
+        "seed": 40096,
+        "tactic": "fan-out",
+        "left_paise": 628303,
+        "oracle": 0.6367182712799397,
+        "best": 0.6367182712799397,
+        "best_from_mules": 0.6367182712799397,
+        "tried": 2680
+      },
+      {
+        "seed": 40097,
+        "tactic": "fan-out",
+        "left_paise": 3105875,
+        "oracle": 0.5267031029903007,
+        "best": 0.5634917696301365,
+        "best_from_mules": 0.5634917696301365,
+        "tried": 543
+      },
+      {
+        "seed": 40104,
+        "tactic": "fan-out",
+        "left_paise": 20503911,
+        "oracle": 0.9976668353661894,
+        "best": 0.9976668353661894,
+        "best_from_mules": 0.9976668353661894,
+        "tried": 220
+      },
+      {
+        "seed": 40107,
+        "tactic": "fan-out",
+        "left_paise": 1190512,
+        "oracle": 0.654720825997554,
+        "best": 0.654720825997554,
+        "best_from_mules": 0.654720825997554,
+        "tried": 950
+      },
+      {
+        "seed": 42001,
+        "tactic": "chain",
+        "left_paise": 3256,
+        "oracle": 1.0,
+        "best": 1.0,
+        "best_from_mules": 1.0,
+        "tried": 231
+      },
+      {
+        "seed": 42005,
+        "tactic": "chain",
+        "left_paise": 276145,
+        "oracle": 1.0,
+        "best": 1.0,
+        "best_from_mules": 1.0,
+        "tried": 751
+      },
+      {
+        "seed": 42006,
+        "tactic": "chain",
+        "left_paise": 1567090,
+        "oracle": 1.0,
+        "best": 1.0,
+        "best_from_mules": 1.0,
+        "tried": 965
+      },
+      {
+        "seed": 42007,
+        "tactic": "chain",
+        "left_paise": 34980148,
+        "oracle": 1.0,
+        "best": 1.0,
+        "best_from_mules": 1.0,
+        "tried": 785
+      },
+      {
+        "seed": 42016,
+        "tactic": "chain",
+        "left_paise": 137357,
+        "oracle": 0.9106852945244873,
+        "best": 0.9106852945244873,
+        "best_from_mules": 0.9106852945244873,
+        "tried": 133
+      },
+      {
+        "seed": 42026,
+        "tactic": "chain",
+        "left_paise": 212694,
+        "oracle": 0.8941154898586702,
+        "best": 0.8941154898586702,
+        "best_from_mules": 0.8941154898586702,
+        "tried": 616
+      },
+      {
+        "seed": 42030,
+        "tactic": "chain",
+        "left_paise": 753013,
+        "oracle": 0.7263340739137306,
+        "best": 0.7401731444211455,
+        "best_from_mules": 0.7401731444211455,
+        "tried": 855
+      },
+      {
+        "seed": 42034,
+        "tactic": "chain",
+        "left_paise": 5834461,
+        "oracle": 0.9998529427139885,
+        "best": 1.0,
+        "best_from_mules": 0.9989879099371819,
+        "tried": 2240
+      },
+      {
+        "seed": 42038,
+        "tactic": "chain",
+        "left_paise": 176975,
+        "oracle": 0.9803531572255968,
+        "best": 0.9803531572255968,
+        "best_from_mules": 0.9803531572255968,
+        "tried": 282
+      },
+      {
+        "seed": 42041,
+        "tactic": "chain",
+        "left_paise": 1715397,
+        "oracle": 0.9429589768432614,
+        "best": 0.9429589768432614,
+        "best_from_mules": 0.9429589768432614,
+        "tried": 766
+      },
+      {
+        "seed": 42044,
+        "tactic": "chain",
+        "left_paise": 22609,
+        "oracle": 0.9459064974125349,
+        "best": 0.9635543367685435,
+        "best_from_mules": 0.9459064974125349,
+        "tried": 676
+      },
+      {
+        "seed": 42045,
+        "tactic": "chain",
+        "left_paise": 195288,
+        "oracle": 0.92541272377207,
+        "best": 1.0,
+        "best_from_mules": 0.8920824628241366,
+        "tried": 238
+      },
+      {
+        "seed": 42049,
+        "tactic": "chain",
+        "left_paise": 431085,
+        "oracle": 1.0,
+        "best": 1.0,
+        "best_from_mules": 1.0,
+        "tried": 2017
+      },
+      {
+        "seed": 42062,
+        "tactic": "chain",
+        "left_paise": 600390,
+        "oracle": 0.8600626259597928,
+        "best": 0.8600626259597928,
+        "best_from_mules": 0.8600626259597928,
+        "tried": 831
+      },
+      {
+        "seed": 42067,
+        "tactic": "chain",
+        "left_paise": 3646261,
+        "oracle": 0.8737690472514172,
+        "best": 0.873997500453204,
+        "best_from_mules": 0.873997500453204,
+        "tried": 853
+      },
+      {
+        "seed": 42068,
+        "tactic": "chain",
+        "left_paise": 6813082,
+        "oracle": 1.0,
+        "best": 1.0,
+        "best_from_mules": 1.0,
+        "tried": 325
+      },
+      {
+        "seed": 42074,
+        "tactic": "chain",
+        "left_paise": 11127082,
+        "oracle": 1.0,
+        "best": 1.0,
+        "best_from_mules": 1.0,
+        "tried": 822
+      },
+      {
+        "seed": 42075,
+        "tactic": "chain",
+        "left_paise": 239917,
+        "oracle": 0.9934435658998737,
+        "best": 0.9934435658998737,
+        "best_from_mules": 0.9934435658998737,
+        "tried": 502
+      },
+      {
+        "seed": 42078,
+        "tactic": "chain",
+        "left_paise": 66537,
+        "oracle": 0.8438011933210093,
+        "best": 0.8526834693478816,
+        "best_from_mules": 0.8438162225528654,
+        "tried": 1071
+      },
+      {
+        "seed": 42079,
+        "tactic": "chain",
+        "left_paise": 858358,
+        "oracle": 0.7782615179214267,
+        "best": 0.9631995041695889,
+        "best_from_mules": 0.9631995041695889,
+        "tried": 437
+      },
+      {
+        "seed": 42081,
+        "tactic": "chain",
+        "left_paise": 1728060,
+        "oracle": 0.8997673691885698,
+        "best": 0.9628253648600165,
+        "best_from_mules": 0.9628253648600165,
+        "tried": 1987
+      },
+      {
+        "seed": 42082,
+        "tactic": "chain",
+        "left_paise": 2838362,
+        "oracle": 1.0,
+        "best": 1.0,
+        "best_from_mules": 1.0,
+        "tried": 1876
+      },
+      {
+        "seed": 42083,
+        "tactic": "chain",
+        "left_paise": 8694384,
+        "oracle": 1.0,
+        "best": 1.0,
+        "best_from_mules": 1.0,
+        "tried": 1353
+      },
+      {
+        "seed": 42087,
+        "tactic": "chain",
+        "left_paise": 4104795,
+        "oracle": 0.9789102744473231,
+        "best": 0.9789102744473231,
+        "best_from_mules": 0.9789102744473231,
+        "tried": 580
+      },
+      {
+        "seed": 42090,
+        "tactic": "chain",
+        "left_paise": 97565,
+        "oracle": 1.0,
+        "best": 1.0,
+        "best_from_mules": 1.0,
+        "tried": 520
+      },
+      {
+        "seed": 42100,
+        "tactic": "chain",
+        "left_paise": 1951642,
+        "oracle": 1.0,
+        "best": 1.0,
+        "best_from_mules": 1.0,
+        "tried": 1729
+      },
+      {
+        "seed": 42116,
+        "tactic": "chain",
+        "left_paise": 154633,
+        "oracle": 0.6280548136555586,
+        "best": 0.6280548136555586,
+        "best_from_mules": 0.6280548136555586,
+        "tried": 1398
+      },
+      {
+        "seed": 42118,
+        "tactic": "chain",
+        "left_paise": 2460704,
+        "oracle": 1.0,
+        "best": 1.0,
+        "best_from_mules": 1.0,
+        "tried": 306
+      },
+      {
+        "seed": 42122,
+        "tactic": "chain",
+        "left_paise": 4039038,
+        "oracle": 0.6108011363101807,
+        "best": 0.6630918055239886,
+        "best_from_mules": 0.6630918055239886,
+        "tried": 2303
+      },
+      {
+        "seed": 42123,
+        "tactic": "chain",
+        "left_paise": 234516,
+        "oracle": 1.0,
+        "best": 1.0,
+        "best_from_mules": 1.0,
+        "tried": 120
+      },
+      {
+        "seed": 42126,
+        "tactic": "chain",
+        "left_paise": 257268,
+        "oracle": 0.18020119097594725,
+        "best": 0.28584977533156086,
+        "best_from_mules": 0.28584977533156086,
+        "tried": 1486
+      },
+      {
+        "seed": 42130,
+        "tactic": "chain",
+        "left_paise": 274621,
+        "oracle": 0.686568033762895,
+        "best": 0.9106259171731222,
+        "best_from_mules": 0.686568033762895,
+        "tried": 803
+      },
+      {
+        "seed": 42132,
+        "tactic": "chain",
+        "left_paise": 47306,
+        "oracle": 1.0,
+        "best": 1.0,
+        "best_from_mules": 1.0,
+        "tried": 571
+      },
+      {
+        "seed": 44000,
+        "tactic": "many small amounts",
+        "left_paise": 9051784,
+        "oracle": 0.6205250810227023,
+        "best": 0.6217048484586022,
+        "best_from_mules": 0.6217048484586022,
+        "tried": 1271
+      },
+      {
+        "seed": 44001,
+        "tactic": "many small amounts",
+        "left_paise": 146956,
+        "oracle": 0.9279648330112414,
+        "best": 0.9279648330112414,
+        "best_from_mules": 0.9279648330112414,
+        "tried": 66
+      },
+      {
+        "seed": 44004,
+        "tactic": "many small amounts",
+        "left_paise": 836143,
+        "oracle": 0.8964830178569934,
+        "best": 0.9447462933971821,
+        "best_from_mules": 0.9447462933971821,
+        "tried": 257
+      },
+      {
+        "seed": 44011,
+        "tactic": "many small amounts",
+        "left_paise": 688795,
+        "oracle": 1.0,
+        "best": 1.0,
+        "best_from_mules": 1.0,
+        "tried": 349
+      },
+      {
+        "seed": 44013,
+        "tactic": "many small amounts",
+        "left_paise": 1391500,
+        "oracle": 0.6579259791591807,
+        "best": 0.6579259791591807,
+        "best_from_mules": 0.6579259791591807,
+        "tried": 3743
+      },
+      {
+        "seed": 44014,
+        "tactic": "many small amounts",
+        "left_paise": 253025,
+        "oracle": 0.5694219938741231,
+        "best": 0.5694219938741231,
+        "best_from_mules": 0.5694219938741231,
+        "tried": 67
+      },
+      {
+        "seed": 44020,
+        "tactic": "many small amounts",
+        "left_paise": 1157295,
+        "oracle": 0.8221801701381238,
+        "best": 0.8221801701381238,
+        "best_from_mules": 0.8221801701381238,
+        "tried": 1143
+      },
+      {
+        "seed": 44021,
+        "tactic": "many small amounts",
+        "left_paise": 98665,
+        "oracle": 1.0,
+        "best": 1.0,
+        "best_from_mules": 1.0,
+        "tried": 494
+      },
+      {
+        "seed": 44024,
+        "tactic": "many small amounts",
+        "left_paise": 282070,
+        "oracle": 1.0,
+        "best": 1.0,
+        "best_from_mules": 1.0,
+        "tried": 247
+      },
+      {
+        "seed": 44027,
+        "tactic": "many small amounts",
+        "left_paise": 3242231,
+        "oracle": 0.9006739495119256,
+        "best": 0.9006739495119256,
+        "best_from_mules": 0.9006739495119256,
+        "tried": 763
+      },
+      {
+        "seed": 44036,
+        "tactic": "many small amounts",
+        "left_paise": 2482512,
+        "oracle": 0.7000804024310859,
+        "best": 0.7000804024310859,
+        "best_from_mules": 0.7000804024310859,
+        "tried": 682
+      },
+      {
+        "seed": 44037,
+        "tactic": "many small amounts",
+        "left_paise": 8329076,
+        "oracle": 0.7576049252041883,
+        "best": 0.7576049252041883,
+        "best_from_mules": 0.7576049252041883,
+        "tried": 3337
+      },
+      {
+        "seed": 44038,
+        "tactic": "many small amounts",
+        "left_paise": 15666847,
+        "oracle": 1.0,
+        "best": 1.0,
+        "best_from_mules": 1.0,
+        "tried": 26
+      },
+      {
+        "seed": 44040,
+        "tactic": "many small amounts",
+        "left_paise": 24184,
+        "oracle": 0.999503804168045,
+        "best": 1.0,
+        "best_from_mules": 1.0,
+        "tried": 515
+      },
+      {
+        "seed": 44046,
+        "tactic": "many small amounts",
+        "left_paise": 1704319,
+        "oracle": 0.7823112926629345,
+        "best": 0.9488159200243617,
+        "best_from_mules": 0.7823112926629345,
+        "tried": 297
+      },
+      {
+        "seed": 44054,
+        "tactic": "many small amounts",
+        "left_paise": 158960,
+        "oracle": 0.9867576748867639,
+        "best": 0.9867576748867639,
+        "best_from_mules": 0.9867576748867639,
+        "tried": 1046
+      },
+      {
+        "seed": 44057,
+        "tactic": "many small amounts",
+        "left_paise": 26590,
+        "oracle": 0.9979691613388492,
+        "best": 0.9979691613388492,
+        "best_from_mules": 0.9979691613388492,
+        "tried": 273
+      },
+      {
+        "seed": 44059,
+        "tactic": "many small amounts",
+        "left_paise": 7554619,
+        "oracle": 1.0,
+        "best": 1.0,
+        "best_from_mules": 1.0,
+        "tried": 2793
+      },
+      {
+        "seed": 44060,
+        "tactic": "many small amounts",
+        "left_paise": 23607,
+        "oracle": 0.9447621468208582,
+        "best": 0.9447621468208582,
+        "best_from_mules": 0.9447621468208582,
+        "tried": 234
+      },
+      {
+        "seed": 44063,
+        "tactic": "many small amounts",
+        "left_paise": 3849764,
+        "oracle": 0.5261561487924974,
+        "best": 0.5261561487924974,
+        "best_from_mules": 0.5261561487924974,
+        "tried": 575
+      },
+      {
+        "seed": 44064,
+        "tactic": "many small amounts",
+        "left_paise": 113042,
+        "oracle": 0.9997434581836839,
+        "best": 1.0,
+        "best_from_mules": 0.978892800905858,
+        "tried": 247
+      },
+      {
+        "seed": 44068,
+        "tactic": "many small amounts",
+        "left_paise": 393233,
+        "oracle": 0.8537101413157085,
+        "best": 0.872894696019917,
+        "best_from_mules": 0.872894696019917,
+        "tried": 843
+      },
+      {
+        "seed": 44078,
+        "tactic": "many small amounts",
+        "left_paise": 16069997,
+        "oracle": 1.0,
+        "best": 1.0,
+        "best_from_mules": 1.0,
+        "tried": 965
+      },
+      {
+        "seed": 44082,
+        "tactic": "many small amounts",
+        "left_paise": 695940,
+        "oracle": 0.9444549817513004,
+        "best": 0.9444549817513004,
+        "best_from_mules": 0.9444549817513004,
+        "tried": 360
+      },
+      {
+        "seed": 44084,
+        "tactic": "many small amounts",
+        "left_paise": 408085,
+        "oracle": 0.4052513569476947,
+        "best": 0.4052513569476947,
+        "best_from_mules": 0.4052513569476947,
+        "tried": 564
+      },
+      {
+        "seed": 44086,
+        "tactic": "many small amounts",
+        "left_paise": 589837,
+        "oracle": 0.9365434857426713,
+        "best": 0.9368706947851695,
+        "best_from_mules": 0.9302620893568901,
+        "tried": 1013
+      },
+      {
+        "seed": 44087,
+        "tactic": "many small amounts",
+        "left_paise": 2484508,
+        "oracle": 0.8429765571292184,
+        "best": 0.8429765571292184,
+        "best_from_mules": 0.8429765571292184,
+        "tried": 286
+      },
+      {
+        "seed": 44088,
+        "tactic": "many small amounts",
+        "left_paise": 290105,
+        "oracle": 0.8404887885420796,
+        "best": 0.8407645507661019,
+        "best_from_mules": 0.8407645507661019,
+        "tried": 698
+      },
+      {
+        "seed": 44089,
+        "tactic": "many small amounts",
+        "left_paise": 637937,
+        "oracle": 0.9455965087461614,
+        "best": 0.9455965087461614,
+        "best_from_mules": 0.9455965087461614,
+        "tried": 863
+      },
+      {
+        "seed": 44092,
+        "tactic": "many small amounts",
+        "left_paise": 402498,
+        "oracle": 0.9968943945063081,
+        "best": 0.9968943945063081,
+        "best_from_mules": 0.9968943945063081,
+        "tried": 343
+      },
+      {
+        "seed": 44096,
+        "tactic": "many small amounts",
+        "left_paise": 1091211,
+        "oracle": 1.0,
+        "best": 1.0,
+        "best_from_mules": 1.0,
+        "tried": 95
+      },
+      {
+        "seed": 44103,
+        "tactic": "many small amounts",
+        "left_paise": 1700090,
+        "oracle": 0.979978118805475,
+        "best": 0.979978118805475,
+        "best_from_mules": 0.979978118805475,
+        "tried": 230
+      },
+      {
+        "seed": 44108,
+        "tactic": "many small amounts",
+        "left_paise": 1508447,
+        "oracle": 0.5502878125648432,
+        "best": 0.5502878125648432,
+        "best_from_mules": 0.5502878125648432,
+        "tried": 1266
+      }
+    ]
+  }
+}
