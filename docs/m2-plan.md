@@ -123,6 +123,13 @@ Each time money moves, it does this:
 
 *Example:* account A has ₹50,000 and usually empties in 10 minutes. B has ₹20,000 and usually empties in a day. If the bank takes an hour, B is the better choice.
 
+**In detail,** settled on 27 December 2026 before the oracle was run on any case that counts:
+
+- **Step 2:** the chance uses how long the money has already been in the account. Money that has sat for a day is less likely to leave in the next hour than money that just arrived.
+- **Step 4:** innocent money is counted as if held for all 72 hours. Otherwise the oracle could wait until the last hour, when holding anyone's money costs almost nothing. No real bank could do that.
+- **Step 5:** before each request, it works out what its last request would save if kept. That is the best of the other places the money is now, and the places it may go if a hold comes too late. It asks only if the hold is worth at least that much.
+- It never asks for more than the stolen money in the account at that moment, and never before the victim complains.
+
 ### Why that is close to the best possible
 
 - **It makes no wrong guesses.** It knows where the money is and who the mules are.
@@ -133,6 +140,8 @@ Each time money moves, it does this:
 That gives the true best. The oracle passes if it is within 5 points of it on average (`ASSUMPTION`).
 
 - If it isn't, we improve the oracle before opening the fresh cases.
+- **How the best is found:** every mule account at every moment that could make a difference, for both holds, about 1,000 to 2,000 combinations a case. Asking for more than the stolen money there isn't allowed.
+- **Innocent accounts** would take about half an hour a case to try fully. Instead, each hold the hindsight player hasn't used counts as saving the most stolen money an innocent account ever had, with no harm. That is generous, so it can only make the check harder to pass.
 - The hindsight player knows the future, so nobody could match it fully. Tiny cases don't prove the same for big ones.
 - If a rule beats the oracle at equal harm, the oracle has a flaw, and the result isn't trusted.
 

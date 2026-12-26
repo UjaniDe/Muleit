@@ -15,6 +15,10 @@ class Truth:
         self._victim = victim
         self._trail = MoneyTrail(tracer)
         self._payments: dict[str, Payment] = {}
+        self.last_arrival: dict[str, int] = {}
+        """When stolen money last reached each account."""
+        self.touched: list[tuple[int, str]] = []
+        """Each time anything happened in an account the stolen money may have reached."""
 
     @property
     def accounts(self) -> set[str]:
@@ -32,18 +36,25 @@ class Truth:
         return self._trail.totals()
 
     def __call__(self, event: Event, simulation: Simulation) -> None:
+        account = None
         match event:
-            case Payment():
+            case Payment(source=account):
                 self._pay(event, simulation)
             case SettleTransfer():
                 if payment := self._payments.pop(event.transfer_id, None):
-                    self._trail.arrive(payment.transfer_id, payment.dest, payment.amount)
-            case Withdraw():
+                    account = payment.dest
+                    before = self.stolen(account)
+                    self._trail.arrive(payment.transfer_id, account, payment.amount)
+                    if self.stolen(account) > before:
+                        self.last_arrival[account] = event.time
+            case Withdraw(account=account):
                 self._trail.leave(event.account, event.amount)
-            case Deposit():
+            case Deposit(account=account):
                 self._trail.come_in(event.account, event.amount)
-            case PlaceHold():
+            case PlaceHold(account=account):
                 self._trail.hold(event.account, simulation.holds[event.request_id].applied)
+        if account in self._trail.accounts:
+            self.touched.append((event.time, account))
 
     def _pay(self, payment: Payment, simulation: Simulation) -> None:
         def balance_of(account: str) -> tuple[int, int]:

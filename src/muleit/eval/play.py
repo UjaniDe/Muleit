@@ -14,6 +14,7 @@ from muleit.eval.case_speed import where_the_money_is
 from muleit.eval.scoring import Score, score_case
 from muleit.ledger.tracing import FirstInFirstOutTracer, ProportionalTracer, Tracer
 from muleit.policies.base import HoldRequest, Rule
+from muleit.policies.oracle import Oracle
 from muleit.sim.case import Case, create_case
 from muleit.sim.criminals import Tactic
 from muleit.sim.events import PlaceHold
@@ -138,3 +139,45 @@ def play_rule(prepared: PreparedCase, make_rule: RuleMaker, method: type[Tracer]
         news = moment == report or any(
             isinstance(event, Complaint | PlaceHold) for event in simulation.done[before:]
         )
+
+
+@dataclass(frozen=True)
+class Asked:
+    """One request by the oracle, for checking it."""
+
+    time: int
+    amount: int
+    stolen_there: int
+
+
+@dataclass(frozen=True)
+class FinishedOracle:
+    case: Case
+    score: Score
+    asked: list[Asked]
+
+
+def play_oracle(prepared: PreparedCase, method: type[Tracer]) -> Score:
+    return finish_oracle(prepared, method).score
+
+
+def finish_oracle(prepared: PreparedCase, method: type[Tracer]) -> FinishedOracle:
+    """Like a rule, it may not act before the victim complains."""
+    case, truth = prepared.copy(method)
+    simulation, settings = case.simulation, prepared.settings
+    simulation.run_until(case.first_complaint)
+    oracle = Oracle(case, truth, prepared.left[method], settings)
+    desk = Desk(case, settings)
+    asked: list[Asked] = []
+    looked_at = -1
+    while True:
+        if len(truth.touched) != looked_at:
+            looked_at = len(truth.touched)
+            requests = oracle.requests(desk.holds(), desk.requests_left)
+            desk.ask(requests)
+            asked += [Asked(simulation.now, r.amount, truth.stolen(r.account)) for r in requests]
+        moment = min(t for t in (simulation.next_time, case.end) if t is not None)
+        simulation.run_until(moment)
+        if moment >= case.end:
+            score = score_case(case, truth, prepared.left[method])
+            return FinishedOracle(case, score, asked)

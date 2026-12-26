@@ -2,7 +2,7 @@ from dataclasses import replace
 
 import pytest
 
-from muleit.eval.play import play_rule, prepare
+from muleit.eval.play import finish_oracle, play_oracle, play_rule, prepare
 from muleit.ledger.tracing import ProportionalTracer
 from muleit.policies.base import HoldRequest
 from muleit.policies.rules import DoNothing, FollowTheMoney
@@ -94,3 +94,25 @@ def test_new_random_streams_did_not_change_the_old_cases(cases) -> None:
     slow = replace(SETTINGS, bank_delay_minutes=(400, 500))
     other = prepare(SEEDS[0], Tactic.WAIT, slow)
     assert other.left == cases[0].left
+
+
+def test_the_oracle_holds_only_stolen_money_and_waits_for_the_victim(cases) -> None:
+    for case in cases[:5]:
+        finished = finish_oracle(case, ProportionalTracer)
+        assert all(ask.time >= finished.case.first_complaint for ask in finished.asked)
+        assert len(finished.asked) <= SETTINGS.hold_requests
+        assert all(0 < ask.amount <= ask.stolen_there for ask in finished.asked)
+
+
+def test_the_oracle_stays_inside_the_harm_budget_in_every_case() -> None:
+    for tactic in (Tactic.SHOP, Tactic.WAIT):
+        for seed in SEEDS:
+            case = prepare(seed, tactic, SETTINGS)
+            if case.is_scored:
+                assert play_oracle(case, ProportionalTracer).harm <= SETTINGS.harm_budget
+
+
+def test_the_oracle_saves_more_than_nothing_and_gives_the_same_score_twice(cases) -> None:
+    scores = [play_oracle(case, ProportionalTracer) for case in cases]
+    assert sum(score.saved_paise for score in scores) > 0
+    assert play_oracle(cases[0], ProportionalTracer) == scores[0]
