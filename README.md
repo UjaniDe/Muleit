@@ -11,8 +11,9 @@ See [SPEC.md](SPEC.md) for the full specification.
 the final test on the first dataset is done. On a second dataset, IBM's synthetic AMLworld, three simpler
 models are trained and scored on [validation only](docs/reports/amlworld-validation.md). A graph
 network with 5 seeds averages PR-AUC 0.534 there, against 0.545 for the best simpler model. The difference,
--0.011 (-0.033 to +0.010), does not show that either is better (run `amlworld-real-seeds-20261225T184132Z-dd2bc73`). Still to do in
-M1: results with shuffled links, and one final test on locked days.
+-0.011 (-0.033 to +0.010), does not show that either is better (run `amlworld-real-seeds-20261225T184132Z-dd2bc73`). With
+shuffled links the network falls to 0.382 over 3 seeds, 0.152 lower (0.112 to 0.203), so it does use which accounts are
+joined (run `amlworld-shuffled-seeds-20261225T191445Z-86be44e`). All of this is on validation. Still to do in M1: one final test on locked days.
 
 Built: ledger, event queue, dataset checks, detectors, links between accounts, graph neural network.
 Not built yet: simulator, hold recommendations, explanation checker, demo.

@@ -1,12 +1,12 @@
 # Plan: the graph model on AMLworld
 
-Status: step 5, real links are done and 3 runs with a new shuffle are approved. Then step 6, then stop
+Status: step 5 is done. Step 6, the freeze and the rehearsal, is under way. Then stop
 
 Approved on 24 December 2026: the M1 gate wording and step 1. Later steps need approval one at a time.
 The rules below were committed in `a51edf8`, before anything was downloaded. Since then the results
 of each step have been added. Details the rules left open, such as the tree settings and the sampler's
 choice of payments, were each fixed before the results they affect. The graph network
-has been trained with each of its 6 settings, then with 4 more seeds at the chosen one, and scored on validation only. Our own figures name their run; the rest are published by others, with a source, or marked as estimates.
+has been trained with each of its 6 settings, then with 4 more seeds at the chosen one and 3 with shuffled links, and scored on validation only. Our own figures name their run; the rest are published by others, with a source, or marked as estimates.
 
 ## The question
 
@@ -473,6 +473,32 @@ Run `amlworld-real-seeds-20261225T184132Z-dd2bc73`. Validation, 7-8 September. N
 the network is better or worse. No seed was still improving when it stopped. Seed 1 also chose the setting, so
 its score may be a little high. This decides nothing; the locked days do.
 
+#### Result: 3 seeds with shuffled links
+
+Run `amlworld-shuffled-seeds-20261225T191445Z-86be44e`. Validation, 7-8 September. Not a final result.
+
+| Seed | PR-AUC | Passes | Best pass | Hours |
+|---|---|---|---|---|
+| 1 | 0.350 | 7 | 4 | 1.7 |
+| 2 | 0.393 | 18 | 15 | 3.3 |
+| 3 | 0.403 | 19 | 16 | 3.5 |
+| **Average (95% interval)** | **0.382 (0.301 to 0.458)** | | | |
+| Real links, 5 seeds | 0.534 (0.448 to 0.612) | | | |
+
+**Real minus shuffled: 0.152 (0.112 to 0.203).** The whole interval is above 0, so on validation the network used which
+accounts were joined. The rules are in "Shuffled links" below.
+
+- **Seed 1 stopped early**, after 7 passes, and scored lowest. Seeds 2 and 3 trained for longer than any run with real links
+  and still scored about 0.11 or more below the lowest of those.
+- **Much is left without real links.** Trees with no link features scored 0.069 on the same days (run
+  `amlworld-simple-20261224T153556Z-da66881`). The shuffled network's 0.382 fits with repeat payments and activity
+  helping a lot by themselves, but they are different kinds of model, so this is not a clean comparison.
+- No seed was still improving when it stopped, by rule 5 above.
+- The settings were chosen for real links, which could slightly favour them. Three seeds make the interval less certain.
+- **This doesn't make the network better than the trees.** The trees get the links too, as features, and score level with it.
+- This run works out network minus trees again: -0.011 (-0.034 to +0.011). The last digits of the interval differ from
+  the run above because the random draws come in a different order. The scores are the same.
+
 ### Link features for model 3, fixed now
 
 34 inputs in `src/muleit/models/amlworld_inputs.py`. All use earlier minutes only.
@@ -660,7 +686,7 @@ instead of being built up from GraphSAGE (section 5).
    (0.461 to 0.619) on validation, run `amlworld-simple-20261224T153556Z-da66881`. See `docs/reports/amlworld-validation.md`.
 4. Install PyTorch 2.15 and PyTorch Geometric. Build the network, test that it can't see later payments,
    and time a short run.
-5. Train with real and shuffled links. Report validation. **Real links done, 3 shuffled runs approved.**
+5. Train with real and shuffled links. Report validation. **Done.**
 6. Freeze everything, rehearse on validation, commit the final plan. **You approve opening the test.**
 7. Open once, report, update SPEC, README and the M1 gate.
 
