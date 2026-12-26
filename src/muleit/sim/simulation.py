@@ -1,13 +1,30 @@
 """Runs one case: takes events in order, applies them to the ledger, and keeps what happened."""
 
+from __future__ import annotations
+
 from collections import defaultdict
+from collections.abc import Callable
+from dataclasses import dataclass
 
 from muleit.ledger import Ledger, LedgerError
 from muleit.sim.actors import Actor, Own, OwnAccount, Wake
-from muleit.sim.events import Event, EventQueue, SettleTransfer, Withdraw
+from muleit.sim.events import Event, EventQueue, PlaceHold, SettleTransfer, Withdraw
 from muleit.sim.payments import DAY, Channel, Outside, Payment, payer_of
 from muleit.sim.settings import Settings
 from muleit.sim.world import World
+
+
+@dataclass(frozen=True)
+class LandedHold:
+    """A hold the bank has carried out."""
+
+    time: int
+    account: str
+    requested: int
+    applied: int
+    """Less than `requested` if some of the money had gone (E4)."""
+    balance: int
+    """What was in the account at that moment."""
 
 
 class Simulation:
@@ -20,6 +37,10 @@ class Simulation:
         self.done: list[Event] = []
         """What was accepted, in order."""
         self.refused: list[Event] = []
+        self.holds: dict[str, LandedHold] = {}
+        """By request ID."""
+        self.listeners: list[Callable[[Event, Simulation], None]] = []
+        """Told about every accepted event, right after it. For the truth, never for a rule."""
         self._settings = settings
         self._queue = EventQueue()
         self._actors: dict[str, Actor] = {}
@@ -37,6 +58,10 @@ class Simulation:
         self._actors[actor.name] = actor
         self._owner |= dict.fromkeys(actor.accounts, actor)
 
+    @property
+    def next_time(self) -> int | None:
+        return self._queue.next_time
+
     def run_until(self, time: int) -> None:
         """Apply everything up to and including `time`."""
         while self._queue.next_time is not None and self._queue.next_time <= time:
@@ -53,6 +78,7 @@ class Simulation:
             return actor.woke(event, event.time, self._seen_by(actor))
         payer = payer_of(event)
         actor = self._owner.get(payer) if payer else None
+        held_before = self.ledger.held(event.account) if isinstance(event, PlaceHold) else 0
         try:
             self._check_limits(event)
             event.apply(self.ledger)
@@ -60,6 +86,16 @@ class Simulation:
             self.refused.append(event)
             return actor.refused(event, event.time, self._seen_by(actor)) if actor else []
         self.done.append(event)
+        if isinstance(event, PlaceHold):
+            self.holds[event.request_id] = LandedHold(
+                time=event.time,
+                account=event.account,
+                requested=event.amount,
+                applied=self.ledger.held(event.account) - held_before,
+                balance=self.ledger.balance(event.account),
+            )
+        for listener in self.listeners:
+            listener(event, self)
         if isinstance(event, Payment):
             self._in_transit[event.transfer_id] = event
             # Only a payment that was really made can arrive.

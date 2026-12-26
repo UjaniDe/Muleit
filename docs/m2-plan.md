@@ -173,6 +173,10 @@ are tricked into it. False complaints count towards harm.
 (`ASSUMPTION`, approved before any result). That is like blocking innocent money worth a tenth of the stolen amount for one day. Results at 0.02 and 0.50 are shown too, but decide nothing.
 The budget is checked on the scored cases, the same ones as the headline. Harm in the too-late cases is reported beside it.
 
+**How harm is added up,** fixed on 27 December 2026 before any rule was run: rupee-hours are summed over the scored cases, then divided by the sum of
+stolen money left × 24 hours. Averaging each case's own ratio instead would let one case with ₹5 left decide everything. That average is reported beside it.
+All money held in an innocent account counts as harm, including the stolen part a shop received in good faith.
+
 ## 6. The pass mark
 
 SPEC says: **the oracle must beat the best rule by 15 or more points at equal harm.**

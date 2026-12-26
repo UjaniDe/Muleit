@@ -1,0 +1,59 @@
+"""Where the stolen money really is at every moment. For scoring and the oracle, never a rule."""
+
+from muleit.ledger.tracing import StolenTotals, Tracer
+from muleit.ledger.trail import MoneyTrail
+from muleit.sim.events import Deposit, Event, PlaceHold, SettleTransfer, Withdraw
+from muleit.sim.payments import Payment
+from muleit.sim.scam import Victim
+from muleit.sim.simulation import Simulation
+
+
+class Truth:
+    """Add it to `simulation.listeners` before the scam happens."""
+
+    def __init__(self, victim: Victim, tracer: Tracer) -> None:
+        self._victim = victim
+        self._trail = MoneyTrail(tracer)
+        self._payments: dict[str, Payment] = {}
+
+    @property
+    def accounts(self) -> set[str]:
+        """Every account the stolen money may have reached."""
+        return self._trail.accounts
+
+    def stolen(self, account: str) -> int:
+        """Held or not."""
+        return sum(self._trail.stolen(account).values())
+
+    def held_stolen(self, account: str) -> int:
+        return sum(self._trail.held_stolen(account).values())
+
+    def totals(self) -> StolenTotals:
+        return self._trail.totals()
+
+    def __call__(self, event: Event, simulation: Simulation) -> None:
+        match event:
+            case Payment():
+                self._pay(event, simulation)
+            case SettleTransfer():
+                if payment := self._payments.pop(event.transfer_id, None):
+                    self._trail.arrive(payment.transfer_id, payment.dest, payment.amount)
+            case Withdraw():
+                self._trail.leave(event.account, event.amount)
+            case Deposit():
+                self._trail.come_in(event.account, event.amount)
+            case PlaceHold():
+                self._trail.hold(event.account, simulation.holds[event.request_id].applied)
+
+    def _pay(self, payment: Payment, simulation: Simulation) -> None:
+        def balance_of(account: str) -> tuple[int, int]:
+            # The ledger has already taken the payment out of the source.
+            paid = payment.amount if account == payment.source else 0
+            return simulation.ledger.balance(account) + paid, simulation.ledger.held(account)
+
+        scam = self._victim.payment
+        claim = "scam" if scam and payment.event_id == scam.event_id else None
+        self._payments[payment.transfer_id] = payment
+        self._trail.pay(
+            payment.transfer_id, payment.source, payment.dest, payment.amount, balance_of, claim
+        )
