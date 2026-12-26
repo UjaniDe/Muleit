@@ -204,14 +204,15 @@ before any result.
 | Small-amount payments | ₹500 to ₹5,000 | One police case [3] |
 | Number of layers and mules | 2 to 5 layers, 5 to 40 mules | `ASSUMPTION`. Real cases were far bigger [1], [3] |
 | Cash limit | ₹20,000 a day for each account | `ASSUMPTION`. Search results disagree between ₹20,000 and ₹40,000 for one SBI card |
-| Time before a mule moves money | Middle value 10 minutes | `ASSUMPTION`. Sources say "rapidly", with no figure |
-| Time until the complaint | Middle value 6 hours, sometimes days | `ASSUMPTION`. No study found |
+| Time before a mule moves money | 28% gone in 15 minutes, 53% in an hour; middle value 51 minutes | RUSI, UK data [14]. **Not Indian.** Replaced a guess of 10 minutes |
+| The same, Thailand's speed | Middle value 2 minutes | [15]. **Not Indian.** A separate check, reported beside the main result |
+| Time until the complaint | 17% within 3 hours, 49% within 30 hours, 81% within two weeks | Thai data [15]. **Not Indian.** Replaced a guess of 6 hours |
 | Bank delay before a hold works | 30 minutes to 6 hours, by bank | `ASSUMPTION`. No official figure found |
 | Reporting delay, mule's cut, false complaints, payments a day | Set in the config file | `ASSUMPTION` |
 | Quality of the mule scores | AUC 0.87, and 0.68 beside it | M1's run, applied here as an `ASSUMPTION`. See section 3 |
 | Harm budget, hold limit | 0.10; 10 requests | `ASSUMPTION`. Choices, not facts |
 
-**The timing numbers matter most, and most are guesses.** So after the test, four are halved and doubled, one at a time: time to move money, time to complain, bank delay and reporting delay.
+**The timing numbers matter most.** Two now have sources, but not Indian ones; [decision 0006](decisions/0006-timing-sources.md) says how they were fitted, and they won't change again without a better source. So after the test, four are halved and doubled, one at a time: time to move money, time to complain, bank delay and reporting delay.
 That is reported, but can't change the pass or fail.
 
 **One rough check against reality.** Government figures suggest about 20% of reported losses were saved: ₹11,158 crore saved by June 2026 [13], against ₹56,085
@@ -294,3 +295,5 @@ Read on 26 December 2026, unless marked.
 11. RBI's NEFT questions and answers: https://rbi.org.in/Scripts/FAQView.aspx?Id=60
 12. Inc42, on NPCI's November 2026 figures, **seen only in search results**: https://inc42.com/buzz/upi-transactions-fall-2-9-mom-to-24-72-bn-in-november/
 13. Free Press Journal, on a Lok Sabha reply, August 2026: https://www.freepressjournal.in/india/centre-blocks-3718-fraudulent-apps-saves-11158-crore-from-cyber-fraud
+14. Westmore and Owen, *Following the Fraud: The Role of Money Mules*, RUSI, July 2025. Read 27 December 2026: https://static.rusi.org/following-the-fraud-the-role-of-money-mules.pdf
+15. Chantarat and others, *The Bangkok Blueprint in Action*, October 2026. Read 27 December 2026: https://www.bot.or.th/content/dam/bot/documents/en/finsafeguard/the-bangkok-blueprint-in-action.pdf

@@ -24,7 +24,7 @@ from muleit.sim.payments import (
     choose_channel,
     new_id,
 )
-from muleit.sim.settings import Settings
+from muleit.sim.settings import Settings, Spread
 from muleit.sim.world import draw_paise
 
 
@@ -132,7 +132,7 @@ class Criminal(Actor):
             return []
         dest = event.dest if isinstance(event, Payment) else None
         retry = replace(job, route=Route.MULE, failed=True, failed_dest=dest)
-        return [self.plan(retry, now + self.draw_delay())]
+        return [self.plan(retry, now + self._draw_minutes(self._settings.retry_minutes))]
 
     # Tools for the tactics
 
@@ -142,7 +142,11 @@ class Criminal(Actor):
         return wake
 
     def draw_delay(self) -> int:
-        middle, width = self._settings.mule_delay_minutes
+        """How long money stays with a mule."""
+        return self._draw_minutes(self._settings.mule_delay_minutes)
+
+    def _draw_minutes(self, spread: Spread) -> int:
+        middle, width = spread
         return max(1, round(middle * MINUTE * self._rng.lognormal(0, width)))
 
     def leave(self, account: str, amount: int, step: int, now: int) -> list[Event]:
@@ -212,10 +216,12 @@ class FanOut(Criminal):
     def receive(self, account: str, amount: int, step: int, now: int) -> list[Event]:
         if step > 0:
             return self.leave(account, amount, step, now)
+        return self.fan_out(account, amount, step, now + self.draw_delay())
+
+    def fan_out(self, account: str, amount: int, step: int, start: int) -> list[Event]:
         low, high = self._settings.fan_out
         pieces = min(int(self._rng.integers(low, high + 1)), len(self._unused))
-        amounts = self.split_unevenly(amount, pieces)
-        return self.send_all(account, amounts, step, now + self.draw_delay())
+        return self.send_all(account, self.split_unevenly(amount, pieces), step, start)
 
 
 class Chain(Criminal):
@@ -258,8 +264,8 @@ class ShopMix(FanOut):
         )
         events: list[Event] = []
         for purchase in purchases:
-            now += self.draw_delay()
-            events.append(self.plan(Job(account, purchase, step, Route.SHOP), now))
+            time = now + self.draw_delay()
+            events.append(self.plan(Job(account, purchase, step, Route.SHOP), time))
         return events
 
 
@@ -267,10 +273,11 @@ class WaitThenMove(FanOut):
     """Leaves the money alone for hours or days, then moves it quickly."""
 
     def receive(self, account: str, amount: int, step: int, now: int) -> list[Event]:
-        if step == 0:
-            middle, width = self._settings.wait_hours
-            now += round(middle * HOUR * self._rng.lognormal(0, width))
-        return super().receive(account, amount, step, now)
+        if step > 0:
+            return self.leave(account, amount, step, now)
+        middle, width = self._settings.wait_hours
+        wait = round(middle * HOUR * self._rng.lognormal(0, width))
+        return self.fan_out(account, amount, step, now + wait)
 
 
 CRIMINALS = {

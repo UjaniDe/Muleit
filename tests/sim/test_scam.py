@@ -11,7 +11,7 @@ from muleit.sim.criminals import Tactic
 from muleit.sim.events import Deposit, SettleTransfer, StartTransfer
 from muleit.sim.observation import observe
 from muleit.sim.payments import DAY, HOUR, Payment
-from muleit.sim.scam import Complaint, Victim
+from muleit.sim.scam import Complaint, Victim, draw_complaint_delay
 from muleit.sim.world import Kind
 
 SETTINGS = settings.load()
@@ -78,7 +78,17 @@ def test_a_true_complaint_matches_the_payment_and_comes_after_it() -> None:
     assert min(delays) > 0
     # Late ones happen too, sometimes after days.
     assert max(delays) > 24
-    assert np.median(delays) == pytest.approx(SETTINGS.complaint_hours[0], rel=0.6)
+
+
+def test_complaint_times_follow_the_published_curve() -> None:
+    rng = np.random.default_rng(1)
+    hours = np.array([draw_complaint_delay(rng, SETTINGS) / HOUR for _ in range(20_000)])
+    for time, share in SETTINGS.complaint_curve[:-1]:
+        assert np.mean(hours <= time) == pytest.approx(share, abs=0.01)
+    # The chart stops at two weeks, before everyone has complained.
+    last, share = SETTINGS.complaint_curve[-1]
+    assert max(hours) == last
+    assert np.mean(hours < last) == pytest.approx(share, abs=0.01)
 
 
 def test_e10_a_false_complaint_names_a_real_payment_that_was_not_a_scam() -> None:

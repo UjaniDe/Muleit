@@ -9,7 +9,7 @@ from muleit.sim.actors import OwnAccount
 from muleit.sim.case import Case, create_case
 from muleit.sim.criminals import TUNING_TACTICS, Tactic
 from muleit.sim.events import EventQueue, PlaceHold, SettleTransfer, Withdraw
-from muleit.sim.payments import HOUR, SECOND, Outside, Payment, payer_of
+from muleit.sim.payments import DAY, HOUR, SECOND, Outside, Payment, payer_of
 from muleit.sim.simulation import Simulation
 from muleit.sim.world import Account, Kind, World
 
@@ -25,6 +25,13 @@ def make(seed: int, tactic: Tactic) -> Case:
 def play(seed: int, tactic: Tactic) -> Case:
     case = make(seed, tactic)
     case.simulation.run_until(case.end)
+    return case
+
+
+def play_out(seed: int, tactic: Tactic) -> Case:
+    """Run past the end of the case, for tests about a tactic's shape. Some mules move slowly."""
+    case = make(seed, tactic)
+    case.simulation.run_until(case.end + 365 * DAY)
     return case
 
 
@@ -44,7 +51,7 @@ def exits(case: Case) -> list[Withdraw]:
 
 @pytest.mark.parametrize("seed", SEEDS)
 def test_fan_out_splits_the_money_at_once_and_each_mule_takes_it_out(seed: int) -> None:
-    case = play(seed, Tactic.FAN_OUT)
+    case = play_out(seed, Tactic.FAN_OUT)
     first = case.victim.paid_to
     sent = moves(case)
     low, high = SETTINGS.fan_out
@@ -57,7 +64,7 @@ def test_fan_out_splits_the_money_at_once_and_each_mule_takes_it_out(seed: int) 
 
 @pytest.mark.parametrize("seed", SEEDS)
 def test_chain_passes_it_from_mule_to_mule_and_each_keeps_a_cut(seed: int) -> None:
-    case = play(seed, Tactic.CHAIN)
+    case = play_out(seed, Tactic.CHAIN)
     sent = moves(case)
     path = [case.victim.paid_to, *(payment.dest for payment in sent)]
     assert [payment.source for payment in sent] == path[:-1]
@@ -111,6 +118,20 @@ def test_wait_leaves_the_money_alone_then_fans_out() -> None:
     assert len(waits) > 10
     assert min(waits) > 2
     assert np.median(waits) == pytest.approx(SETTINGS.wait_hours[0], rel=0.5)
+
+
+def test_mules_move_money_as_fast_as_rusi_measured() -> None:
+    criminal = make(1, Tactic.CHAIN).criminal
+    minutes = np.array([criminal.draw_delay() / (60 * SECOND) for _ in range(20_000)])
+    assert np.mean(minutes <= 15) == pytest.approx(0.28, abs=0.01)
+    assert np.mean(minutes <= 60) == pytest.approx(0.53, abs=0.01)
+    assert np.mean(minutes > 24 * 60) < 0.15
+
+
+def test_thai_speed_changes_only_how_long_a_mule_keeps_the_money() -> None:
+    fast = settings.with_thai_speed(SETTINGS)
+    assert fast.mule_delay_minutes == SETTINGS.thai_mule_delay_minutes
+    assert replace(fast, mule_delay_minutes=SETTINGS.mule_delay_minutes) == SETTINGS
 
 
 def test_two_tactics_are_never_used_for_tuning() -> None:

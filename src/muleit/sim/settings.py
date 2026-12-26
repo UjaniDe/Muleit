@@ -1,7 +1,7 @@
 """Loads the simulator's numbers from settings.toml, and refuses any without a source."""
 
 import tomllib
-from dataclasses import dataclass, fields
+from dataclasses import dataclass, fields, replace
 from pathlib import Path
 from typing import Any
 
@@ -51,7 +51,8 @@ class Settings:
     batch_credit_minutes: int
     reporting_delay_minutes: int
     scam_amount: Spread
-    complaint_hours: Spread
+    complaint_curve: tuple[tuple[float, float], ...]
+    """Hours after the scam, and the share of victims who have complained by then."""
     hours_after_complaint: int
     wrong_complaint_chance: float
     wrong_amount_factor: tuple[float, float]
@@ -59,6 +60,8 @@ class Settings:
     repeat_after_hours: Range
     false_complaint_chance: float
     mule_delay_minutes: Spread
+    thai_mule_delay_minutes: Spread
+    retry_minutes: Spread
     seconds_between: Range
     mule_cut: tuple[float, float]
     fan_out: Range
@@ -81,10 +84,19 @@ def _read(path: Path) -> dict[str, dict[str, Any]]:
     return entries
 
 
+def _as_tuple(value: Any) -> Any:
+    return tuple(map(_as_tuple, value)) if isinstance(value, list) else value
+
+
 def load(path: Path = FILE) -> Settings:
     values = {name: entry["value"] for name, entry in _read(path).items()}
-    return Settings(**{n: tuple(v) if isinstance(v, list) else v for n, v in values.items()})
+    return Settings(**{name: _as_tuple(value) for name, value in values.items()})
 
 
 def sources(path: Path = FILE) -> dict[str, str]:
     return {name: entry["source"] for name, entry in _read(path).items()}
+
+
+def with_thai_speed(settings: Settings) -> Settings:
+    """For the separate check only. The main result always uses `load()` as it is."""
+    return replace(settings, mule_delay_minutes=settings.thai_mule_delay_minutes)

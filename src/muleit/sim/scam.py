@@ -27,8 +27,10 @@ class Complaint(Event):
 
 
 def draw_complaint_delay(rng: np.random.Generator, settings: Settings) -> int:
-    middle, width = settings.complaint_hours
-    return max(1, round(middle * HOUR * rng.lognormal(0, width)))
+    """Follows the published curve. Between its points, time is stretched evenly on a log scale."""
+    hours, shares = zip(*settings.complaint_curve, strict=True)
+    # Draws above the last share get the last time.
+    return round(HOUR * np.exp(np.interp(rng.random(), shares, np.log(hours))))
 
 
 class Victim(Actor):

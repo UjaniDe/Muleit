@@ -137,9 +137,9 @@ source = "ASSUMPTION: how long before a bank reports a payment to the fraud desk
 value = [760_000, 2.18]
 source = "Our fit to RBI's 2025 figures, average about Rs 81,900 and 45% above Rs 10,000: https://rbi.org.in/Scripts/PublicationsView.aspx?id=23810 See docs/m2-plan.md section 7"
 
-[complaint_hours]
-value = [6.0, 1.3]
-source = "ASSUMPTION: half of victims complain within 6 hours, and about one in seven takes over a day. No study found"
+[complaint_curve]
+value = [[0.5, 0.0], [1, 0.02], [1.5, 0.06], [2, 0.10], [3, 0.17], [4, 0.22], [6, 0.29], [8, 0.32], [12, 0.35], [18, 0.39], [24, 0.45], [30, 0.49], [48, 0.54], [72, 0.57], [96, 0.63], [120, 0.66], [168, 0.71], [240, 0.76], [336, 0.81]]
+source = "Thailand, not India. Hours, then the share who have complained, read off the chart on printed page 8: https://www.bot.or.th/content/dam/bot/documents/en/finsafeguard/the-bangkok-blueprint-in-action.pdf The chart ends at two weeks. That the other 19% complain then is an ASSUMPTION. See docs/decisions/0006-timing-sources.md"
 
 [hours_after_complaint]
 value = 72
@@ -166,8 +166,16 @@ value = 0.1
 source = "ASSUMPTION: cases where someone else also disputes a payment that was not a scam"
 
 [mule_delay_minutes]
+value = [51.2, 2.11]
+source = "UK, not India. Fitted to RUSI, 28% of the money gone in 15 minutes and 53% in an hour: https://static.rusi.org/following-the-fraud-the-role-of-money-mules.pdf See docs/decisions/0006-timing-sources.md"
+
+[thai_mule_delay_minutes]
+value = [2.0, 1.84]
+source = "Thailand, not India. Only for a separate check, never the main result. Middle 2 minutes for the first mule: https://www.bot.or.th/content/dam/bot/documents/en/finsafeguard/the-bangkok-blueprint-in-action.pdf Using it for every mule is an ASSUMPTION"
+
+[retry_minutes]
 value = [10.0, 1.0]
-source = "ASSUMPTION: docs/m2-plan.md section 7. Sources say 'rapidly', with no figure"
+source = "ASSUMPTION: how long a criminal takes to try again after a payment fails"
 
 [seconds_between]
 value = [20, 120]
