@@ -2,6 +2,7 @@
 
     uv run python -m muleit.eval.practice oracle-check --out runs/
     uv run python -m muleit.eval.practice tune --out runs/
+    uv run python -m muleit.eval.practice why-the-gap --out runs/
 
 The test cases are not made or run here. Seeds from `LOCKED_FOR_THE_TEST` up are kept for them.
 """
@@ -13,7 +14,7 @@ import sys
 import time
 from collections.abc import Callable, Iterable, Mapping
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from itertools import product
 from pathlib import Path
 from statistics import mean
@@ -21,7 +22,7 @@ from statistics import mean
 import numpy as np
 
 from muleit.eval.oracle_check import best_with_hindsight, tiny_settings
-from muleit.eval.play import METHODS, play_oracle, play_rule, prepare
+from muleit.eval.play import METHODS, PreparedCase, play_oracle, play_rule, prepare
 from muleit.eval.runs import save_run, start_run
 from muleit.eval.scoring import Score, summarise
 from muleit.ledger.tracing import ProportionalTracer, Tracer
@@ -290,9 +291,62 @@ def tune(settings: Settings, run: Callable) -> dict:
     }
 
 
+def _compare(name: CaseName, settings: Settings) -> dict:
+    """The oracle against "follow the money" at its loosest, then with one obstacle removed."""
+    method = ProportionalTracer
+    no_limit = replace(settings, hold_requests=1_000)
+    no_delay = replace(settings, reporting_delay_minutes=0)
+
+    def rule(prepared: PreparedCase) -> float:
+        return play_rule(prepared, lambda _: FollowTheMoney(method), method).saved_share
+
+    prepared = prepare(*name, settings)
+    case, _ = prepared.copy(method)
+    victim = case.victim
+    said = victim.complaints[0]
+    return {
+        "seed": name[0],
+        "tactic": name[1].value,
+        "left_rupees": prepared.left[method] / 100,
+        "complaint_was_right": (said.paid_to, said.amount) == (victim.paid_to, victim.amount),
+        "oracle": play_oracle(prepared, method).saved_share,
+        "rule": rule(prepared),
+        "rule_without_request_limit": rule(prepare(*name, no_limit)),
+        "rule_without_reporting_delay": rule(prepare(*name, no_delay)),
+    }
+
+
+def why_the_gap(settings: Settings, run: Callable) -> dict:
+    """Uses the same practice cases as `tune`. It explains the result and changes nothing."""
+    cases, _ = find_cases(first_seeds(PRACTICE_START), share_out(PRACTICE_CASES), settings, run)
+    rows = list(run(_compare, cases, [settings] * len(cases)))
+    players = "oracle", "rule", "rule_without_request_limit", "rule_without_reporting_delay"
+
+    def averages(chosen: list[dict]) -> dict:
+        return {"cases": len(chosen)} | {p: mean(row[p] for row in chosen) for p in players}
+
+    sizes = {"under 1,000": (0, 1_000), "1,000 to 10,000": (1_000, 10_000)}
+    sizes["10,000 or more"] = 10_000, float("inf")
+    return {
+        "all": averages(rows),
+        "by_rupees_left": {
+            size: averages([row for row in rows if low <= row["left_rupees"] < high])
+            for size, (low, high) in sizes.items()
+        },
+        "by_complaint": {
+            word: averages([row for row in rows if row["complaint_was_right"] is right])
+            for word, right in (("right", True), ("wrong", False))
+        },
+        "each_case": rows,
+    }
+
+
+WORK = {"oracle-check": oracle_check, "tune": tune, "why-the-gap": why_the_gap}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("what", choices=["oracle-check", "tune"])
+    parser.add_argument("what", choices=list(WORK))
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
@@ -301,8 +355,7 @@ def main() -> int:
     settings = sim_settings.load()
     clock = time.perf_counter()
     with ProcessPoolExecutor(args.workers) as pool:
-        work = oracle_check if args.what == "oracle-check" else tune
-        result = work(settings, pool.map)
+        result = WORK[args.what](settings, pool.map)
     path = save_run(
         args.out,
         run
