@@ -1,0 +1,46 @@
+{
+  "run_id": "amlworld-final-models-20261226T035051Z-33832c4",
+  "commit": "33832c4a34fe4838a692a483bc446f4e1513f4d4",
+  "uncommitted_changes": false,
+  "python": "3.12.4",
+  "data_source": "IBM AMLworld HI-Small (synthetic)",
+  "test_days_used": false,
+  "tuning_run": "amlworld-graph-tuning-20261224T171804Z-54158bb",
+  "setting": {
+    "width": 40,
+    "rate": 0.002
+  },
+  "thresholds": {
+    "boosted trees with links": [
+      -0.08122506737709045,
+      -0.28972065448760986,
+      0.2931336462497711,
+      -0.28747662901878357,
+      0.23068463802337646
+    ],
+    "graph network": [
+      1.5919244289398193,
+      1.4533823728561401,
+      1.528397560119629,
+      1.5543186664581299,
+      2.1744983196258545
+    ],
+    "graph network with shuffled links": [
+      0.8450883030891418,
+      0.9299593567848206,
+      0.40672576427459717
+    ]
+  },
+  "files": {
+    "real-seed-1.pt": "f913c4d87c26f96bd30a9c8f672008f3005bd5fd2bc2319cb40e18d8134f3d09",
+    "real-seed-2.pt": "ec206ed5da4b98645461d4ea934e12598baf01301f83289313a6bfe3edbc14ed",
+    "real-seed-3.pt": "6c281eb03942aa04369441bf5d11d2673ee530db4cd37822d48673ce0de8d09d",
+    "real-seed-4.pt": "4cef2354965597a071c52aeecf4a65287a0cd392ecb5a39d246bfdbbca03c2df",
+    "real-seed-5.pt": "3c6458b756952d166c10bd301af810df991c87d1e3b3fa9884ad6b11c4921a8e",
+    "shuffled-seed-1.pt": "7470512aaed2e436ea1f1d342506b5a47bbac19ad82f6c43477163c2a1ac0e9b",
+    "shuffled-seed-2.pt": "065826319334a6604325ab90e80ad8387b470c5e2f22d868301714bffa851486",
+    "shuffled-seed-3.pt": "61fce03ac5d01d0157a9d3b2b32781f888c018eb718b4ee6e08ce2aee423100e",
+    "trees.joblib": "dbcb24d8796ad1711fca30f0a057a7663bad6e9dd644405988fbef008a3ff860",
+    "validation-scores.npz": "0a069dffbde86a1f0156393ed4da0315ba05c95c2c56e5643f79b1b35e586837"
+  }
+}
