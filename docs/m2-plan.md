@@ -285,7 +285,8 @@ measured after step 3.
 | Main runs: about 30,000, with both tracing methods. 12,400 for tuning, the rest on all 1,470 fresh cases | 50 minutes to 5 hours |
 | Thailand's speed, on the same 1,470 cases: about 8,800 runs | 15 to 90 minutes |
 | Checks after the test: 4 timing guesses halved and doubled, and the weaker mule scores. About 25,000 runs, as they also use all 1,470 cases | 40 minutes to 4 hours |
-| Trying every choice on 100 tiny cases | Not estimated yet. Measured in step 4 |
+| Trying every choice on 100 tiny cases | **Measured:** 4 minutes with 5 programs at once |
+| Main runs on the 1,470 fresh cases, about 17,600 | **Updated from step 4:** 15 to 40 minutes with 5 programs at once. The tuning took 8 minutes for 12,400 runs, but the chosen rules are slower than average |
 | Memory | Under 1 GB. Cases run one at a time and only summaries are kept |
 | Disk | Under 200 MB |
 | New packages | None |
@@ -318,7 +319,25 @@ measured after step 3.
    - A full case takes about 0.13 seconds, 0.58 at the slowest, with two runs at once. Memory peaked at 52.4 MB.
    - In 315 of 500 cases only mules' cuts, scraps or money at shops are left. Section 5 now says what happens to those.
    - **Thailand's speed stays as it was,** a check on the same cases. Only about 130 of the 1,470 would still have money to move, most of them "wait, then move", so expect a wide interval.
-4. Rules, mule scores, oracle and scoring. Practice cases only, including the check on the oracle.
+4. Rules, mule scores, oracle and scoring. Practice cases only, including the check on the oracle. **Built, but stopped on a problem.**
+   200 scored practice cases, from run [`m2-tune-20261226T203845Z-3f6d37a`](../runs/m2-tune-20261226T203845Z-3f6d37a.json), with proportional tracing:
+
+   | Player | Best setting | Money saved, average case | Of all rupees left | Harm (budget 0.10) | People / shops held per 100 cases |
+   |---|---|---|---|---|---|
+   | Do nothing | | 0% | 0% | 0 | 0 / 0 |
+   | First account | 100% of the reported amount | 48.1% | 30.8% | 0.026 | 7 / 6 |
+   | **Follow the money (best rule)** | No limits on share or amount | 71.4% | 69.3% | 0.024 | 34 / 106 |
+   | With mule scores, AUC 0.87 | Loosest level, 50%; no limit on amount | 67.3% | 67.5% | 0.019 | 34 / 148 |
+   | Freeze everything (comparison) | | 85.7% | 75.4% | 10.10 | 34 / 107 |
+   | Oracle | | 87.4% | 73.0% | 0.005 | 22 / 52 |
+
+   - **The gap is 16.0 points,** with a 95% interval of 12.0 to 20.1. In rupees it is only 3.7 points.
+   - **The oracle passed its check:** 1.7 points from the best possible on 100 tiny cases (run [`m2-oracle-check-20261226T202308Z-46661fa`](../runs/m2-oracle-check-20261226T202308Z-46661fa.json)).
+   - **The problem: the gap comes from hiding account balances.** `Observation` has no balances, so rules guess them. Told the opening balances, "follow the money" saves 89.6%,
+     2.2 points *more* than the oracle, with harm of 0.019, inside the same budget (run [`m2-why-the-gap-20261226T210419Z-3ef019a`](../runs/m2-why-the-gap-20261226T210419Z-3ef019a.json)).
+     Removing the request limit, or the reporting delay, changes the average by less than 3 points.
+   - So on these cases the gap mostly measures missing balances, not better decisions. And section 4 says a rule beating the oracle at equal harm means the oracle has a flaw.
+   - Nothing has been changed in response. No test case has been made or run.
 5. Freeze everything and rehearse. **You approve opening the test cases.**
 6. Open once, report the round, and update SPEC and the README.
 
