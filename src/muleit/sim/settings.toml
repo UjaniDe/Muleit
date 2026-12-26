@@ -116,3 +116,7 @@ source = "NEFT settles every half hour: https://rbi.org.in/Scripts/FAQView.aspx?
 [batch_credit_minutes]
 value = 120
 source = "NEFT credit is due within 2 hours of the batch: https://rbi.org.in/Scripts/FAQView.aspx?Id=60 Any moment in those 2 hours being equally likely is an ASSUMPTION"
+
+[reporting_delay_minutes]
+value = 15
+source = "ASSUMPTION: how long before a bank reports a payment to the fraud desk. No figure found"

@@ -250,7 +250,8 @@ measured after step 3.
 ## 10. Steps, stopping after each
 
 1. **Tracing.** I write the interface and failing tests. **You write the first version**, and I review it.
-2. World, normal payments and `Observation`, with tests that rules can't see the truth.
+2. World, normal payments and `Observation`, with tests that rules can't see the truth. **Built,** before step 1 because it doesn't need tracing.
+   Complaints and holds join `Observation` when they are built. Every number is in `src/muleit/sim/settings.toml`, with its source or marked `ASSUMPTION`.
 3. The five criminals. Measure the real speed and memory.
 4. Rules, mule scores, oracle and scoring. Practice cases only, including the check on the oracle.
 5. Freeze everything and rehearse. **You approve opening the 500 test cases.**

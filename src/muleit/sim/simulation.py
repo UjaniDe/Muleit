@@ -8,6 +8,8 @@ from muleit.sim.world import World
 
 class Simulation:
     def __init__(self, world: World) -> None:
+        self.now = 0
+        self.banks = {account.name: account.bank for account in world.accounts}
         self.ledger = Ledger()
         for account in world.accounts:
             self.ledger.open_account(account.name, account.opening)
@@ -21,6 +23,7 @@ class Simulation:
 
     def run_until(self, time: int) -> None:
         """Apply everything up to and including `time`."""
+        self.now = max(self.now, time)
         while self._queue.next_time is not None and self._queue.next_time <= time:
             event = self._queue.pop()
             try:

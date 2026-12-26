@@ -46,6 +46,7 @@ class Settings:
     instant_seconds: Range
     batch_every_minutes: int
     batch_credit_minutes: int
+    reporting_delay_minutes: int
 
 
 def _read(path: Path) -> dict[str, dict[str, Any]]:
