@@ -128,6 +128,11 @@ class EventQueue:
     def __len__(self) -> int:
         return len(self._heap)
 
+    @property
+    def next_time(self) -> int | None:
+        """When the next event happens, or None if there is none."""
+        return self._heap[0][0][0] if self._heap else None
+
     def push(self, event: Event) -> bool:
         """Add an event. Returns False, changing nothing, if this exact event was already added.
 

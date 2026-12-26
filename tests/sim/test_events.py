@@ -157,3 +157,12 @@ def test_replay_is_repeatable_in_any_order_with_repeats(data, events):
     repeats = data.draw(st.lists(st.sampled_from(events))) if events else []
     arrival = data.draw(st.permutations(events + repeats))
     assert state(replay(OPENINGS, arrival)) == expected
+
+
+def test_the_queue_says_when_the_next_event_is() -> None:
+    queue = EventQueue()
+    assert queue.next_time is None
+    queue.push(Deposit(9, "late", "a", 1))
+    queue.push(Deposit(4, "early", "a", 1))
+    assert queue.next_time == 4
+    assert queue.pop().time == 4

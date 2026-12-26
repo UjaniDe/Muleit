@@ -54,8 +54,8 @@ value = [7, 23]
 source = "ASSUMPTION: normal customers pay between 7 am and 11 pm"
 
 [person_payments_a_day]
-value = 2.0
-source = "ASSUMPTION"
+value = 1.0
+source = "ASSUMPTION: set so that people spend about what they earn, at Rs 1,260 a payment"
 
 [shop_payments_a_day]
 value = 3.0
