@@ -1,0 +1,1003 @@
+{
+  "run_id": "m2-case-speed-20261226T185948Z-ec6d70e",
+  "commit": "ec6d70e309dc5f04c79bea4d90b509669731b909",
+  "uncommitted_changes": false,
+  "python": "3.12.4",
+  "data_source": "invented world; no real customers",
+  "settings_sha256": "d06e6347884cb6d428aece737b8133b2de6a38a7c3741df96909ea594c3029c2",
+  "first_seed": 20000,
+  "story_seed": 20037,
+  "seconds": 52.2,
+  "peak_memory_mb": 48.5,
+  "result": {
+    "fan-out": {
+      "cases": 100,
+      "seconds_middle": 0.103,
+      "seconds_slowest": 0.1579,
+      "events_middle": 6937.5,
+      "scam_rupees_middle": 9074.99,
+      "criminal_payments_middle": 22.0,
+      "criminal_payments_most": 40,
+      "out_before_complaint_average": 0.857,
+      "out_by_the_end_average": 0.909,
+      "at_shops_by_the_end_average": 0.0
+    },
+    "chain": {
+      "cases": 100,
+      "seconds_middle": 0.0993,
+      "seconds_slowest": 0.2115,
+      "events_middle": 6912.5,
+      "scam_rupees_middle": 9074.99,
+      "criminal_payments_middle": 3.0,
+      "criminal_payments_most": 5,
+      "out_before_complaint_average": 0.813,
+      "out_by_the_end_average": 0.892,
+      "at_shops_by_the_end_average": 0.0
+    },
+    "many small amounts": {
+      "cases": 100,
+      "seconds_middle": 0.1015,
+      "seconds_slowest": 0.1493,
+      "events_middle": 6921.5,
+      "scam_rupees_middle": 9074.99,
+      "criminal_payments_middle": 6.0,
+      "criminal_payments_most": 600,
+      "out_before_complaint_average": 0.886,
+      "out_by_the_end_average": 0.92,
+      "at_shops_by_the_end_average": 0.0
+    },
+    "mix with a shop": {
+      "cases": 100,
+      "seconds_middle": 0.1003,
+      "seconds_slowest": 0.2051,
+      "events_middle": 6962.0,
+      "scam_rupees_middle": 9074.99,
+      "criminal_payments_middle": 25.5,
+      "criminal_payments_most": 547,
+      "out_before_complaint_average": 0.0,
+      "out_by_the_end_average": 0.0,
+      "at_shops_by_the_end_average": 0.941
+    },
+    "wait, then move": {
+      "cases": 100,
+      "seconds_middle": 0.1009,
+      "seconds_slowest": 0.1325,
+      "events_middle": 6930.0,
+      "scam_rupees_middle": 9074.99,
+      "criminal_payments_middle": 18.0,
+      "criminal_payments_most": 40,
+      "out_before_complaint_average": 0.12,
+      "out_by_the_end_average": 0.857,
+      "at_shops_by_the_end_average": 0.0
+    }
+  },
+  "stories": {
+    "fan-out": [
+      {
+        "minutes_after_scam": 0.0,
+        "what": "victim pays",
+        "from": "a0275",
+        "to": "a0266",
+        "rupees": 58026.38
+      },
+      {
+        "minutes_after_scam": 11.3,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0089",
+        "rupees": 7936.98
+      },
+      {
+        "minutes_after_scam": 12.9,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0188",
+        "rupees": 5850.48
+      },
+      {
+        "minutes_after_scam": 14.4,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0012",
+        "rupees": 7143.14
+      },
+      {
+        "minutes_after_scam": 15.7,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0159",
+        "rupees": 6755.77
+      },
+      {
+        "minutes_after_scam": 16.9,
+        "what": "cash",
+        "from": "a0089",
+        "to": null,
+        "rupees": 7600.0
+      },
+      {
+        "minutes_after_scam": 17.0,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0280",
+        "rupees": 8251.36
+      },
+      {
+        "minutes_after_scam": 17.4,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0045",
+        "rupees": 7882.18
+      },
+      {
+        "minutes_after_scam": 18.1,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0042",
+        "rupees": 5814.23
+      },
+      {
+        "minutes_after_scam": 19.3,
+        "what": "cash",
+        "from": "a0045",
+        "to": null,
+        "rupees": 7700.0
+      },
+      {
+        "minutes_after_scam": 19.7,
+        "what": "cash",
+        "from": "a0188",
+        "to": null,
+        "rupees": 5700.0
+      },
+      {
+        "minutes_after_scam": 19.8,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0187",
+        "rupees": 5643.26
+      },
+      {
+        "minutes_after_scam": 21.1,
+        "what": "sent outside",
+        "from": "a0280",
+        "to": null,
+        "rupees": 8012.22
+      },
+      {
+        "minutes_after_scam": 23.0,
+        "what": "cash",
+        "from": "a0012",
+        "to": null,
+        "rupees": 6900.0
+      },
+      {
+        "minutes_after_scam": 23.6,
+        "what": "cash",
+        "from": "a0187",
+        "to": null,
+        "rupees": 5500.0
+      },
+      {
+        "minutes_after_scam": 24.6,
+        "what": "sent outside",
+        "from": "a0042",
+        "to": null,
+        "rupees": 5668.28
+      },
+      {
+        "minutes_after_scam": 48.5,
+        "what": "sent outside",
+        "from": "a0159",
+        "to": null,
+        "rupees": 6590.34
+      },
+      {
+        "minutes_after_scam": 101.3,
+        "what": "complaint",
+        "from": "a0275",
+        "to": "a0266",
+        "rupees": 58026.38
+      }
+    ],
+    "chain": [
+      {
+        "minutes_after_scam": 0.0,
+        "what": "victim pays",
+        "from": "a0275",
+        "to": "a0266",
+        "rupees": 58026.38
+      },
+      {
+        "minutes_after_scam": 15.6,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0089",
+        "rupees": 55277.4
+      },
+      {
+        "minutes_after_scam": 18.3,
+        "what": "pays a mule",
+        "from": "a0089",
+        "to": "a0188",
+        "rupees": 53248.48
+      },
+      {
+        "minutes_after_scam": 23.7,
+        "what": "sent outside",
+        "from": "a0188",
+        "to": null,
+        "rupees": 51399.96
+      },
+      {
+        "minutes_after_scam": 101.3,
+        "what": "complaint",
+        "from": "a0275",
+        "to": "a0266",
+        "rupees": 58026.38
+      }
+    ],
+    "many small amounts": [
+      {
+        "minutes_after_scam": 0.0,
+        "what": "victim pays",
+        "from": "a0275",
+        "to": "a0266",
+        "rupees": 58026.38
+      },
+      {
+        "minutes_after_scam": 30.2,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0089",
+        "rupees": 1766.47
+      },
+      {
+        "minutes_after_scam": 30.6,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0188",
+        "rupees": 842.16
+      },
+      {
+        "minutes_after_scam": 31.3,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0012",
+        "rupees": 3540.76
+      },
+      {
+        "minutes_after_scam": 33.1,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0159",
+        "rupees": 2274.7
+      },
+      {
+        "minutes_after_scam": 34.1,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0280",
+        "rupees": 2149.9
+      },
+      {
+        "minutes_after_scam": 34.5,
+        "what": "sent outside",
+        "from": "a0089",
+        "to": null,
+        "rupees": 1715.27
+      },
+      {
+        "minutes_after_scam": 34.6,
+        "what": "cash",
+        "from": "a0188",
+        "to": null,
+        "rupees": 800.0
+      },
+      {
+        "minutes_after_scam": 34.6,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0045",
+        "rupees": 955.5
+      },
+      {
+        "minutes_after_scam": 35.8,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0042",
+        "rupees": 3011.59
+      },
+      {
+        "minutes_after_scam": 36.4,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0187",
+        "rupees": 2726.74
+      },
+      {
+        "minutes_after_scam": 38.3,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0025",
+        "rupees": 2753.36
+      },
+      {
+        "minutes_after_scam": 39.7,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0102",
+        "rupees": 4569.74
+      },
+      {
+        "minutes_after_scam": 40.8,
+        "what": "sent outside",
+        "from": "a0045",
+        "to": null,
+        "rupees": 942.39
+      },
+      {
+        "minutes_after_scam": 41.3,
+        "what": "cash",
+        "from": "a0280",
+        "to": null,
+        "rupees": 2000.0
+      },
+      {
+        "minutes_after_scam": 41.4,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0114",
+        "rupees": 3750.32
+      },
+      {
+        "minutes_after_scam": 42.1,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0130",
+        "rupees": 1525.09
+      },
+      {
+        "minutes_after_scam": 43.7,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0165",
+        "rupees": 3504.23
+      },
+      {
+        "minutes_after_scam": 44.0,
+        "what": "cash",
+        "from": "a0102",
+        "to": null,
+        "rupees": 4300.0
+      },
+      {
+        "minutes_after_scam": 44.0,
+        "what": "sent outside",
+        "from": "a0114",
+        "to": null,
+        "rupees": 3683.13
+      },
+      {
+        "minutes_after_scam": 44.8,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0016",
+        "rupees": 642.96
+      },
+      {
+        "minutes_after_scam": 45.7,
+        "what": "cash",
+        "from": "a0025",
+        "to": null,
+        "rupees": 2600.0
+      },
+      {
+        "minutes_after_scam": 46.6,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0238",
+        "rupees": 2125.73
+      },
+      {
+        "minutes_after_scam": 48.0,
+        "what": "sent outside",
+        "from": "a0016",
+        "to": null,
+        "rupees": 615.05
+      },
+      {
+        "minutes_after_scam": 48.5,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0030",
+        "rupees": 2910.0
+      },
+      {
+        "minutes_after_scam": 49.0,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0176",
+        "rupees": 2011.77
+      },
+      {
+        "minutes_after_scam": 49.5,
+        "what": "cash",
+        "from": "a0130",
+        "to": null,
+        "rupees": 1400.0
+      },
+      {
+        "minutes_after_scam": 49.6,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0061",
+        "rupees": 2318.07
+      },
+      {
+        "minutes_after_scam": 50.4,
+        "what": "sent outside",
+        "from": "a0030",
+        "to": null,
+        "rupees": 2877.45
+      },
+      {
+        "minutes_after_scam": 50.4,
+        "what": "cash",
+        "from": "a0238",
+        "to": null,
+        "rupees": 2000.0
+      },
+      {
+        "minutes_after_scam": 50.8,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0093",
+        "rupees": 3897.63
+      },
+      {
+        "minutes_after_scam": 51.7,
+        "what": "cash",
+        "from": "a0187",
+        "to": null,
+        "rupees": 2600.0
+      },
+      {
+        "minutes_after_scam": 52.8,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0217",
+        "rupees": 4044.14
+      },
+      {
+        "minutes_after_scam": 53.4,
+        "what": "cash",
+        "from": "a0093",
+        "to": null,
+        "rupees": 3700.0
+      },
+      {
+        "minutes_after_scam": 54.3,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0001",
+        "rupees": 3956.54
+      },
+      {
+        "minutes_after_scam": 56.0,
+        "what": "cash",
+        "from": "a0042",
+        "to": null,
+        "rupees": 2900.0
+      },
+      {
+        "minutes_after_scam": 56.7,
+        "what": "sent outside",
+        "from": "a0001",
+        "to": null,
+        "rupees": 3800.24
+      },
+      {
+        "minutes_after_scam": 58.5,
+        "what": "sent outside",
+        "from": "a0217",
+        "to": null,
+        "rupees": 3929.95
+      },
+      {
+        "minutes_after_scam": 60.1,
+        "what": "cash",
+        "from": "a0176",
+        "to": null,
+        "rupees": 1900.0
+      },
+      {
+        "minutes_after_scam": 68.1,
+        "what": "cash",
+        "from": "a0061",
+        "to": null,
+        "rupees": 2200.0
+      },
+      {
+        "minutes_after_scam": 89.8,
+        "what": "sent outside",
+        "from": "a0012",
+        "to": null,
+        "rupees": 3461.85
+      },
+      {
+        "minutes_after_scam": 96.4,
+        "what": "sent outside",
+        "from": "a0165",
+        "to": null,
+        "rupees": 3445.13
+      },
+      {
+        "minutes_after_scam": 101.3,
+        "what": "complaint",
+        "from": "a0275",
+        "to": "a0266",
+        "rupees": 58026.38
+      },
+      {
+        "minutes_after_scam": 147.4,
+        "what": "sent outside",
+        "from": "a0159",
+        "to": null,
+        "rupees": 2216.39
+      }
+    ],
+    "mix with a shop": [
+      {
+        "minutes_after_scam": 0.0,
+        "what": "victim pays",
+        "from": "a0275",
+        "to": "a0266",
+        "rupees": 58026.38
+      },
+      {
+        "minutes_after_scam": 11.3,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0089",
+        "rupees": 7936.98
+      },
+      {
+        "minutes_after_scam": 12.9,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0188",
+        "rupees": 5850.48
+      },
+      {
+        "minutes_after_scam": 14.4,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0012",
+        "rupees": 7143.14
+      },
+      {
+        "minutes_after_scam": 15.7,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0159",
+        "rupees": 6755.77
+      },
+      {
+        "minutes_after_scam": 17.0,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0280",
+        "rupees": 8251.36
+      },
+      {
+        "minutes_after_scam": 17.4,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0045",
+        "rupees": 7882.18
+      },
+      {
+        "minutes_after_scam": 18.0,
+        "what": "pays a shop",
+        "from": "a0089",
+        "to": "a0259",
+        "rupees": 1197.71
+      },
+      {
+        "minutes_after_scam": 18.1,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0042",
+        "rupees": 5814.23
+      },
+      {
+        "minutes_after_scam": 19.8,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0187",
+        "rupees": 5643.26
+      },
+      {
+        "minutes_after_scam": 20.7,
+        "what": "pays a shop",
+        "from": "a0042",
+        "to": "a0027",
+        "rupees": 735.3
+      },
+      {
+        "minutes_after_scam": 22.3,
+        "what": "pays a shop",
+        "from": "a0187",
+        "to": "a0196",
+        "rupees": 2254.75
+      },
+      {
+        "minutes_after_scam": 24.5,
+        "what": "pays a shop",
+        "from": "a0159",
+        "to": "a0113",
+        "rupees": 2548.39
+      },
+      {
+        "minutes_after_scam": 28.0,
+        "what": "pays a shop",
+        "from": "a0042",
+        "to": "a0171",
+        "rupees": 332.83
+      },
+      {
+        "minutes_after_scam": 31.2,
+        "what": "pays a shop",
+        "from": "a0089",
+        "to": "a0116",
+        "rupees": 634.54
+      },
+      {
+        "minutes_after_scam": 31.4,
+        "what": "pays a shop",
+        "from": "a0045",
+        "to": "a0027",
+        "rupees": 3108.89
+      },
+      {
+        "minutes_after_scam": 32.0,
+        "what": "pays a shop",
+        "from": "a0159",
+        "to": "a0073",
+        "rupees": 1314.24
+      },
+      {
+        "minutes_after_scam": 32.5,
+        "what": "pays a shop",
+        "from": "a0042",
+        "to": "a0223",
+        "rupees": 1981.39
+      },
+      {
+        "minutes_after_scam": 33.2,
+        "what": "pays a shop",
+        "from": "a0187",
+        "to": "a0141",
+        "rupees": 432.23
+      },
+      {
+        "minutes_after_scam": 33.3,
+        "what": "pays a shop",
+        "from": "a0045",
+        "to": "a0141",
+        "rupees": 1497.69
+      },
+      {
+        "minutes_after_scam": 35.9,
+        "what": "pays a shop",
+        "from": "a0188",
+        "to": "a0162",
+        "rupees": 2599.52
+      },
+      {
+        "minutes_after_scam": 36.1,
+        "what": "pays a shop",
+        "from": "a0045",
+        "to": "a0285",
+        "rupees": 2783.55
+      },
+      {
+        "minutes_after_scam": 37.7,
+        "what": "pays a shop",
+        "from": "a0089",
+        "to": "a0113",
+        "rupees": 2807.2
+      },
+      {
+        "minutes_after_scam": 39.1,
+        "what": "pays a shop",
+        "from": "a0187",
+        "to": "a0139",
+        "rupees": 2459.99
+      },
+      {
+        "minutes_after_scam": 39.5,
+        "what": "pays a shop",
+        "from": "a0280",
+        "to": "a0023",
+        "rupees": 1406.17
+      },
+      {
+        "minutes_after_scam": 39.7,
+        "what": "pays a shop",
+        "from": "a0188",
+        "to": "a0027",
+        "rupees": 1653.8
+      },
+      {
+        "minutes_after_scam": 42.2,
+        "what": "pays a shop",
+        "from": "a0280",
+        "to": "a0023",
+        "rupees": 2329.13
+      },
+      {
+        "minutes_after_scam": 45.8,
+        "what": "pays a shop",
+        "from": "a0045",
+        "to": "a0006",
+        "rupees": 185.87
+      },
+      {
+        "minutes_after_scam": 46.1,
+        "what": "pays a shop",
+        "from": "a0089",
+        "to": "a0052",
+        "rupees": 1508.48
+      },
+      {
+        "minutes_after_scam": 49.6,
+        "what": "pays a shop",
+        "from": "a0187",
+        "to": "a0196",
+        "rupees": 363.62
+      },
+      {
+        "minutes_after_scam": 52.1,
+        "what": "pays a shop",
+        "from": "a0159",
+        "to": "a0285",
+        "rupees": 577.49
+      },
+      {
+        "minutes_after_scam": 55.4,
+        "what": "pays a shop",
+        "from": "a0188",
+        "to": "a0139",
+        "rupees": 970.67
+      },
+      {
+        "minutes_after_scam": 55.5,
+        "what": "pays a shop",
+        "from": "a0089",
+        "to": "a0052",
+        "rupees": 1529.31
+      },
+      {
+        "minutes_after_scam": 57.1,
+        "what": "pays a shop",
+        "from": "a0159",
+        "to": "a0087",
+        "rupees": 1671.76
+      },
+      {
+        "minutes_after_scam": 63.2,
+        "what": "pays a shop",
+        "from": "a0280",
+        "to": "a0287",
+        "rupees": 2551.55
+      },
+      {
+        "minutes_after_scam": 78.6,
+        "what": "pays a shop",
+        "from": "a0042",
+        "to": "a0294",
+        "rupees": 2512.35
+      },
+      {
+        "minutes_after_scam": 83.8,
+        "what": "pays a shop",
+        "from": "a0188",
+        "to": "a0023",
+        "rupees": 348.66
+      },
+      {
+        "minutes_after_scam": 84.1,
+        "what": "pays a shop",
+        "from": "a0159",
+        "to": "a0294",
+        "rupees": 256.22
+      },
+      {
+        "minutes_after_scam": 86.4,
+        "what": "pays a shop",
+        "from": "a0280",
+        "to": "a0023",
+        "rupees": 956.01
+      },
+      {
+        "minutes_after_scam": 88.9,
+        "what": "pays a shop",
+        "from": "a0280",
+        "to": "a0027",
+        "rupees": 895.66
+      },
+      {
+        "minutes_after_scam": 98.9,
+        "what": "pays a shop",
+        "from": "a0159",
+        "to": "a0052",
+        "rupees": 95.15
+      },
+      {
+        "minutes_after_scam": 101.3,
+        "what": "complaint",
+        "from": "a0275",
+        "to": "a0266",
+        "rupees": 58026.38
+      },
+      {
+        "minutes_after_scam": 128.8,
+        "what": "pays a shop",
+        "from": "a0012",
+        "to": "a0059",
+        "rupees": 2039.67
+      },
+      {
+        "minutes_after_scam": 145.8,
+        "what": "pays a shop",
+        "from": "a0012",
+        "to": "a0249",
+        "rupees": 1408.23
+      },
+      {
+        "minutes_after_scam": 183.8,
+        "what": "pays a shop",
+        "from": "a0012",
+        "to": "a0073",
+        "rupees": 2820.02
+      },
+      {
+        "minutes_after_scam": 187.3,
+        "what": "pays a shop",
+        "from": "a0012",
+        "to": "a0141",
+        "rupees": 735.79
+      }
+    ],
+    "wait, then move": [
+      {
+        "minutes_after_scam": 0.0,
+        "what": "victim pays",
+        "from": "a0275",
+        "to": "a0266",
+        "rupees": 58026.38
+      },
+      {
+        "minutes_after_scam": 101.3,
+        "what": "complaint",
+        "from": "a0275",
+        "to": "a0266",
+        "rupees": 58026.38
+      },
+      {
+        "minutes_after_scam": 1966.8,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0089",
+        "rupees": 5794.35
+      },
+      {
+        "minutes_after_scam": 1968.2,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0188",
+        "rupees": 7074.63
+      },
+      {
+        "minutes_after_scam": 1969.3,
+        "what": "cash",
+        "from": "a0089",
+        "to": null,
+        "rupees": 5600.0
+      },
+      {
+        "minutes_after_scam": 1969.5,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0012",
+        "rupees": 6690.96
+      },
+      {
+        "minutes_after_scam": 1969.9,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0159",
+        "rupees": 8172.21
+      },
+      {
+        "minutes_after_scam": 1970.6,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0280",
+        "rupees": 7806.59
+      },
+      {
+        "minutes_after_scam": 1972.3,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0045",
+        "rupees": 5758.45
+      },
+      {
+        "minutes_after_scam": 1973.3,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0042",
+        "rupees": 5589.13
+      },
+      {
+        "minutes_after_scam": 1973.8,
+        "what": "pays a mule",
+        "from": "a0266",
+        "to": "a0187",
+        "rupees": 8391.08
+      },
+      {
+        "minutes_after_scam": 1975.9,
+        "what": "sent outside",
+        "from": "a0280",
+        "to": null,
+        "rupees": 7429.13
+      },
+      {
+        "minutes_after_scam": 1977.9,
+        "what": "sent outside",
+        "from": "a0159",
+        "to": null,
+        "rupees": 8028.44
+      },
+      {
+        "minutes_after_scam": 1978.8,
+        "what": "cash",
+        "from": "a0188",
+        "to": null,
+        "rupees": 6700.0
+      },
+      {
+        "minutes_after_scam": 1980.4,
+        "what": "cash",
+        "from": "a0045",
+        "to": null,
+        "rupees": 5500.0
+      },
+      {
+        "minutes_after_scam": 1989.0,
+        "what": "sent outside",
+        "from": "a0042",
+        "to": null,
+        "rupees": 5499.99
+      },
+      {
+        "minutes_after_scam": 1995.3,
+        "what": "sent outside",
+        "from": "a0012",
+        "to": null,
+        "rupees": 6585.45
+      },
+      {
+        "minutes_after_scam": 2034.7,
+        "what": "cash",
+        "from": "a0187",
+        "to": null,
+        "rupees": 8100.0
+      }
+    ]
+  }
+}

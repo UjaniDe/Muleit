@@ -252,7 +252,11 @@ measured after step 3.
 1. **Tracing.** I write the interface and failing tests. **You write the first version**, and I review it.
 2. World, normal payments and `Observation`, with tests that rules can't see the truth. **Built,** before step 1 because it doesn't need tracing.
    Complaints and holds join `Observation` when they are built. Every number is in `src/muleit/sim/settings.toml`, with its source or marked `ASSUMPTION`.
-3. The five criminals. Measure the real speed and memory.
+3. The five criminals. Measure the real speed and memory. **Built.** Run
+   [`m2-case-speed-20261226T185948Z-ec6d70e`](../runs/m2-case-speed-20261226T185948Z-ec6d70e.json), 100 cases for each tactic, seeds 20000 to 20099:
+   - A full case takes about 0.10 seconds, 0.21 at the slowest. The whole run peaked at 48.5 MB. Tracing, rules and the oracle will add to this.
+   - **Warning for the gate:** with the guessed timings, 81 to 89% of the money is already out of the system when the victim complains, on average, for the three
+     tuning tactics. For "wait, then move" it is 12%. So in many cases there may be little left for any player to save. No number was changed because of this.
 4. Rules, mule scores, oracle and scoring. Practice cases only, including the check on the oracle.
 5. Freeze everything and rehearse. **You approve opening the 500 test cases.**
 6. Open once, report the round, and update SPEC and the README.
