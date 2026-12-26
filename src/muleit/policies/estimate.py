@@ -1,14 +1,15 @@
 """Where a rule thinks the stolen money is, worked out only from what it has been told.
 
-Three things are missing from the reports, so they are filled in the simplest way:
+Some things are missing from the reports, so they are filled in the simplest way:
 
-- Opening balances. If an account pays out more than we saw arrive, the rest was there already.
+- Opening balances, if banks don't share them. If an account pays out more than we saw arrive, the
+  rest was there already.
 - When a payment arrives. Money is treated as arriving when it is sent.
 - Which payment a complaint is about, if the details don't match exactly.
 """
 
 from collections import defaultdict
-from collections.abc import Callable, Mapping
+from collections.abc import Callable
 
 from muleit.ledger.tracing import Tracer
 from muleit.ledger.trail import MoneyTrail
@@ -16,13 +17,9 @@ from muleit.sim.observation import Observation, SeenComplaint, SeenHold, SeenPay
 
 
 class MoneyEstimate:
-    def __init__(
-        self, new_tracer: Callable[[], Tracer], openings: Mapping[str, int] | None = None
-    ) -> None:
-        """`openings` are the balances before the first report, if someone knows them. No rule in
-        the main comparison does."""
+    def __init__(self, new_tracer: Callable[[], Tracer]) -> None:
         self._new_tracer = new_tracer
-        self._openings = openings or {}
+        self._openings: dict[str, int] = {}
         self._sent: defaultdict[str, list[SeenPayment]] = defaultdict(list)
         self._sorted_payments = 0
         self._claimed: set[str] = set()
@@ -54,6 +51,9 @@ class MoneyEstimate:
         return hold.request_id in self._counted
 
     def update(self, observation: Observation) -> None:
+        if observation.openings and not self._openings:
+            self._openings = dict(observation.openings)
+            self._start_again()
         for payment in observation.payments[self._sorted_payments :]:
             if payment.source and payment.dest:
                 self._sent[payment.source].append(payment)

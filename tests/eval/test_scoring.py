@@ -40,12 +40,12 @@ def test_harm_is_rupee_hours_against_the_money_left_for_a_day() -> None:
     assert summarise([one])["harm"] == pytest.approx(0.10)
 
 
-def test_harm_is_added_up_over_cases_before_dividing() -> None:
+def test_harm_counts_every_case_equally_like_money_saved() -> None:
     small = score(left=100, paise_hours=100 * 24.0)
     large = score(left=9_900, paise_hours=0.0)
     summary = summarise([small, large])
-    assert summary["harm"] == pytest.approx(0.01)
-    assert summary["harm_average_of_cases"] == pytest.approx(0.5)
+    assert summary["harm"] == pytest.approx(0.5)
+    assert summary["harm_in_rupees"] == pytest.approx(0.01)
 
 
 def test_people_are_counted_per_hundred_cases_and_shops_apart() -> None:
@@ -127,4 +127,5 @@ def test_a_case_with_nothing_left_to_save_is_counted_but_not_averaged() -> None:
     summary = summarise([nothing, score(500, 1_000)])
     assert (summary["cases"], summary["cases_with_nothing_left"]) == (2, 1)
     assert summary["money_saved"] == 0.5
-    assert summary["harm"] == pytest.approx(0.1)  # its harm still counts
+    assert summary["harm"] == 0  # it has no share to average, but its harm isn't lost
+    assert summary["harm_in_rupees"] == pytest.approx(0.1)

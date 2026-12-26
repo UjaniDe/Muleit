@@ -1,6 +1,7 @@
 """Small stories with sums done by hand. A rule is given only what it would really see."""
 
 import ast
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -188,6 +189,15 @@ def test_e13_no_pointless_holds_when_all_the_money_has_gone(method) -> None:
 def test_knowing_the_opening_balance_changes_where_the_money_seems_to_be() -> None:
     # The mule had 9,000 of its own, so only a tenth of the 1,000 it sends on is stolen.
     payments = [SCAM, ("p1", 20, "m1", "m2", 1_000)]
-    told = FollowTheMoney(ProportionalTracer, openings={"m1": 9_000})
-    assert asked(FollowTheMoney(ProportionalTracer), seen(payments)) == {"m2": 1_000}
-    assert asked(told, seen(payments)) == {"m1": 900, "m2": 100}
+    hidden = seen(payments)
+    shown = replace(hidden, openings=(("m1", 9_000), ("m2", 0), ("victim", 1_000)))
+    assert asked(FollowTheMoney(ProportionalTracer), hidden) == {"m2": 1_000}
+    assert asked(FollowTheMoney(ProportionalTracer), shown) == {"m1": 900, "m2": 100}
+
+
+def test_with_balances_the_estimate_is_the_same_before_and_after_a_late_complaint() -> None:
+    payments = [SCAM, ("p1", 20, "m1", "m2", 1_000)]
+    openings = (("m1", 9_000), ("m2", 0), ("victim", 1_000))
+    rule = FollowTheMoney(ProportionalTracer)
+    assert asked(rule, replace(seen(payments, complaints=[]), openings=openings)) == {}
+    assert asked(rule, replace(seen(payments), openings=openings)) == {"m1": 900, "m2": 100}

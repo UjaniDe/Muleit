@@ -55,15 +55,21 @@ class _Place:
 
 
 class Oracle:
-    def __init__(self, case: Case, truth: Truth, left: int, settings: Settings) -> None:
-        """`left` is the stolen money in the system at the complaint, which sets the budget."""
+    def __init__(
+        self, case: Case, truth: Truth, left: int, settings: Settings, room: float
+    ) -> None:
+        """`left` is the stolen money in the system at the complaint. `room` is the most harm it may
+        do in this case, in the same units as the harm budget."""
         self._case = case
         self._truth = truth
         self._settings = settings
         self._kinds = {account.name: account.kind for account in case.world.accounts}
         # As if held for the whole case. Otherwise it could wait for the last hour, when holding
         # anyone's money costs almost nothing, which no real bank could do.
-        self._innocent_room = int(settings.harm_budget * left * 24 / settings.hours_after_complaint)
+        self._harm_of_a_paisa = settings.hours_after_complaint / 24 / left if left else 0.0
+        self._room = room
+        self.charged = 0.0
+        """The harm it has allowed for so far, at that price. The real harm is never more."""
 
     def requests(self, holds: tuple[SeenHold, ...], requests_left: int) -> list[HoldRequest]:
         """Called each time the stolen money moves or a bank answers."""
@@ -108,17 +114,19 @@ class Oracle:
         usual: float,
         requests_left: int,
     ) -> list[HoldRequest]:
-        """The largest amount in an innocent account, as far as the harm budget allows."""
+        """Stolen money in innocent accounts, largest first, as far as the harm budget allows."""
         innocent = [a for a in amounts if not self._kinds[a].is_mule and amounts[a] > 0]
-        if not innocent:
-            return []
-        account = max(innocent, key=lambda a: (amounts[a], a))
-        amount = min(amounts[account], self._innocent_room)
-        keep = worth_keeping_back([arriving], on_the_move, usual, requests_left)
-        if amount < 1 or amount < keep:
-            return []
-        self._innocent_room -= amount
-        return [HoldRequest(account, amount)]
+        innocent.sort(key=lambda account: (-amounts[account], account))
+        chosen: list[HoldRequest] = []
+        for account in innocent[:requests_left]:
+            affordable = (self._room - self.charged) / self._harm_of_a_paisa
+            amount = amounts[account] if amounts[account] <= affordable else int(affordable)
+            keep = worth_keeping_back([arriving], on_the_move, usual, requests_left - len(chosen))
+            if amount < 1 or amount < keep:
+                break
+            self.charged += amount * self._harm_of_a_paisa
+            chosen.append(HoldRequest(account, amount))
+        return chosen
 
     def _delay(self, account: str) -> int:
         return self._case.bank_delays[self._case.simulation.banks[account]]

@@ -31,6 +31,7 @@ class Simulation:
     def __init__(self, world: World, settings: Settings) -> None:
         self.now = 0
         self.banks = {account.name: account.bank for account in world.accounts}
+        self.openings = {account.name: account.opening for account in world.accounts}
         self.ledger = Ledger()
         for account in world.accounts:
             self.ledger.open_account(account.name, account.opening)

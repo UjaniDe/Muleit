@@ -86,7 +86,8 @@ def create_case(rng: np.random.Generator, tactic: Tactic, settings: Settings) ->
 def _give_savings(world: World, victim: Victim, normal: list[Event]) -> World:
     """The victim must have the money that is taken, after everything they spend before it.
 
-    Added to the opening balance, which no rule can see. A deposit just before would be a clue.
+    Added to the opening balance. A deposit just before the scam would be a clue. A rule may see the
+    balance, but it says nothing about who the mules are.
     """
     spent = sum(
         event.amount

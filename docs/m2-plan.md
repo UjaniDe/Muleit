@@ -67,7 +67,9 @@ Every player, including the oracle, gets the same limit of 10 hold requests a ca
 
 - A rule may act whenever something new reaches the desk: a complaint, a reported payment or a bank's answer. If it wants more holds than it has requests left, the largest amounts go first.
 - **Matching a complaint to a payment:** account and amount both right; otherwise the right account and the closest amount; otherwise the same amount to anyone. If nothing fits, nothing is held.
-- **Balances aren't reported,** so a rule works them out. If an account pays out more than was seen arriving, the rest must have been there already. That can make the stolen share look too high.
+- **Rules are told every account's opening balance** in the main comparison (changed on 27 December, see section 11). With the reported payments, that gives any later balance.
+  **This is generous:** it means one desk seeing balances at all 5 banks. A real bank sees only its own customers'.
+- **The hidden-balances version is reported beside it.** There a rule works balances out: if an account pays out more than was seen arriving, the rest must have been there already.
 - It never asks twice for the same money. If the bank found less than was asked for, it waits until the reports have caught up.
 - **"Freeze everything"** asks for all the money in each traced account at that moment. Money that arrives later isn't blocked unless some of it is stolen.
 - Each bank's delay is drawn once per case, evenly between 30 minutes and 6 hours.
@@ -104,7 +106,7 @@ The oracle plays the same game with the answers in front of it.
 | | Rules | Oracle |
 |---|---|---|
 | Who is a mule | No; rule 4 has an imperfect score | **Yes** |
-| Stolen amount in each account | Estimate, from reported payments | **Exact** |
+| Stolen amount in each account | Estimate, from balances and reported payments | **Exact** |
 | Reporting delay | Yes | **None** |
 | How fast mules usually move money | No | **Yes, on average** |
 | Bank delay before a hold works | Yes | Yes |
@@ -118,7 +120,7 @@ Each time money moves, it does this:
 1. List every mule account that has stolen money now.
 2. For each, work out: **stolen amount × the chance it is still there when the bank acts.** The chance comes from the simulator's usual timings.
 3. Ask for a hold on the highest one, for the exact stolen amount.
-4. If no mule account is worth holding, look at innocent accounts holding stolen money, such as a shop. Hold only while the case stays inside the harm budget.
+4. If no mule account is worth holding, look at innocent accounts holding stolen money, such as shops. Hold as many as are worth it, largest first, while the harm budget allows.
 5. Keep requests back only when all 10 could still be needed. Otherwise there is no reason to wait.
 
 *Example:* account A has ₹50,000 and usually empties in 10 minutes. B has ₹20,000 and usually empties in a day. If the bank takes an hour, B is the better choice.
@@ -126,7 +128,10 @@ Each time money moves, it does this:
 **In detail,** settled on 27 December 2026 before the oracle was run on any case that counts:
 
 - **Step 2:** the chance uses how long the money has already been in the account. Money that has sat for a day is less likely to leave in the next hour than money that just arrived.
-- **Step 4:** innocent money is counted as if held for all 72 hours. Otherwise the oracle could wait until the last hour, when holding anyone's money costs almost nothing. No real bank could do that.
+- **Step 4, the budget:** the same as the rules', measured the same way: average harm per case. The oracle plays the cases one tactic at a time in turn, and its average so far may not pass 0.10 after any case.
+  Room that one case doesn't use is there for the next. Nothing here is tuned. (Changed on 27 December, see section 11.)
+- **Step 4, no gain from waiting:** before a hold, innocent money is priced as if held for all 72 hours, whenever it is asked for. Otherwise the oracle could wait until the last hour, when holding
+  anyone's money costs almost nothing. No real bank could do that.
 - **Step 5:** before each request, it works out what its last request would save if kept. That is the best of the other places the money is now, and the places it may go if a hold comes too late. It asks only if the hold is worth at least that much.
 - It never asks for more than the stolen money in the account at that moment, and never before the victim complains.
 
@@ -192,8 +197,8 @@ are tricked into it. False complaints count towards harm.
 (`ASSUMPTION`, approved before any result). That is like blocking innocent money worth a tenth of the stolen amount for one day. Results at 0.02 and 0.50 are shown too, but decide nothing.
 The budget is checked on the scored cases, the same ones as the headline. Harm in the too-late cases is reported beside it.
 
-**How harm is added up,** fixed on 27 December 2026 before any rule was run: rupee-hours are summed over the scored cases, then divided by the sum of
-stolen money left × 24 hours. Averaging each case's own ratio instead would let one case with ₹5 left decide everything. That average is reported beside it.
+**How harm is added up:** each case gets its own ratio, and the budget is checked on the average over the scored cases. Money saved is averaged the same way, so both count every case equally.
+The rupee version is reported beside it: all rupee-hours added up, then divided by all stolen money left × 24 hours. (Changed on 27 December, see section 11.) One very small case can still weigh heavily in the average.
 All money held in an innocent account counts as harm, including the stolen part a shop received in good faith.
 
 ## 6. The pass mark
@@ -319,7 +324,7 @@ measured after step 3.
    - A full case takes about 0.13 seconds, 0.58 at the slowest, with two runs at once. Memory peaked at 52.4 MB.
    - In 315 of 500 cases only mules' cuts, scraps or money at shops are left. Section 5 now says what happens to those.
    - **Thailand's speed stays as it was,** a check on the same cases. Only about 130 of the 1,470 would still have money to move, most of them "wait, then move", so expect a wide interval.
-4. Rules, mule scores, oracle and scoring. Practice cases only, including the check on the oracle. **Built, but stopped on a problem.**
+4. Rules, mule scores, oracle and scoring. Practice cases only, including the check on the oracle. **Built. The first tuning stopped on a problem:**
    200 scored practice cases, from run [`m2-tune-20261226T203845Z-3f6d37a`](../runs/m2-tune-20261226T203845Z-3f6d37a.json), with proportional tracing:
 
    | Player | Best setting | Money saved, average case | Of all rupees left | Harm (budget 0.10) | People / shops held per 100 cases |
@@ -337,7 +342,7 @@ measured after step 3.
      2.2 points *more* than the oracle, with harm of 0.019, inside the same budget (run [`m2-why-the-gap-20261226T210419Z-3ef019a`](../runs/m2-why-the-gap-20261226T210419Z-3ef019a.json)).
      Removing the request limit, or the reporting delay, changes the average by less than 3 points.
    - So on these cases the gap mostly measures missing balances, not better decisions. And section 4 says a rule beating the oracle at equal harm means the oracle has a flaw.
-   - Nothing has been changed in response. No test case has been made or run.
+   - The changes that followed are in section 11. This table is kept as the first result.
 5. Freeze everything and rehearse. **You approve opening the test cases.**
 6. Open once, report the round, and update SPEC and the README.
 
@@ -361,7 +366,22 @@ are the best chance to replace guessed delays with real ones.
 or oracle existed, so before any result. The first version set a case aside only if nothing at all was left, which mules' cuts made almost impossible.
 The 15-point pass mark, the 0.10 harm budget and the Thai check did not change.
 
-The first two and the last differ from SPEC. SPEC is updated in step 6, and until then this plan applies.
+### Changes after practice results, 27 December 2026
+
+These three came **after** seeing results on the 200 practice cases, but **before any test case was made or run**. Both problems were saved as a run before anything was fixed:
+[`m2-why-the-gap-20261226T212753Z-0dac642`](../runs/m2-why-the-gap-20261226T212753Z-0dac642.json).
+
+| What was wrong | What that run shows | Change |
+|---|---|---|
+| Rules had to guess balances, which made most of the gap | Told balances, "follow the money" went from 71.4% to 89.6% | Rules are told balances in the main comparison. Hidden balances are reported beside it |
+| Money saved counted cases equally, but harm was added up in rupees. One large case could hide harm in many small ones | Harm per case averages 0.160 for "follow the money", 0.136 with balances and 0.015 for the oracle, but 0.024, 0.019 and 0.005 in rupees | The 0.10 budget is checked on the average per case |
+| The oracle had a small limit on innocent accounts in every case, while rules were only checked on the total. It also held one innocent account at a time | Without that limit it went from 87.4% to 89.3%, at 0.069 harm per case | The oracle gets the same budget, measured the same way, and may hold several at once |
+
+The 15-point pass mark, the 0.10 budget, the settings tried and the cases are unchanged. None of this was chosen to make the gap bigger; the first and last make it smaller.
+
+**A new condition:** the oracle must not lose to any rule inside the same budget on the full practice cases. If it does, no test case is opened.
+
+The harm budget, the move to M3 and the choice of scored cases differ from SPEC, as do the changes above. SPEC is updated in step 6, and until then this plan applies.
 
 ## Sources
 

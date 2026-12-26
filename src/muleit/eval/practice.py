@@ -2,7 +2,6 @@
 
     uv run python -m muleit.eval.practice oracle-check --out runs/
     uv run python -m muleit.eval.practice tune --out runs/
-    uv run python -m muleit.eval.practice why-the-gap --out runs/
 
 The test cases are not made or run here. Seeds from `LOCKED_FOR_THE_TEST` up are kept for them.
 """
@@ -12,20 +11,22 @@ import hashlib
 import os
 import sys
 import time
+from collections import Counter
 from collections.abc import Callable, Iterable, Mapping
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from itertools import product
+from math import inf
 from pathlib import Path
 from statistics import mean
 
 import numpy as np
 
-from muleit.eval.oracle_check import best_with_hindsight, tiny_settings
-from muleit.eval.play import METHODS, PreparedCase, play_oracle, play_rule, prepare
+from muleit.eval.oracle_check import Best, best_with_hindsight, tiny_settings
+from muleit.eval.play import METHODS, finish_oracle, play_rule, prepare
 from muleit.eval.runs import save_run, start_run
 from muleit.eval.scoring import Score, summarise
-from muleit.ledger.tracing import ProportionalTracer, Tracer
+from muleit.ledger.tracing import FirstInFirstOutTracer, ProportionalTracer, Tracer
 from muleit.policies.base import Rule
 from muleit.policies.rules import DoNothing, FirstAccount, FollowTheMoney, FreezeEverything
 from muleit.sim import settings as sim_settings
@@ -69,6 +70,9 @@ class Player:
         return FollowTheMoney(method, **choices)
 
 
+FREEZE = Player("freeze everything")
+
+
 def rule_settings() -> list[Player]:
     """Every setting in docs/m2-plan.md section 3, and no others."""
     amounts = 0, 50_000, 500_000
@@ -83,7 +87,7 @@ def rule_settings() -> list[Player]:
             Player("with mule scores", (("flags", flags), ("least_amount", amount)))
             for flags, amount in product((0.50, 0.20, 0.05, 0.01), amounts)
         ),
-        Player("freeze everything"),
+        FREEZE,
     ]
 
 
@@ -146,45 +150,92 @@ Results = dict[tuple[str, str], Score]
 """By the method's name and the player's name."""
 
 
-def _play_all(name: CaseName, players: list[Player], auc: float, settings: Settings) -> Results:
+def _play_rules(
+    name: CaseName, players: list[Player], auc: float, show_balances: bool, settings: Settings
+) -> Results:
     prepared = prepare(*name, settings)
-    scores: Results = {}
-    for method in METHODS:
-        for player in players:
-            scores[method.__name__, player.name] = play_rule(
-                prepared,
-                lambda case, player=player, method=method: player.make(case, method, auc, settings),
-                method,
-            )
-        scores[method.__name__, ORACLE] = play_oracle(prepared, method)
-    return scores
-
-
-def _check_oracle(name: CaseName, settings: Settings) -> dict:
-    method = ProportionalTracer
-    prepared = prepare(*name, settings)
-    left = prepared.left[method]
-    best = best_with_hindsight(prepared, method)
     return {
-        "seed": name[0],
-        "tactic": name[1].value,
-        "left_paise": left,
-        "oracle": play_oracle(prepared, method).saved_share,
-        "best": best.saved_paise / left,
-        "best_from_mules": best.from_mules_paise / left,
-        "tried": best.tried,
+        (method.__name__, player.name): play_rule(
+            prepared,
+            lambda case, player=player, method=method: player.make(case, method, auc, settings),
+            method,
+            show_balances,
+        )
+        for method in METHODS
+        for player in players
     }
+
+
+def _play_oracle(
+    name: CaseName, method: type[Tracer], settings: Settings, room: float
+) -> tuple[Score, float]:
+    finished = finish_oracle(prepare(*name, settings), method, room)
+    return finished.score, finished.charged
+
+
+def take_turns(cases: list[CaseName]) -> list[CaseName]:
+    """One case from each tactic, then the next from each, so that no tactic goes first."""
+    seen: Counter[Tactic] = Counter()
+    turns = {}
+    for case in cases:
+        turns[case] = seen[case[1]]
+        seen[case[1]] += 1
+    return sorted(cases, key=lambda case: turns[case])
+
+
+def oracle_scores(
+    cases: list[CaseName], method: type[Tracer], settings: Settings, run: Callable
+) -> list[Score]:
+    """The oracle has the same budget as the rules: its average harm over the cases. It plays them
+    in turn, and that average may not pass the budget after any of them.
+
+    What it did only depends on its room when it wanted more, so every case is first played with no
+    limit, at the same time, and only the ones that need it are played again.
+    """
+    n = len(cases)
+    free = list(run(_play_oracle, cases, [method] * n, [settings] * n, [inf] * n))
+    scores = dict(zip(cases, free, strict=True))
+    spent, played = 0.0, 0
+    for case in take_turns(cases):
+        score, charged = scores[case]
+        if not score.left_paise:
+            continue  # nothing to save, so it never asked, and the case has no harm to average
+        played += 1
+        # A hair less than the budget, so that rounding can't take it over.
+        room = max(0.0, settings.harm_budget * played - spent) * (1 - 1e-9)
+        if charged > room:
+            scores[case] = score, _ = _play_oracle(case, method, settings, room)
+        spent += score.harm
+    return [scores[case][0] for case in cases]
+
+
+def _find_best(name: CaseName, settings: Settings) -> Best:
+    return best_with_hindsight(prepare(*name, settings), ProportionalTracer)
 
 
 def oracle_check(settings: Settings, run: Callable) -> dict:
     tiny = tiny_settings(settings)
     cases, too_late = find_cases(first_seeds(TINY_START), share_out(TINY_CASES), tiny, run)
-    rows = list(run(_check_oracle, cases, [tiny] * len(cases)))
+    best = list(run(_find_best, cases, [tiny] * len(cases)))
+    oracle = oracle_scores(cases, ProportionalTracer, tiny, run)
+    rows = [
+        {
+            "seed": seed,
+            "tactic": tactic.value,
+            "left_paise": score.left_paise,
+            "oracle": score.saved_share,
+            "best": found.saved_paise / score.left_paise,
+            "best_from_mules": found.from_mules_paise / score.left_paise,
+            "tried": found.tried,
+        }
+        for (seed, tactic), found, score in zip(cases, best, oracle, strict=True)
+    ]
     gaps = [row["best"] - row["oracle"] for row in rows]
     return {
         "cases": len(rows),
         "seeds_tried": len(cases) + len(too_late),
         "oracle": mean(row["oracle"] for row in rows),
+        "oracle_harm": summarise(oracle)["harm"],
         "best": mean(row["best"] for row in rows),
         "best_from_mules": mean(row["best_from_mules"] for row in rows),
         "gap": mean(gaps),
@@ -196,49 +247,114 @@ def oracle_check(settings: Settings, run: Callable) -> dict:
     }
 
 
+def compare(
+    cases: list[CaseName],
+    scores: list[Results],
+    oracle: Mapping[str, list[Score]],
+    budget: float,
+) -> dict:
+    """The best setting of each rule, and the oracle against the best rule."""
+    players = rule_settings()
+    main = ProportionalTracer.__name__
+
+    def table(names: Iterable[str], method: str, rows: list[int]) -> dict[str, dict]:
+        """`rows` are the places of the cases to include."""
+        found = {name: summarise([scores[n][method, name] for n in rows]) for name in names}
+        return found | {ORACLE: summarise([oracle[method][n] for n in rows])}
+
+    names = [player.name for player in players]
+    every_case = list(range(len(cases)))
+    every_setting = {m.__name__: table(names, m.__name__, every_case) for m in METHODS}
+    results = {player: every_setting[main][player.name] for player in players}
+    # "Freeze everything" may not be the best rule, because it holds more than the traced amount.
+    rules = list(dict.fromkeys(p.rule for p in players if p.rule != FREEZE.rule))
+    chosen = {rule: choose_best(results, rule, budget) for rule in rules}
+    best = max(filter(None, chosen.values()), key=lambda player: results[player]["money_saved"])
+    gaps = [
+        oracle[main][n].saved_share - scores[n][main, best.name].saved_share for n in every_case
+    ]
+    gaps_fifo = [
+        oracle[m][n].saved_share - scores[n][m, best.name].saved_share
+        for m in [FirstInFirstOutTracer.__name__]
+        for n in every_case
+        if oracle[m][n].left_paise
+    ]
+    oracle_saved = every_setting[main][ORACLE]["money_saved"]
+    beaten_by = [
+        player.name
+        for player, result in results.items()
+        if result["harm"] <= budget and result["money_saved"] > oracle_saved
+    ]
+    final = [p.name for p in [*filter(None, chosen.values()), FREEZE]]
+    return {
+        "chosen": {rule: player.name if player else None for rule, player in chosen.items()},
+        "best_rule": best.name,
+        "gap": mean(gaps),
+        "gap_interval": gap_interval(gaps),
+        "gap_in_rupees": every_setting[main][ORACLE]["rupee_share_saved"]
+        - results[best]["rupee_share_saved"],
+        "gap_first_in_first_out": mean(gaps_fifo),
+        "rules_that_beat_the_oracle": beaten_by,
+        "oracle_loses_to_no_rule": not beaten_by,
+        "by_tactic": {
+            t.value: table(final, main, [n for n in every_case if cases[n][1] is t])
+            for t in dict.fromkeys(tactic for _, tactic in cases)
+        },
+        "chosen_at_other_budgets": {
+            str(other): {
+                rule: found.name if (found := choose_best(results, rule, other)) else None
+                for rule in rules
+            }
+            for other in (0.02, 0.50)
+        },
+        "every_setting": every_setting,
+    }
+
+
 def tune(settings: Settings, run: Callable) -> dict:
+    """With balances shown, which is the main comparison, and hidden, which is reported beside it.
+    The oracle knows the balances anyway, so it plays once."""
     clock = time.perf_counter()
     scored, too_late = find_cases(
         first_seeds(PRACTICE_START), share_out(PRACTICE_CASES), settings, run
     )
     finding = time.perf_counter() - clock
-    players = rule_settings()
     strong, weak = settings.mule_score_auc, settings.weak_mule_score_auc
 
-    def play(cases: list[CaseName], who: list[Player], auc: float) -> list[Results]:
+    def play(cases: list[CaseName], who: list[Player], auc: float, balances: bool) -> list[Results]:
         n = len(cases)
-        return list(run(_play_all, cases, [who] * n, [auc] * n, [settings] * n))
+        return list(run(_play_rules, cases, [who] * n, [auc] * n, [balances] * n, [settings] * n))
 
     clock = time.perf_counter()
-    scores = play(scored, players, strong)
+    oracle = {m.__name__: oracle_scores(scored, m, settings, run) for m in METHODS}
+    oracle_seconds = time.perf_counter() - clock
+    clock = time.perf_counter()
+    scores = play(scored, rule_settings(), strong, True)
     playing = time.perf_counter() - clock
+    shown = compare(scored, scores, oracle, settings.harm_budget)
+    hidden = compare(
+        scored, play(scored, rule_settings(), strong, False), oracle, settings.harm_budget
+    )
 
-    def table(rows: Iterable[Results], who: Iterable[str], method: str) -> dict[str, dict]:
-        rows = list(rows)
-        return {name: summarise([row[method, name] for row in rows]) for name in who}
-
-    main = ProportionalTracer.__name__
-    names = [player.name for player in players]
-    every_setting = {m.__name__: table(scores, [*names, ORACLE], m.__name__) for m in METHODS}
-    results = {player: every_setting[main][player.name] for player in players}
-    # "Freeze everything" may not be the best rule, because it holds more than the traced amount.
-    rules = list(dict.fromkeys(p.rule for p in players if p.rule != "freeze everything"))
-    chosen = {rule: choose_best(results, rule, settings.harm_budget) for rule in rules}
-    kept = [player for player in chosen.values() if player]
-    best = max(kept, key=lambda player: results[player]["money_saved"])
-    final = [*kept, Player("freeze everything")]
-    final_names = [*(player.name for player in final), ORACLE]
+    players = {player.name: player for player in rule_settings()}
+    final = [players[name] for name in shown["chosen"].values() if name] + [FREEZE]
     scorer = [player for player in final if player.rule == "with mule scores"]
-    weaker = play(scored, scorer, weak)
-    late = play(too_late, final, strong)
-    gaps = [row[main, ORACLE].saved_share - row[main, best.name].saved_share for row in scores]
-    oracle = every_setting[main][ORACLE]
-    beaten_by = [
-        player.name
-        for player, result in results.items()
-        if result["harm"] <= max(settings.harm_budget, oracle["harm"])
-        and result["money_saved"] > oracle["money_saved"]
+    weaker = play(scored, scorer, weak, True)
+    main = ProportionalTracer
+    clock = time.perf_counter()
+    late = play(too_late, final, strong, True)
+    late_seconds = time.perf_counter() - clock
+    n = len(too_late)
+    late_oracle = [
+        score
+        for score, _ in run(
+            _play_oracle, too_late, [main] * n, [settings] * n, [settings.harm_budget] * n
+        )
     ]
+    all_cases = {
+        player.name: [row[main.__name__, player.name] for row in [*scores, *late]]
+        for player in final
+    } | {ORACLE: [*oracle[main.__name__], *late_oracle]}
     return {
         "scored_cases": len(scored),
         "too_late_cases": len(too_late),
@@ -249,134 +365,37 @@ def tune(settings: Settings, run: Callable) -> dict:
             }
             for t in TUNING_TACTICS
         },
-        "chosen": {rule: player.name if player else None for rule, player in chosen.items()},
-        "chosen_at_other_budgets": {
-            str(budget): {
-                rule: found.name if (found := choose_best(results, rule, budget)) else None
-                for rule in rules
-            }
-            for budget in (0.02, 0.50)
-        },
-        "best_rule": best.name,
-        "gap": mean(gaps),
-        "gap_interval": gap_interval(gaps),
-        "rules_that_beat_the_oracle": beaten_by,
-        "by_tactic": {
-            t.value: table(
-                (row for row, (_, tactic) in zip(scores, scored, strict=True) if tactic is t),
-                final_names,
-                main,
-            )
-            for t in TUNING_TACTICS
-        },
+        "balances_shown": shown,
+        "balances_hidden": hidden,
         "weaker_mule_scores": {
-            m.__name__: table(weaker, [p.name for p in scorer], m.__name__) for m in METHODS
+            m.__name__: {
+                p.name: summarise([row[m.__name__, p.name] for row in weaker]) for p in scorer
+            }
+            for m in METHODS
         },
         "share_of_all_stolen_money_saved": {
-            name: sum(row[main, name].saved_paise for row in [*scores, *late])
-            / sum(row[main, name].stolen_paise for row in [*scores, *late])
-            for name in final_names
+            name: sum(score.saved_paise for score in found)
+            / sum(score.stolen_paise for score in found)
+            for name, found in all_cases.items()
         },
         "harm_in_too_late_cases": {
             name: {
-                "rupee_hours_per_case": mean(row[main, name].paise_hours / 100 for row in late),
+                "rupee_hours_per_case": mean(s.paise_hours / 100 for s in found[len(scored) :]),
                 "people_and_shops_held_per_100_cases": 100
-                * mean(len(row[main, name].held) for row in late),
+                * mean(len(s.held) for s in found[len(scored) :]),
             }
-            for name in final_names
+            for name, found in all_cases.items()
         },
-        "every_setting": every_setting,
-        "seconds": {"finding_cases": round(finding, 1), "playing_scored": round(playing, 1)},
-        "runs": len(scored) * len(METHODS) * (len(players) + 1),
-    }
-
-
-LOOSER = {"5_times_the": 0.5, "no": 1_000.0}
-"""The budget only limits the oracle's holds on innocent accounts, in each case separately."""
-
-
-def _compare(case_name: CaseName, settings: Settings) -> dict:
-    """The oracle against "follow the money" at its loosest, then with one obstacle removed."""
-    method = ProportionalTracer
-    no_limit = replace(settings, hold_requests=1_000)
-    no_delay = replace(settings, reporting_delay_minutes=0)
-
-    def rule(prepared: PreparedCase) -> Score:
-        return play_rule(prepared, lambda _: FollowTheMoney(method), method)
-
-    def told_balances(case: Case) -> Rule:
-        openings = {account.name: account.opening for account in case.world.accounts}
-        return FollowTheMoney(method, openings=openings)
-
-    prepared = prepare(*case_name, settings)
-    case, _ = prepared.copy(method)
-    victim = case.victim
-    said = victim.complaints[0]
-    return {
-        "seed": case_name[0],
-        "tactic": case_name[1].value,
-        "complaint_was_right": (said.paid_to, said.amount) == (victim.paid_to, victim.amount),
-        "scores": {
-            "oracle": play_oracle(prepared, method),
-            "rule": rule(prepared),
-            "rule_without_request_limit": rule(prepare(*case_name, no_limit)),
-            "rule_without_reporting_delay": rule(prepare(*case_name, no_delay)),
-            "rule_told_balances": play_rule(prepared, told_balances, method),
-            **{
-                f"oracle_with_{name}_innocent_limit": play_oracle(
-                    prepare(*case_name, replace(settings, harm_budget=budget)), method
-                )
-                for name, budget in LOOSER.items()
-            },
+        "seconds": {
+            "finding_cases": round(finding, 1),
+            "oracle_on_scored": round(oracle_seconds, 1),
+            "rules_on_scored": round(playing, 1),
+            "chosen_rules_on_too_late": round(late_seconds, 1),
         },
     }
 
 
-def why_the_gap(settings: Settings, run: Callable) -> dict:
-    """Uses the same practice cases as `tune`. It explains the result and changes nothing."""
-    cases, _ = find_cases(first_seeds(PRACTICE_START), share_out(PRACTICE_CASES), settings, run)
-    rows = list(run(_compare, cases, [settings] * len(cases)))
-
-    def table(chosen: list[dict]) -> dict:
-        wanted = "money_saved", "rupee_share_saved", "harm", "harm_average_of_cases"
-        players = chosen[0]["scores"]
-        summaries = {p: summarise([row["scores"][p] for row in chosen]) for p in players}
-        return {"cases": len(chosen)} | {
-            player: {name: summary[name] for name in wanted}
-            for player, summary in summaries.items()
-        }
-
-    def rupees_left(row: dict) -> float:
-        return row["scores"]["oracle"].left_paise / 100
-
-    gaps = [
-        row["scores"]["oracle"].saved_share - row["scores"]["rule_told_balances"].saved_share
-        for row in rows
-    ]
-    sizes = {"under 1,000": (0, 1_000), "1,000 to 10,000": (1_000, 10_000)}
-    sizes["10,000 or more"] = 10_000, float("inf")
-    return {
-        "all": table(rows),
-        "gap_if_told_balances": mean(gaps),
-        "gap_if_told_balances_interval": gap_interval(gaps),
-        "by_rupees_left": {
-            size: table([row for row in rows if low <= rupees_left(row) < high])
-            for size, (low, high) in sizes.items()
-        },
-        "by_complaint": {
-            word: table([row for row in rows if row["complaint_was_right"] is right])
-            for word, right in (("right", True), ("wrong", False))
-        },
-        "each_case": [
-            {key: row[key] for key in ("seed", "tactic", "complaint_was_right")}
-            | {"rupees_left": rupees_left(row)}
-            | {player: score.saved_share for player, score in row["scores"].items()}
-            for row in rows
-        ],
-    }
-
-
-WORK = {"oracle-check": oracle_check, "tune": tune, "why-the-gap": why_the_gap}
+WORK = {"oracle-check": oracle_check, "tune": tune}
 
 
 def main() -> int:

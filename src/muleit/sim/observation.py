@@ -65,13 +65,19 @@ class Observation:
     holds: tuple[SeenHold, ...] = ()
     """In the order asked. The bank answers as soon as a hold is in place."""
     requests_left: int = 0
+    openings: tuple[tuple[str, int], ...] = ()
+    """Each account's balance before the first reported payment. With the payments, this gives any
+    later balance. Empty if the banks don't share balances."""
 
 
 class Observer:
     """Keeps up with a running case, so that looking again only reads what is new."""
 
-    def __init__(self, simulation: Simulation, settings: Settings) -> None:
+    def __init__(
+        self, simulation: Simulation, settings: Settings, show_balances: bool = True
+    ) -> None:
         self._simulation = simulation
+        self._openings = tuple(simulation.openings.items()) if show_balances else ()
         self._delay = settings.reporting_delay_minutes * MINUTE
         self._payments: list[SeenPayment] = []
         self._complaints: list[SeenComplaint] = []
@@ -100,7 +106,12 @@ class Observer:
                 )
             self._next_complaint += 1
         return Observation(
-            now, tuple(self._payments), tuple(self._complaints), holds, requests_left
+            now,
+            tuple(self._payments),
+            tuple(self._complaints),
+            holds,
+            requests_left,
+            self._openings,
         )
 
     @property

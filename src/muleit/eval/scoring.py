@@ -97,9 +97,9 @@ def summarise(scores: Sequence[Score]) -> dict[str, float | None]:
         "cases_with_nothing_left": len(scores) - len(can_save),
         "money_saved": mean(score.saved_share for score in can_save),
         "rupee_share_saved": sum(score.saved_paise for score in scores) / left,
-        # Added up first, so one tiny case can't decide it. This is what the budget is checked on.
-        "harm": sum(score.paise_hours for score in scores) / (left * DAY_HOURS),
-        "harm_average_of_cases": mean(score.harm for score in can_save),
+        # Every case counts equally, as in `money_saved`. The budget is checked on this one.
+        "harm": mean(score.harm for score in can_save),
+        "harm_in_rupees": sum(score.paise_hours for score in scores) / (left * DAY_HOURS),
         "people_held_per_100_cases": per_100(sum(not person.is_shop for person in held)),
         "shops_held_per_100_cases": per_100(sum(person.is_shop for person in held)),
         "held_over_24_hours_per_100_cases": per_100(sum(p.hours > DAY_HOURS for p in held)),

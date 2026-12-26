@@ -44,12 +44,10 @@ class FollowTheMoney:
         least_amount: int = 0,
         scores: Mapping[str, float] | None = None,
         least_score: float = 0,
-        openings: Mapping[str, int] | None = None,
     ) -> None:
         """Skips accounts below any of the three limits. `scores` say how much each account looks
-        like a mule; without them, `least_score` is ignored. `openings` are for a separate check:
-        what if banks shared balances?"""
-        self._money = MoneyEstimate(new_tracer, openings)
+        like a mule; without them, `least_score` is ignored."""
+        self._money = MoneyEstimate(new_tracer)
         self._least_share = least_share
         self._least_amount = least_amount
         self._scores = scores

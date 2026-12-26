@@ -7,6 +7,7 @@ exactly the same moment, and that part isn't worked out again for each of them.
 import pickle
 from collections.abc import Callable
 from dataclasses import dataclass
+from math import inf
 
 import numpy as np
 
@@ -119,26 +120,33 @@ class Desk:
         )
 
 
-def play_rule(prepared: PreparedCase, make_rule: RuleMaker, method: type[Tracer]) -> Score:
+def play_rule(
+    prepared: PreparedCase,
+    make_rule: RuleMaker,
+    method: type[Tracer],
+    show_balances: bool = True,
+) -> Score:
     """`method` decides which money counts as stolen when the case is scored."""
     case, truth = prepared.copy(method)
     simulation, settings = case.simulation, prepared.settings
     rule = make_rule(case)
-    desk, observer = Desk(case, settings), Observer(simulation, settings)
+    desk, observer = Desk(case, settings), Observer(simulation, settings, show_balances)
     news = True
-    while True:
+    while desk.requests_left:  # with none left, there is nothing more to decide
         if news:
             seen = observer.look(simulation.now, desk.holds(), desk.requests_left)
             desk.ask(rule.decide(seen))
         report = observer.next_report
         moment = min(t for t in (report, simulation.next_time, case.end) if t is not None)
+        if moment >= case.end:
+            break
         before = len(simulation.done)
         simulation.run_until(moment)
-        if moment >= case.end:
-            return score_case(case, truth, prepared.left[method])
         news = moment == report or any(
             isinstance(event, Complaint | PlaceHold) for event in simulation.done[before:]
         )
+    simulation.run_until(case.end)
+    return score_case(case, truth, prepared.left[method])
 
 
 @dataclass(frozen=True)
@@ -148,6 +156,7 @@ class Asked:
     time: int
     amount: int
     stolen_there: int
+    is_mule: bool
 
 
 @dataclass(frozen=True)
@@ -155,18 +164,24 @@ class FinishedOracle:
     case: Case
     score: Score
     asked: list[Asked]
+    charged: float
+    """The harm the oracle allowed for. Never less than the harm it did."""
 
 
-def play_oracle(prepared: PreparedCase, method: type[Tracer]) -> Score:
-    return finish_oracle(prepared, method).score
+def play_oracle(prepared: PreparedCase, method: type[Tracer], room: float = inf) -> Score:
+    return finish_oracle(prepared, method, room).score
 
 
-def finish_oracle(prepared: PreparedCase, method: type[Tracer]) -> FinishedOracle:
-    """Like a rule, it may not act before the victim complains."""
+def finish_oracle(
+    prepared: PreparedCase, method: type[Tracer], room: float = inf
+) -> FinishedOracle:
+    """Like a rule, it may not act before the victim complains. `room` is the most harm it may do
+    in this case."""
     case, truth = prepared.copy(method)
     simulation, settings = case.simulation, prepared.settings
     simulation.run_until(case.first_complaint)
-    oracle = Oracle(case, truth, prepared.left[method], settings)
+    oracle = Oracle(case, truth, prepared.left[method], settings, room)
+    mules = {account.name for account in case.world.accounts if account.kind.is_mule}
     desk = Desk(case, settings)
     asked: list[Asked] = []
     looked_at = -1
@@ -175,9 +190,12 @@ def finish_oracle(prepared: PreparedCase, method: type[Tracer]) -> FinishedOracl
             looked_at = len(truth.touched)
             requests = oracle.requests(desk.holds(), desk.requests_left)
             desk.ask(requests)
-            asked += [Asked(simulation.now, r.amount, truth.stolen(r.account)) for r in requests]
+            asked += [
+                Asked(simulation.now, r.amount, truth.stolen(r.account), r.account in mules)
+                for r in requests
+            ]
         moment = min(t for t in (simulation.next_time, case.end) if t is not None)
         simulation.run_until(moment)
         if moment >= case.end:
             score = score_case(case, truth, prepared.left[method])
-            return FinishedOracle(case, score, asked)
+            return FinishedOracle(case, score, asked, oracle.charged)

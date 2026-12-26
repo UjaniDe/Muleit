@@ -8,7 +8,7 @@ from muleit.policies.base import HoldRequest
 from muleit.policies.rules import DoNothing, FirstAccount, FollowTheMoney
 from muleit.sim import settings
 from muleit.sim.criminals import Tactic
-from muleit.sim.payments import MINUTE
+from muleit.sim.payments import HOUR, MINUTE
 from muleit.sim.scam import Complaint
 
 SETTINGS = settings.load()
@@ -105,12 +105,55 @@ def test_the_oracle_holds_only_stolen_money_and_waits_for_the_victim(cases) -> N
         assert all(0 < ask.amount <= ask.stolen_there for ask in finished.asked)
 
 
-def test_the_oracle_stays_inside_the_harm_budget_in_every_case() -> None:
-    for tactic in (Tactic.SHOP, Tactic.WAIT):
-        for seed in SEEDS:
-            case = prepare(seed, tactic, SETTINGS)
-            if case.is_scored:
-                assert play_oracle(case, ProportionalTracer).harm <= SETTINGS.harm_budget
+@pytest.fixture(scope="module")
+def shop_cases():
+    found = [prepare(seed, Tactic.SHOP, SETTINGS) for seed in SEEDS]
+    return [case for case in found if case.is_scored]
+
+
+@pytest.mark.parametrize("room", [0.0, 0.1, 0.5])
+def test_the_oracle_never_does_more_harm_than_it_is_allowed(shop_cases, room) -> None:
+    for case in shop_cases:
+        finished = finish_oracle(case, ProportionalTracer, room)
+        assert finished.score.harm <= finished.charged <= room
+
+
+def test_the_oracle_gains_nothing_by_waiting_until_the_end(shop_cases) -> None:
+    # Every hold on an innocent account is charged as if it lasted the whole case, whenever it is
+    # asked for. So a late one leaves no more room than an early one.
+    late = 0
+    for case in shop_cases:
+        finished = finish_oracle(case, ProportionalTracer)
+        innocent = [ask for ask in finished.asked if not ask.is_mule]
+        full_days = SETTINGS.hours_after_complaint / 24
+        charged = sum(ask.amount for ask in innocent) * full_days / case.left[ProportionalTracer]
+        assert finished.charged == pytest.approx(charged)
+        start = finished.case.first_complaint
+        late += any(ask.time > start + HOUR for ask in innocent)
+    assert late > 0
+
+
+def test_the_oracle_can_hold_several_innocent_accounts_at_once(shop_cases) -> None:
+    most = 0
+    for case in shop_cases:
+        asked = finish_oracle(case, ProportionalTracer).asked
+        times = [ask.time for ask in asked if not ask.is_mule]
+        most = max([most, *(times.count(time) for time in times)])
+    assert most > 1
+
+
+def test_a_limit_the_oracle_never_reaches_changes_nothing(shop_cases) -> None:
+    for case in shop_cases:
+        free = finish_oracle(case, ProportionalTracer)
+        assert finish_oracle(case, ProportionalTracer, free.charged + 1e-6).score == free.score
+
+
+def test_hiding_balances_changes_what_a_rule_sees_and_nothing_else(cases) -> None:
+    shown, hidden = Recorder(), Recorder()
+    play_rule(cases[0], lambda _: shown, ProportionalTracer)
+    play_rule(cases[0], lambda _: hidden, ProportionalTracer, show_balances=False)
+    assert shown.shown[0].openings
+    assert [replace(seen, openings=()) for seen in shown.shown] == hidden.shown
 
 
 def test_the_oracle_saves_more_than_nothing_and_gives_the_same_score_twice(cases) -> None:

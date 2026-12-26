@@ -1,3 +1,5 @@
+from dataclasses import replace
+
 import pytest
 
 from muleit.eval.practice import (
@@ -7,10 +9,13 @@ from muleit.eval.practice import (
     find_cases,
     first_seeds,
     gap_interval,
+    oracle_scores,
     rule_settings,
+    take_turns,
 )
+from muleit.ledger.tracing import ProportionalTracer
 from muleit.sim import settings
-from muleit.sim.criminals import TUNING_TACTICS
+from muleit.sim.criminals import TUNING_TACTICS, Tactic
 
 SETTINGS = settings.load()
 
@@ -77,3 +82,21 @@ def test_the_interval_of_a_steady_gap_is_the_gap() -> None:
     assert gap_interval([0.2] * 50) == pytest.approx((0.2, 0.2))
     low, high = gap_interval([0.0, 0.4] * 50)
     assert 0.1 < low < 0.2 < high < 0.3
+
+
+def test_tactics_take_turns() -> None:
+    chain, wait = Tactic.CHAIN, Tactic.WAIT
+    cases = [(1, chain), (2, chain), (3, chain), (8, wait), (9, wait)]
+    assert take_turns(cases) == [(1, chain), (8, wait), (2, chain), (9, wait), (3, chain)]
+
+
+@pytest.mark.parametrize("budget", [0.02, 0.10])
+def test_the_oracle_gets_the_same_average_budget_as_the_rules(budget) -> None:
+    # At shops, so that it wants far more than the budget.
+    tight = replace(SETTINGS, harm_budget=budget)
+    cases, _ = find_cases({Tactic.SHOP: 90001}, {Tactic.SHOP: 12}, tight, map)
+    scores = oracle_scores(cases, ProportionalTracer, tight, map)
+    harms = [score.harm for score in scores]
+    for played in range(1, len(harms) + 1):
+        assert sum(harms[:played]) / played <= budget
+    assert max(harms) > budget  # room that one case doesn't use is there for another

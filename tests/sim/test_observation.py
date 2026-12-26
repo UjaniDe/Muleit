@@ -5,7 +5,7 @@ import pytest
 
 from muleit.sim import settings
 from muleit.sim.events import Deposit, SettleTransfer, Withdraw
-from muleit.sim.observation import Observation, SeenComplaint, SeenPayment, observe
+from muleit.sim.observation import Observation, Observer, SeenComplaint, SeenPayment, observe
 from muleit.sim.payments import DAY, MINUTE, Channel, Outside, Payment, normal_events
 from muleit.sim.simulation import Simulation
 from muleit.sim.world import Kind, World, create_world
@@ -118,3 +118,12 @@ def test_looking_changes_nothing() -> None:
 def test_the_future_cannot_be_asked_for() -> None:
     with pytest.raises(ValueError, match="run"):
         observe(run(world_from(1), 1), NOW + 1, SETTINGS)
+
+
+def test_balances_before_the_first_report_are_shown_unless_hidden() -> None:
+    world = world_from(1)
+    simulation = run(world, 1)
+    shown = Observer(simulation, SETTINGS).look(NOW)
+    hidden = Observer(simulation, SETTINGS, show_balances=False).look(NOW)
+    assert dict(shown.openings) == {a.name: a.opening for a in world.accounts}
+    assert hidden == replace(shown, openings=())
