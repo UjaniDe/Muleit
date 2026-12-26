@@ -1,6 +1,6 @@
 # Plan: the graph model on AMLworld
 
-Status: step 5 is done. Step 6, the freeze and the rehearsal, is under way. Then stop
+Status: step 6 is done, and the plan in section 9 waits for approval. The test days are locked
 
 Approved on 24 December 2026: the M1 gate wording and step 1. Later steps need approval one at a time.
 The rules below were committed in `a51edf8`, before anything was downloaded. Since then the results
@@ -687,10 +687,91 @@ instead of being built up from GraphSAGE (section 5).
 4. Install PyTorch 2.15 and PyTorch Geometric. Build the network, test that it can't see later payments,
    and time a short run.
 5. Train with real and shuffled links. Report validation. **Done.**
-6. Freeze everything, rehearse on validation, commit the final plan. **You approve opening the test.**
+6. Freeze everything, rehearse on validation, commit the final plan. **Done. You approve opening the test.**
 7. Open once, report, update SPEC, README and the M1 gate.
 
 Tests written first include: the two time tests above, changing labels changes no input, shuffling keeps every account's counts, and the loader refuses the locked days.
+
+## 9. The final test: the plan to approve
+
+Everything here is fixed before the test days are opened. Nothing in it may change afterwards.
+
+**What is frozen.** Run `amlworld-final-models-20261226T035051Z-33832c4` holds a hash of every file, and the test stops if one has changed.
+
+| Model | Seeds | Role |
+|---|---|---|
+| Graph network, real links, width 40, learning rate 0.002 | 5 | The model being tested |
+| Boosted trees with link features, depth 8, learning rate 0.05 | 5 | The model to beat |
+| Graph network, shuffled links | 3 | The control, for the second sentence only |
+
+No model is trained again on validation days. All of them learned from 1-6 September only.
+
+**What decides it.** PR-AUC of the network minus PR-AUC of the trees on all 862,792 payments of 9-10 September, with the
+95% interval and the win, draw and loss sentences in section 6. The code writes the sentences, so I can't reword them.
+
+**What happens, in order**
+
+1. You approve. I change the status line at the top of this file to the approved wording, and commit it.
+2. `uv run python -m muleit.models.amlworld_final open --frozen amlworld-final-models-20261226T035051Z-33832c4`
+3. It refuses to start unless the status line is approved, everything is committed and the days were never opened.
+4. It scores every payment with all 13 models, without labels, and saves the scores. It also scores some validation payments
+   again, and stops if adding the new days changed them by more than 0.0001.
+5. Only then does it open the labels, once. The opening is logged first, and the labels are saved straight after.
+6. It saves the run, whatever the result. I publish it with its run ID.
+
+**If it crashes**
+
+| When | What happens |
+|---|---|
+| Before the labels are opened | The test is not used up. Finished scores are kept and it carries on. A bug may be fixed only with a failing test, and the report says so |
+| After the labels are opened | No model is scored or trained again. The result is worked out from the saved scores and labels, and the report says so |
+
+**Earlier days as history.** Test payments can use all earlier payments, including validation days and earlier minutes of the
+test days, but never a label. F1 uses the thresholds chosen on validation.
+
+**Limits to report with the result**
+
+- The data is synthetic and covers two test days. It says nothing about real banks.
+- Many accounts appear in both training and test, so this tests later days, not new customers.
+- The network's settings were at the edge of the ranges tried, and it used fewer neighbours than the published version.
+- The control has 3 seeds, and its settings were chosen for real links.
+- **On the test days, the shuffle keeps activity only roughly.** A pair met earlier keeps its false receiver, so if it pays
+  again, those payments go to an account that may be busier or quieter than the real one. I tried this by adding 7-8 September
+  to 1-6 September, in a quick check of shuffle 1, not saved as a run. About 3% of the added payments no longer balanced out,
+  and about 18% of the accounts paid on those days received a different number than in reality. In training and
+  validation the numbers match exactly. This could make real minus shuffled look slightly larger on the test. It doesn't touch the
+  deciding number.
+- After this there is no retuning, second network or other file set.
+
+### Rehearsal on validation
+
+Run `amlworld-test-rehearsal-20261226T035127Z-e7df325`, using run `amlworld-final-models-20261226T035051Z-33832c4`. The same code as the real test, on 7-8 September.
+
+| Check | Result |
+|---|---|
+| All 13 models scored again from the frozen files | Every payment checked got exactly its earlier score |
+| Averages, intervals and differences | The same as run `amlworld-shuffled-seeds-20261225T191445Z-86be44e`, to every digit |
+| Joining later days to earlier ones | The trees' scores don't change at all |
+| Time | About 1 hour 45 minutes |
+
+The code wrote these two sentences, about validation only:
+
+> On synthetic AMLworld data, we could not show that our graph network was better or worse than boosted trees with links:
+> difference -0.011 (-0.034 to 0.011). We recommend the simpler model.
+>
+> It used which accounts were joined: when similar pairs of accounts swapped partners, it scored lower by 0.152 (0.112
+> to 0.203), 3 shuffles.
+
+| Validation, decides nothing | Network | Trees with links | Shuffled links |
+|---|---|---|---|
+| PR-AUC, 7 September | 0.548 | 0.552 | 0.392 |
+| PR-AUC, 8 September | 0.522 | 0.539 | 0.374 |
+| Average F1, thresholds chosen on these same days | 0.566 | 0.574 | 0.419 |
+| Laundering in the top 100 | 97.2 | 99.8 | 95.7 |
+| Laundering in the top 1,000 | 537.8 | 550.2 | 408.0 |
+
+**Not rehearsed:** opening the real labels, and running the networks on days they have never scored. Tests cover both with
+made-up payments. The real test has more payments than the rehearsal, so it may take longer.
 
 ## Sources
 

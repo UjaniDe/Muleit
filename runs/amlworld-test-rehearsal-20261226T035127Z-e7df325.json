@@ -1,0 +1,296 @@
+{
+  "run_id": "amlworld-test-rehearsal-20261226T035127Z-e7df325",
+  "commit": "e7df325fd15e1b7404f1ef73eb0a63941f8ae7f6",
+  "uncommitted_changes": false,
+  "python": "3.12.4",
+  "data_source": "IBM AMLworld HI-Small (synthetic)",
+  "test_days_used": false,
+  "adding_days_changes_no_tree_score": true,
+  "largest_change_when_scored_again": {
+    "boosted trees with links seed 1": 0.0,
+    "boosted trees with links seed 2": 0.0,
+    "boosted trees with links seed 3": 0.0,
+    "boosted trees with links seed 4": 0.0,
+    "boosted trees with links seed 5": 0.0,
+    "graph network seed 1": 0.0,
+    "graph network seed 2": 0.0,
+    "graph network seed 3": 0.0,
+    "graph network seed 4": 0.0,
+    "graph network seed 5": 0.0,
+    "graph network with shuffled links seed 1": 0.0,
+    "graph network with shuffled links seed 2": 0.0,
+    "graph network with shuffled links seed 3": 0.0
+  },
+  "scored_on": "7-8 September",
+  "frozen": "amlworld-final-models-20261226T035051Z-33832c4",
+  "in_words": [
+    "On synthetic AMLworld data, we could not show that our graph network was better or worse than boosted trees with links: difference -0.011 (-0.034 to 0.011). We recommend the simpler model.",
+    "It used which accounts were joined: when similar pairs of accounts swapped partners, it scored lower by 0.152 (0.112 to 0.203), 3 shuffles."
+  ],
+  "comparison": {
+    "validation": {
+      "graph network": {
+        "all": {
+          "payments": 965524,
+          "laundering": 1036,
+          "chance": 0.0010729924890525767,
+          "pr_auc": 0.5340308968125855,
+          "pr_auc_by_seed": [
+            0.5490014438604764,
+            0.51268303574646,
+            0.5293278365437232,
+            0.5332161146899023,
+            0.5459260532223656
+          ]
+        },
+        "ACH only": {
+          "payments": 116910,
+          "laundering": 890,
+          "chance": 0.00761269352493371,
+          "pr_auc": 0.6193024979366244,
+          "pr_auc_by_seed": [
+            0.6369928654843923,
+            0.5945216881803339,
+            0.6136021263481638,
+            0.6183084846472401,
+            0.6330873250229918
+          ]
+        },
+        "accounts not seen laundering in training": {
+          "payments": 849472,
+          "laundering": 510,
+          "chance": 0.0006003729375423793,
+          "pr_auc": 0.332294565163443,
+          "pr_auc_by_seed": [
+            0.3460405769404793,
+            0.3122686850942338,
+            0.3243591668702536,
+            0.3320397294717119,
+            0.3467646674405364
+          ]
+        },
+        "laundering_in_top_100": 97.2,
+        "laundering_in_top_1000": 537.8
+      },
+      "boosted trees with links": {
+        "all": {
+          "payments": 965524,
+          "laundering": 1036,
+          "chance": 0.0010729924890525767,
+          "pr_auc": 0.5446634260523219,
+          "pr_auc_by_seed": [
+            0.5558432153197587,
+            0.5352643709552838,
+            0.5393932050343075,
+            0.5453251749658966,
+            0.5474911639863624
+          ]
+        },
+        "ACH only": {
+          "payments": 116910,
+          "laundering": 890,
+          "chance": 0.00761269352493371,
+          "pr_auc": 0.6332415500205213,
+          "pr_auc_by_seed": [
+            0.6454810861524859,
+            0.6228015605700035,
+            0.6265057319365501,
+            0.6337660638373643,
+            0.6376533076062025
+          ]
+        },
+        "accounts not seen laundering in training": {
+          "payments": 849472,
+          "laundering": 510,
+          "chance": 0.0006003729375423793,
+          "pr_auc": 0.3717480379231605,
+          "pr_auc_by_seed": [
+            0.38555013904891067,
+            0.36020696676786906,
+            0.3590580374985783,
+            0.37263432942202823,
+            0.3812907168784162
+          ]
+        },
+        "laundering_in_top_100": 99.8,
+        "laundering_in_top_1000": 550.2
+      },
+      "graph network with shuffled links": {
+        "all": {
+          "payments": 965524,
+          "laundering": 1036,
+          "chance": 0.0010729924890525767,
+          "pr_auc": 0.38178138382601584,
+          "pr_auc_by_seed": [
+            0.349852046045136,
+            0.392545908598619,
+            0.40294619683429267
+          ]
+        },
+        "ACH only": {
+          "payments": 116910,
+          "laundering": 890,
+          "chance": 0.00761269352493371,
+          "pr_auc": 0.4429541528539465,
+          "pr_auc_by_seed": [
+            0.40483435884169694,
+            0.4553842057431327,
+            0.4686438939770099
+          ]
+        },
+        "accounts not seen laundering in training": {
+          "payments": 849472,
+          "laundering": 510,
+          "chance": 0.0006003729375423793,
+          "pr_auc": 0.20689203534762066,
+          "pr_auc_by_seed": [
+            0.1833101198366731,
+            0.20725386651062144,
+            0.23011211969556736
+          ]
+        },
+        "laundering_in_top_100": 95.66666666666667,
+        "laundering_in_top_1000": 408.0
+      }
+    },
+    "pr_auc": {
+      "graph network": {
+        "value": 0.5340308968125855,
+        "low": 0.4477010555783339,
+        "high": 0.6124653962841429
+      },
+      "boosted trees with links": {
+        "value": 0.5446634260523219,
+        "low": 0.46113939275332194,
+        "high": 0.6189691702587583
+      },
+      "graph network with shuffled links": {
+        "value": 0.38178138382601584,
+        "low": 0.3013855783451747,
+        "high": 0.45756279971339775
+      }
+    },
+    "network_minus_trees": {
+      "difference": -0.010632529239736344,
+      "low": -0.03397806464485566,
+      "high": 0.010567094718738288
+    },
+    "real_minus_shuffled": {
+      "difference": 0.1522495129865697,
+      "low": 0.111961777628642,
+      "high": 0.20267976996576154
+    },
+    "draws": 2000,
+    "laundering_groups": 509,
+    "largest_group_share_of_laundering": 0.04826254826254826
+  },
+  "by_day": {
+    "graph network": {
+      "7 September": {
+        "payments": 482751,
+        "laundering": 497,
+        "chance": 0.001029516251649401,
+        "pr_auc": 0.5482722690496273,
+        "pr_auc_by_seed": [
+          0.5702222236455613,
+          0.5204016572754956,
+          0.5415713037230844,
+          0.5471048792496949,
+          0.5620612813543007
+        ]
+      },
+      "8 September": {
+        "payments": 482773,
+        "laundering": 539,
+        "chance": 0.0011164667452405169,
+        "pr_auc": 0.521639603884957,
+        "pr_auc_by_seed": [
+          0.530144923269151,
+          0.506275155898278,
+          0.5194250651411562,
+          0.5210660123928537,
+          0.531286862723346
+        ]
+      },
+      "laundering_in_top_100": 97.2,
+      "laundering_in_top_1000": 537.8
+    },
+    "boosted trees with links": {
+      "7 September": {
+        "payments": 482751,
+        "laundering": 497,
+        "chance": 0.001029516251649401,
+        "pr_auc": 0.5516752117612117,
+        "pr_auc_by_seed": [
+          0.5571168943676893,
+          0.5479849478445462,
+          0.5457545755573968,
+          0.5576418658512291,
+          0.549877775185197
+        ]
+      },
+      "8 September": {
+        "payments": 482773,
+        "laundering": 539,
+        "chance": 0.0011164667452405169,
+        "pr_auc": 0.5386144565059621,
+        "pr_auc_by_seed": [
+          0.5549895514599144,
+          0.5239673483837878,
+          0.5340208940610585,
+          0.5340969104123419,
+          0.5459975782127082
+        ]
+      },
+      "laundering_in_top_100": 99.8,
+      "laundering_in_top_1000": 550.2
+    },
+    "graph network with shuffled links": {
+      "7 September": {
+        "payments": 482751,
+        "laundering": 497,
+        "chance": 0.001029516251649401,
+        "pr_auc": 0.3915536289903532,
+        "pr_auc_by_seed": [
+          0.3646797861593161,
+          0.40443921950619177,
+          0.40554188130555147
+        ]
+      },
+      "8 September": {
+        "payments": 482773,
+        "laundering": 539,
+        "chance": 0.0011164667452405169,
+        "pr_auc": 0.37378392561616636,
+        "pr_auc_by_seed": [
+          0.3376189865963449,
+          0.38289980825019904,
+          0.4008329820019552
+        ]
+      },
+      "laundering_in_top_100": 95.66666666666667,
+      "laundering_in_top_1000": 408.0
+    }
+  },
+  "f1_at_the_validation_threshold": {
+    "graph network": [
+      0.5756276791181874,
+      0.5493119266055045,
+      0.5501985252410664,
+      0.5709001233045623,
+      0.5826865671641791
+    ],
+    "boosted trees with links": [
+      0.5904872389791184,
+      0.5655644241733181,
+      0.5602373887240356,
+      0.5702718334297282,
+      0.5815516188149054
+    ],
+    "graph network with shuffled links": [
+      0.3833543505674653,
+      0.4316370324954016,
+      0.44302325581395346
+    ]
+  }
+}
