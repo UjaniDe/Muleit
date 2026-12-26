@@ -212,3 +212,15 @@ source = "ASSUMPTION: middle purchase Rs 2,000 when a mule spends stolen money a
 [wait_hours]
 value = [24.0, 0.7]
 source = "ASSUMPTION: middle wait one day. Sources describe accounts left quiet, not stolen money left waiting"
+
+[bank_delay_minutes]
+value = [30, 360]
+source = "ASSUMPTION: docs/m2-plan.md section 7. Each bank takes one time from this range, evenly likely, for the whole case. No official figure found"
+
+[hold_requests]
+value = 10
+source = "ASSUMPTION: docs/m2-plan.md section 3. The most any player may ask for in a case"
+
+[harm_budget]
+value = 0.10
+source = "ASSUMPTION: docs/m2-plan.md section 5, approved before any result"

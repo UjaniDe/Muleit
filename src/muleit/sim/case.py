@@ -6,7 +6,7 @@ import numpy as np
 
 from muleit.sim.criminals import CRIMINALS, Criminal, Tactic
 from muleit.sim.events import Event
-from muleit.sim.payments import DAY, HOUR, draw_time, normal_events, payer_of
+from muleit.sim.payments import DAY, HOUR, MINUTE, draw_time, normal_events, payer_of
 from muleit.sim.scam import MistakenCustomer, Victim
 from muleit.sim.settings import Settings
 from muleit.sim.simulation import Simulation
@@ -25,15 +25,21 @@ class Case:
     first_complaint: int
     """When the victim first complains."""
     end: int
+    bank_delays: tuple[int, ...]
+    """How long each bank takes to carry out a hold."""
+    score_rng: np.random.Generator
+    """For the made-up mule scores, so that every rule gets the same ones."""
 
 
 def create_case(rng: np.random.Generator, tactic: Tactic, settings: Settings) -> Case:
     """Everything is ready but nothing has run. Use `case.simulation.run_until`.
 
     Each part gets its own random stream. The order here must not change, or old seeds would give
-    different cases.
+    different cases. A new stream goes at the end, which leaves the others as they were.
     """
-    world_rng, normal_rng, choice_rng, victim_rng, mistaken_rng, criminal_rng = rng.spawn(6)
+    streams = rng.spawn(8)
+    world_rng, normal_rng, choice_rng, victim_rng, mistaken_rng, criminal_rng = streams[:6]
+    bank_rng, score_rng = streams[6:]
     world = create_world(world_rng, settings)
     names = [account.name for account in world.accounts]
     people = [account.name for account in world.accounts if account.kind is Kind.PERSON]
@@ -62,7 +68,19 @@ def create_case(rng: np.random.Generator, tactic: Tactic, settings: Settings) ->
     if mistaken_rng.random() < settings.false_complaint_chance:
         start = int(mistaken_rng.integers(scam_time))
         simulation.add_actor(MistakenCustomer(mistaken, start, mistaken_rng, settings))
-    return Case(world, simulation, tactic, victim, criminal, first_complaint, end)
+    low, high = settings.bank_delay_minutes
+    delays = bank_rng.integers(low * MINUTE, high * MINUTE + 1, size=settings.banks)
+    return Case(
+        world=world,
+        simulation=simulation,
+        tactic=tactic,
+        victim=victim,
+        criminal=criminal,
+        first_complaint=first_complaint,
+        end=end,
+        bank_delays=tuple(int(delay) for delay in delays),
+        score_rng=score_rng,
+    )
 
 
 def _give_savings(world: World, victim: Victim, normal: list[Event]) -> World:

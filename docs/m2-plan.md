@@ -63,6 +63,15 @@ All five are in SPEC section 5. They work at the level already public, on invent
 
 Every player, including the oracle, gets the same limit of 10 hold requests a case (`ASSUMPTION`) and the same bank delays.
 
+**How the rules work in detail,** settled on 27 December 2026 before any rule was run:
+
+- A rule may act whenever something new reaches the desk: a complaint, a reported payment or a bank's answer. If it wants more holds than it has requests left, the largest amounts go first.
+- **Matching a complaint to a payment:** account and amount both right; otherwise the right account and the closest amount; otherwise the same amount to anyone. If nothing fits, nothing is held.
+- **Balances aren't reported,** so a rule works them out. If an account pays out more than was seen arriving, the rest must have been there already. That can make the stolen share look too high.
+- It never asks twice for the same money. If the bank found less than was asked for, it waits until the reports have caught up.
+- **"Freeze everything"** asks for all the money in each traced account at that moment. Money that arrives later isn't blocked unless some of it is stolen.
+- Each bank's delay is drawn once per case, evenly between 30 minutes and 6 hours.
+
 ### Where rule 4's imperfect scores come from
 
 No model is trained. Each account gets one made-up score per case, and mules score higher on average. How much higher is set by an **AUC**: the chance that

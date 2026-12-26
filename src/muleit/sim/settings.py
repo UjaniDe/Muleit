@@ -71,6 +71,9 @@ class Settings:
     most_payments: int
     shop_purchase: Spread
     wait_hours: Spread
+    bank_delay_minutes: Range
+    hold_requests: int
+    harm_budget: float
 
 
 def _read(path: Path) -> dict[str, dict[str, Any]]:
