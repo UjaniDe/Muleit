@@ -2,7 +2,7 @@
 
 An AI/ML project packaged as a tool for bank fraud teams. Trained models find mule accounts, decide how much scam money to hold, and are tested against an AI criminal that adapts. The banking software around them stays small. Read `SPEC.md` before planning any milestone.
 
-**Current milestone: M1** (update this line when a gate passes)
+**Current milestone: M2, not started; it needs an approved plan first** (update this line when a gate passes)
 
 ## How to work with me
 

@@ -2,7 +2,7 @@
 
 **Validation, not a final test.** Settings, stopping points and the choice of model all used these days, so the
 scores are probably a little high. The data is synthetic and says nothing about real banks. The test days,
-9-10 September, are still locked.
+9-10 September, were still locked when this was written. They have since been [opened once](amlworld-final-test.md).
 
 Run `amlworld-simple-20261224T153556Z-da66881`. Trained on 1-6 September (2,767,865 payments, 2,530 laundering) and scored on
 7-8 September (965,524 payments, 1,036 laundering, 0.107%).

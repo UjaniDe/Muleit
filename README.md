@@ -7,23 +7,18 @@ See [SPEC.md](SPEC.md) for the full specification.
 
 ## Status
 
-**M1, the mule detector, is in progress.** Rules, logistic regression and boosted trees are trained, and
-the final test on the first dataset is done. On a second dataset, IBM's synthetic AMLworld, three simpler
-models are trained and scored on [validation only](docs/reports/amlworld-validation.md). A graph
-network with 5 seeds averages PR-AUC 0.534 there, against 0.545 for the best simpler model. The difference,
--0.011 (-0.033 to +0.010), does not show that either is better (run `amlworld-real-seeds-20261225T184132Z-dd2bc73`). With
-shuffled links the network falls to 0.382 over 3 seeds, 0.152 lower (0.112 to 0.203), so it does use which accounts are
-joined (run `amlworld-shuffled-seeds-20261225T191445Z-86be44e`). All of this is on validation. Still to do in M1: one final test on locked days.
+**M1, the mule detector, is finished.** On each of two synthetic datasets, a more complex model was compared
+once with a simpler one on locked data, by a plan fixed beforehand. Neither beat the simpler one. M2, the simulator, has not started.
 
 Built: ledger, event queue, dataset checks, detectors, links between accounts, graph neural network.
 Not built yet: simulator, hold recommendations, explanation checker, demo.
 
 ## Results
 
-Every number names its saved run ID and data source. All model results below use RBIH-NFPC-Phase-2, which
-is described as synthetic, so they say nothing yet about accuracy at a bank.
+Every number names its saved run ID and data source. There are two datasets, RBIH-NFPC-Phase-2 and IBM's AMLworld.
+Both are described as synthetic, so the results say nothing yet about accuracy at a bank. They are never combined.
 
-### Final test
+### Final test on RBIH: which accounts are mules?
 
 **The test did not show that the boosted trees are better than logistic regression**, so we recommend
 logistic regression, the simpler model. The deciding number was fixed in the
@@ -47,7 +42,26 @@ On validation the trees had looked better: 31 mules in the top 100 against 28, a
 ([validation report](docs/reports/mule-detector-validation.md),
 [`baselines-validation-20261224T103854Z-2c5bb2b`](runs/baselines-validation-20261224T103854Z-2c5bb2b.json)).
 
-### Do links between accounts help?
+### Final test on AMLworld: which payments are laundering?
+
+**On synthetic AMLworld data, our graph network was worse than boosted trees with links: PR-AUC lower by 0.049
+(0.024 to 0.075). We recommend the simpler model.** The deciding number and this wording were fixed in the
+[plan](docs/amlworld-plan.md) beforehand.
+
+862,792 payments on two later days, 956 of them laundering (0.111%).
+Run: [`amlworld-final-test-20261226T055455Z-367b567`](runs/amlworld-final-test-20261226T055455Z-367b567.json)
+
+| Model | PR-AUC (guessing: 0.001) | Laundering in top 1,000 |
+|---|---|---|
+| **Boosted trees with link features**, 5 seeds | **0.519 (0.435-0.599)** | 497 |
+| Graph network, 5 seeds | 0.470 (0.386-0.552) | 459 |
+| Graph network with shuffled links, 3 seeds | 0.319 (0.242-0.401) | 324 |
+
+The network did use which accounts were joined: when similar pairs of accounts swapped partners, it scored lower by
+0.152 (0.110 to 0.198). The trees get the links too, as features made by hand, and used them better here. More in the
+[test report](docs/reports/amlworld-final-test.md).
+
+### Do links help on RBIH?
 
 Not clearly. On held-out training accounts, the trees found 46 mules in the top 100 without links, 46
 with real links and 47 with shuffled ones, so no graph neural network will be trained on this dataset.

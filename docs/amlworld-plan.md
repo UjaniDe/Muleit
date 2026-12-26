@@ -1,12 +1,12 @@
 # Plan: the graph model on AMLworld
 
-Status: approved to open the test days
+Status: finished. The test days were opened once, on 26 December 2026, and the network lost. See `docs/reports/amlworld-final-test.md`
 
 Approved on 24 December 2026: the M1 gate wording and step 1. Later steps need approval one at a time.
 The rules below were committed in `a51edf8`, before anything was downloaded. Since then the results
 of each step have been added. Details the rules left open, such as the tree settings and the sampler's
 choice of payments, were each fixed before the results they affect. The graph network
-has been trained with each of its 6 settings, then with 4 more seeds at the chosen one and 3 with shuffled links, and scored on validation only. Our own figures name their run; the rest are published by others, with a source, or marked as estimates.
+has been trained with each of its 6 settings, then with 4 more seeds at the chosen one and 3 with shuffled links. It was scored on validation, then once on the test days. Our own figures name their run; the rest are published by others, with a source, or marked as estimates.
 
 ## The question
 
@@ -688,7 +688,7 @@ instead of being built up from GraphSAGE (section 5).
    and time a short run.
 5. Train with real and shuffled links. Report validation. **Done.**
 6. Freeze everything, rehearse on validation, commit the final plan. **Done. You approve opening the test.**
-7. Open once, report, update SPEC, README and the M1 gate.
+7. Open once, report, update SPEC, README and the M1 gate. **Done.**
 
 Tests written first include: the two time tests above, changing labels changes no input, shuffling keeps every account's counts, and the loader refuses the locked days.
 
@@ -740,7 +740,7 @@ test days, but never a label. F1 uses the thresholds chosen on validation.
   to 1-6 September, in a quick check of shuffle 1, not saved as a run. About 3% of the added payments no longer balanced out,
   and about 18% of the accounts paid on those days received a different number than in reality. In training and
   validation the numbers match exactly. This could make real minus shuffled look slightly larger on the test. It doesn't touch the
-  deciding number.
+  deciding number. (Added after the test: this check is now saved as run `amlworld-after-test-20261226T073129Z-1e6a37d`. It gives 3.0% and 18% for all 3 shuffles.)
 - After this there is no retuning, second network or other file set.
 
 ### Rehearsal on validation
@@ -772,6 +772,11 @@ The code wrote these two sentences, about validation only:
 
 **Not rehearsed:** opening the real labels, and running the networks on days they have never scored. Tests cover both with
 made-up payments. The real test has more payments than the rehearsal, so it may take longer.
+
+### Result: a loss
+
+Run `amlworld-final-test-20261226T055455Z-367b567`, from the plan as committed in `367b567`. Network minus trees: **-0.049 (-0.075 to -0.024)**. Real minus
+shuffled links: 0.152 (0.110 to 0.198). The full result is in `docs/reports/amlworld-final-test.md`.
 
 ## Sources
 

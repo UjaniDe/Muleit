@@ -155,7 +155,7 @@ Never report accuracy for mule detection. With mules this rare, "nobody is a mul
 
 ### Graph detector
 
-PyTorch Geometric, on a graph with time-stamped directed payments. One published design, Multi-PNA with edge updates, reads links both ways and is fixed before any result: see `docs/amlworld-plan.md`. Nothing is added after seeing validation results. Calibrate the scores, because the policy uses them as probabilities.
+PyTorch Geometric, on a graph with time-stamped directed payments. One published design, Multi-PNA with edge updates, reads links both ways and is fixed before any result: see `docs/amlworld-plan.md`. Nothing is added after seeing validation results. **Result:** on AMLworld's locked days it was worse than boosted trees with link features, by 0.049 PR-AUC (0.024 to 0.075), run `amlworld-final-test-20261226T055455Z-367b567`. The trees are the recommended detector there. Calibrate the scores, because the policy uses them as probabilities.
 
 ### Hold policy
 
@@ -294,11 +294,22 @@ The ML starts in week 2. A milestone is finished only when its gate passes.
 | | Weeks | Build | Gate |
 |---|---|---|---|
 | **M0** | 1 | Repo, CI, ledger, event queue; load and inspect the RBIH data | Money-conservation test passes on 10,000 random runs |
-| **M1** | 2-5 | **Mule detector:** simple rules, boosted trees, then a graph neural network on sampled neighbourhoods, with reasons for each alert | **RBIH:** Q1 answered once on locked accounts, 5 seeds, shortcut test clean, and links checked against shuffled links. **AMLworld:** a graph network compared once with the best simpler model on locked later days, 5 seeds, with a shuffled-links control on 3 seeds. The two are reported separately. A win, draw or loss passes if the plan was fixed first and the result is published with its run ID. An unfixed leak, a test opened twice or a missing control does not pass. **Add to resume** |
+| **M1** | 2-5 | **Mule detector:** simple rules, boosted trees, then a graph neural network on sampled neighbourhoods, with reasons for each alert | **RBIH:** Q1 answered once on locked accounts, 5 seeds, shortcut test clean, and links checked against shuffled links. **AMLworld:** a graph network compared once with the best simpler model on locked later days, 5 seeds, with a shuffled-links control on 3 seeds. The two are reported separately. A win, draw or loss passes if the plan was fixed first and the result is published with its run ID. An unfixed leak, a test opened twice or a missing control does not pass. **Add to resume**. **Passed on 26 December 2026**, evidence below |
 | **M2** | 6-7 | Simulator, scripted criminals, simple hold rules, oracle; basic case screen | Oracle beats the best rule by 15+ points at equal harm. If not, fix the simulator before any RL. **5 conversations** with bank staff done |
 | **M3** | 8-10 | **Learned hold policy and learned criminal**, trained against pools of past opponents; stress-test report | Q2 and Q3 answered, either way |
 | **M4** | 11-12 | **Explanation checker:** agent, retrieval, claim checker, attack set | Q4 answered; no unchecked claim shown |
 | **M5** | 13-14 | Hosted demo, real blockchain replay, 3D view, gestures, pitch kit | A stranger runs the demo from the README; Q5 measured with 5 people |
+
+**M1 gate, checked on 26 December 2026**
+
+| Asked for | Evidence |
+|---|---|
+| RBIH: Q1 answered once on locked accounts, 5 seeds | Yes, both trained models beat our rules. The trees were not shown to be better than logistic regression. `final-test-20261224T141204Z-654c9b1` |
+| RBIH: shortcut test clean | **Not clean at first.** One file gave mules away (`shortcut-test-20261224T101323Z-fa15c81`). It is never an input, training weights balance it, and results are reported with and without it. See decision 0004 |
+| RBIH: links checked against shuffled links | No clear gain. `neighbours-real-20261224T110357Z-b32f3a6`, `neighbours-shuffled-20261224T112803Z-5a9f1cc` |
+| AMLworld: network against the best simpler model, once, 5 seeds | A loss for the network. `amlworld-final-test-20261226T055455Z-367b567` |
+| AMLworld: shuffled links, 3 seeds | Real links scored higher by 0.152 (0.110 to 0.198). Same run |
+| Plans fixed first, each test opened once | `docs/final-test-plan.md`, `docs/amlworld-plan.md`, and the opening logs in `locked/` |
 
 Assumes 12-15 hours a week. **Cut in this order:** gestures, 3D, blockchain replay, learned criminal (keep scripted). Never cut baselines, tests, the approval step or the locked test set.
 

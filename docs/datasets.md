@@ -61,7 +61,7 @@ file does not always hold an account's whole history.
 uv run python -m muleit.data.amlworld --data ~/muleit-data/amlworld
 ```
 
-`load` skips the label column. 11-18 September are excluded as incomplete (same run).
+`load` skips the label column. 11-18 September are excluded as incomplete (same run). 59% of those payments are laundering (`amlworld-after-test-20261226T073129Z-1e6a37d`).
 
 **Not downloaded:** `HI-Small_accounts.csv` (account and owner details, not needed), `HI-Small_Patterns.txt`
 (lists laundering payments), and all Medium, Large and LI files.
