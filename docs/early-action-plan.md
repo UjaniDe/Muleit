@@ -1,6 +1,6 @@
 # Plan: acting before anyone complains
 
-Status: **proposed on 27 December 2026. Nothing here is built.**
+Status: **the quick answer was approved on 27 December 2026.** The full version is not approved. Section 9 was added at Ujani's request and committed before any result.
 
 **The question.** Can the system stop scam payments before a complaint, without bothering too many innocent people? And does a trained model do it better than a simple rule? In M2, 315 of 500 cases were already over at the complaint (run `m2-case-speed-20261226T192922Z-55cde8c`).
 
@@ -70,7 +70,7 @@ None of this can show that it works at a real bank.
 Estimates; your review time is extra. **The quick answer stops after 3 days, finished or not.** It uses new practice cases and the three training tactics: train on two, test on the third, three ways round. **It is a yes only if both hold:**
 
 - The best early player stops at least **10%** of all stolen money before the complaint, within the budget. Otherwise acting early isn't worth it.
-- The model beats the best rule by at least 5 points. Otherwise the rule is enough.
+- The model beats the best rule by at least 5 points. Otherwise the rule is enough. Section 9 says when the answer is "unclear".
 
 Checks are never wrong here, which is generous. So a yes only means "worth building".
 
@@ -79,6 +79,36 @@ Checks are never wrong here, which is generous. So a yes only means "worth build
 - Publish it as it is. No new settings, second model or easier pass mark. Only a bug shown by a failing test allows a rerun.
 - **If early action works but the model doesn't,** the product uses the simple rule. **If neither works,** we say so.
 - Either way, **I'd drop the learned hold policy (M3)** and move to the explanation checker (M4), which doesn't need this simulator. That changes SPEC, so it is your decision.
+
+## 9. Fixed before any result
+
+**Number of cases.** 900 for the answer, 300 for each training tactic. Another 300 each for training, and 300 each for choosing settings: 2,700 in all, from new seeds (50000 to 55999).
+If the gap varies between cases by as much as 50 points, more than the 32 or so in M2, 900 cases give an interval of about 3.3 points each side. So a true gap of 5 could be told from 0.
+
+**The answer**
+
+| Answer | When |
+|---|---|
+| **No** | The best early player stops under 10% of stolen money, or the gap is under 5 points |
+| **Unclear** | The gap is 5 or more, but its 95% interval includes 0, harm is off, or a shortcut comes close |
+| **Yes** | Neither of the above |
+
+- **Harm is off** if either player goes over 5.5 on the answer cases, or the two differ by more than 10%. Settings are frozen on other cases, so landing exactly on 5 can't be promised.
+- **A shortcut comes close** if amount alone, or time of day alone, saves within 5 points of the full model.
+- For each left-out tactic, the rules, the model and their mixes are all chosen on the other two. Each kind of rule, and the model, gets 36 settings. A mix counts as the average of its coin flip.
+- Money counts only if stopped before the first complaint, out of all stolen money, averaged over all 900 cases. Rupees are shown beside it.
+- Harm counts payments and cash withdrawals by innocent people and shops, for the 7 days from the day of the scam. A mule's own payments count for neither side.
+
+**How many alerts are right.** Scams are far more common in our simulator than in real life, and every report of this number says so. Beside it goes an estimate for a rarer rate: **1 scam in 100,000 payments, a guess.**
+It divides about 28 lakh fraud reports in 2025 by a year of UPI payments at November 2026's 24.72 billion a month. Many scams aren't reported and not all are paid by UPI, so it is rough.
+
+**Innocent quick movers come first.** Before any rule or model runs, one saved run shows how often innocent and mule accounts pass on at least half of what arrived within an hour. Their numbers, all `ASSUMPTION`s in `settings.toml`, don't change after any rule or model result. The kinds:
+
+- people who collect from a group and pay it on;
+- people who pay bills when their salary arrives;
+- one-off large transfers, with amounts from the **same** curve as scams, about half of which are passed on.
+
+**Left for the full version:** the view of all 5 banks, the weaker mule scores, and the changed worlds. The quick answer is run once.
 
 ## Sources
 
