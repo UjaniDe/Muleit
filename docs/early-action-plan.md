@@ -2,6 +2,8 @@
 
 Status: **the quick answer was approved on 27 December 2026.** The full version is not approved. Section 9 was added at Ujani's request and committed before any result.
 
+**Result: yes by the rule below, with a serious warning.** The model beat our best rule by 28.5 points, but our rules were weak: the payment's size alone beat them all. See the [report](reports/early-quick-answer.md). The full version needs a new decision.
+
 **The question.** Can the system stop scam payments before a complaint, without bothering too many innocent people? And does a trained model do it better than a simple rule? In M2, 315 of 500 cases were already over at the complaint (run `m2-case-speed-20261226T192922Z-55cde8c`).
 
 ## 1. The choices for each payment

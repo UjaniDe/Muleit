@@ -17,7 +17,7 @@ On 200 practice cases, the gap between the oracle and the best simple rule is be
 - **What it suggests:** in this invented world, simple rules leave little for a learned hold policy to add. The first interval reaches above 15, so this is not proof.
 - **Known bug, not fixed, by decision:** the oracle ignores stolen money still on its way to a mule, and so does the hindsight player that checks it. So the oracle, and its 1.7-point check, are both weaker evidence than they look. The conclusion is the same either way. Details are in section 10, step 4.
 - **Also not met:** the oracle loses to the best rule in rupees, 73.2% to 78.1%.
-- **Next:** [acting before anyone complains](early-action-plan.md), proposed only.
+- **Next:** [acting before anyone complains](early-action-plan.md). Its [quick answer](reports/early-quick-answer.md) has been run.
 
 The rest of this page is the plan as it stood. It was approved on 26 December 2026, with the changes written in below.
 

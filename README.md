@@ -1,9 +1,16 @@
 # MuleIt
 
-An AI/ML project packaged as a tool for bank fraud teams. It finds mule accounts, recommends how
-much scam money to hold, and is tested against an AI criminal that adapts. Bank staff decide.
+An AI/ML project about mule accounts: bank accounts used to move scam money.
 
-See [SPEC.md](SPEC.md) for the full specification.
+**What exists today:**
+
+- Models that rank accounts and payments by how suspicious they are, each tested once on locked synthetic data.
+- A simulator of scams with five scripted criminals, and simple rules for holding or stopping money. Practice results only.
+
+**Planned, not built:** a trained model that decides how much to hold, an AI criminal that adapts, a checker for
+customers' explanations, and a screen for bank staff. The aim is a tool that recommends while bank staff decide.
+
+See [SPEC.md](SPEC.md) for the full specification, which describes the whole plan and not only what exists.
 
 ## Status
 
@@ -13,6 +20,11 @@ once with a simpler one on locked data, by a plan fixed beforehand. Neither beat
 **M2, the simulator, is built, but its gate has not been passed.** On practice cases, an oracle that knows the truth beat the best simple
 rule by 13.5 points, below our 15-point mark (run [`m2-tune-20261226T214341Z-132cf32`](runs/m2-tune-20261226T214341Z-132cf32.json)). We stopped before the
 locked test, so this is a practice finding, not a final result. It has a known, unfixed bug: see the [M2 plan](docs/m2-plan.md).
+
+**Stopping payments before anyone complains: a first, generous practice test.** In our invented world, a trained model stopped 37.8% of stolen money
+in the average case, against 9.3% for the best of three simple rules, with equal harm. But trees that saw only the payment's size stopped 24.8%, and as many rupees as
+the full model, so the rules we chose were weak. At a more realistic scam rate, which is a guess, under 1% of its alerts would be right. See the
+[report](docs/reports/early-quick-answer.md), run [`early-quick-answer-20261227T070104Z-9af33a3`](runs/early-quick-answer-20261227T070104Z-9af33a3.json).
 
 Built: ledger, event queue, dataset checks, detectors, links between accounts, graph neural network, simulator with
 scripted criminals and simple hold rules. Not built yet: hold recommendations for bank staff, explanation checker, demo.
