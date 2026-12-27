@@ -1,0 +1,38 @@
+{
+  "run_id": "early-overlap-20261227T065350Z-f90f198",
+  "commit": "f90f1986f17c9c6494ae456db2245d3c69b73f6e",
+  "uncommitted_changes": false,
+  "python": "3.12.4",
+  "data_source": "invented world; no real customers",
+  "cases": "practice only; no M2 test case and no sealed tactic was used",
+  "settings_sha256": "063c740d8ad1a95c8363c6f98075f5ad67e458f6db28ddbc8e132ab7c427ac4e",
+  "workers": 6,
+  "cores": 8,
+  "total_seconds": 139.6,
+  "result": {
+    "cases": 300,
+    "groups": {
+      "innocent people": {
+        "arrivals_per_case": 493.99666666666667,
+        "quick_exits_per_case": 26.55666666666667,
+        "share_passed_on_within_an_hour": 0.05375879729282924
+      },
+      "innocent quick movers": {
+        "arrivals_per_case": 131.77666666666667,
+        "quick_exits_per_case": 19.313333333333333,
+        "share_passed_on_within_an_hour": 0.1465611008524524
+      },
+      "mules, stolen money": {
+        "arrivals_per_case": 11.903333333333334,
+        "quick_exits_per_case": 3.5533333333333332,
+        "share_passed_on_within_an_hour": 0.29851582189862785
+      },
+      "shops": {
+        "arrivals_per_case": 705.8933333333333,
+        "quick_exits_per_case": 89.37666666666667,
+        "share_passed_on_within_an_hour": 0.12661497487816856
+      }
+    },
+    "share_of_quick_exits_that_are_innocent": 0.9702616749428109
+  }
+}
