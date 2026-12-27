@@ -1,6 +1,8 @@
 # Can we stop scam money before anyone complains?
 
-**Yes by the rule fixed beforehand, but the simple rules we chose were weak, so the size of the win is misleading.**
+**Yes by our rule, but not convincing, because payment size alone did as well in rupees.**
+
+This part is closed. The full version won't be built.
 
 Run once: [`early-quick-answer-20261227T070104Z-9af33a3`](../../runs/early-quick-answer-20261227T070104Z-9af33a3.json). 900 new practice cases in an invented world. The [plan](../early-action-plan.md) was committed first.
 This is the generous quick version: every check is right and takes an hour, and criminals don't react.

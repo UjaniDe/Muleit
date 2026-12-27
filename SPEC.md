@@ -1,6 +1,6 @@
 # MuleIt: product specification
 
-Version 0.4, 24 December 2026. An AI/ML project first, packaged as a tool for bank fraud teams.
+Version 0.5, 27 December 2026. An AI/ML project first, packaged as a tool for bank fraud teams.
 
 ## 1. What this is
 
@@ -11,7 +11,7 @@ Version 0.4, 24 December 2026. An AI/ML project first, packaged as a tool for ba
 | Part | Share |
 |---|---|
 | Mule detector: boosted trees, then graph neural networks | 30% |
-| Hold policy against an AI criminal: reinforcement learning | 30% |
+| Hold policy against an AI criminal: reinforcement learning. **Postponed**, see M3 in section 9 | 30% |
 | Product shell: one case screen, API, one approval step, basic log | 20% |
 | Explanation checker: LLM agent with retrieval, tested for made-up claims | 15% |
 | 3D view and gestures | 5% |
@@ -61,7 +61,7 @@ A fraud or compliance officer at a **small bank**: urban co-operative, small fin
 |---|---|---|
 | Q1 | Does it find mules better than our rules? | Mules caught per 100 alerts, against rules and boosted trees |
 | Q2 | Does it save more money without hurting good customers? | Recovery-versus-harm curves in the simulator, then shadow mode on the bank's own history |
-| Q3 | Will criminals just adapt? | Results on tactics never seen in training |
+| Q3 | Will criminals just adapt? | Results on tactics never seen in training. **Postponed with M3, so not answered** |
 | Q4 | Can I trust what it writes? | 50 labelled cases, an attack set, every claim linked to a transaction |
 | Q5 | Does it save my team time? | Timed test: the same cases with and without the tool |
 
@@ -150,14 +150,14 @@ Never report accuracy for mule detection. With mules this rare, "nobody is a mul
 3. Follow the money: hold the traced amount at every hop
 4. XGBoost risk score with a threshold
 5. Graph detector with a threshold
-6. Learned policy (PPO)
+6. Learned policy (PPO), **postponed**
 7. **Oracle:** sees the truth but still suffers bank delays. This is the ceiling.
 
 ### Graph detector
 
 PyTorch Geometric, on a graph with time-stamped directed payments. One published design, Multi-PNA with edge updates, reads links both ways and is fixed before any result: see `docs/amlworld-plan.md`. Nothing is added after seeing validation results. **Result:** on AMLworld's locked days it was worse than boosted trees with link features, by 0.049 PR-AUC (0.024 to 0.075), run `amlworld-final-test-20261226T055455Z-367b567`. The trees are the recommended detector there. Calibrate the scores, because the policy uses them as probabilities.
 
-### Hold policy
+### Hold policy (postponed with M3)
 
 The number of accounts changes at every step, so the policy scores a **shortlist of candidate accounts** and picks one, plus an amount bucket (25, 50, 75, 100% of the traced amount). Impossible actions are masked. Write a compact PPO instead of forcing this into a standard library.
 
@@ -168,7 +168,7 @@ Two traps to test for:
 
 ### Launderer
 
-Scripted tactics first: fan-out, chain, wait-then-move, mix with a shop, many small amounts. Then a learned one. Keep two scripted tactics out of all training for Q3.
+Scripted tactics first: fan-out, chain, wait-then-move, mix with a shop, many small amounts. Then a learned one (**postponed with M3**, as is the fresh launderer below). Keep two scripted tactics out of all training for Q3.
 
 After training, freeze the detective and train a **fresh** launderer against it. The drop in recovery shows how exploitable the detective is. Report it.
 
@@ -266,7 +266,7 @@ simulator -> event stream -> detector -> hold policy -> approval -> simulator
 | Core | Python 3.12, uv, pytest, Hypothesis, ruff | M0 |
 | Dataset reading | PyArrow, reading only approved columns in batches | M0 |
 | ML | XGBoost and scikit-learn first, then PyTorch and PyTorch Geometric. Runs are recorded in `runs/`; MLflow is skipped for now | M1 |
-| Simulator interface | Gymnasium, PettingZoo | M2 |
+| Simulator interface | Gymnasium, PettingZoo | M3, postponed |
 | Investigator | LangGraph, one LLM API behind an interface, pgvector | M4 |
 | Service | FastAPI, PostgreSQL. Kafka-compatible streaming only if a pilot needs it | M2 |
 | Web | React, TypeScript (M2); React Three Fiber, MediaPipe (M5) | M2, M5 |
@@ -295,10 +295,12 @@ The ML starts in week 2. A milestone is finished only when its gate passes.
 |---|---|---|---|
 | **M0** | 1 | Repo, CI, ledger, event queue; load and inspect the RBIH data | Money-conservation test passes on 10,000 random runs |
 | **M1** | 2-5 | **Mule detector:** simple rules, boosted trees, then a graph neural network on sampled neighbourhoods, with reasons for each alert | **RBIH:** Q1 answered once on locked accounts, 5 seeds, shortcut test clean, and links checked against shuffled links. **AMLworld:** a graph network compared once with the best simpler model on locked later days, 5 seeds, with a shuffled-links control on 3 seeds. The two are reported separately. A win, draw or loss passes if the plan was fixed first and the result is published with its run ID. An unfixed leak, a test opened twice or a missing control does not pass. **Add to resume**. **Passed on 26 December 2026**, evidence below |
-| **M2** | 6-7 | Simulator, scripted criminals, simple hold rules, oracle; basic case screen | Oracle beats the best rule by 15+ points at equal harm. If not, fix the simulator before any RL. **5 conversations** with bank staff done |
-| **M3** | 8-10 | **Learned hold policy and learned criminal**, trained against pools of past opponents; stress-test report | Q2 and Q3 answered, either way |
+| **M2** | 6-7 | Simulator, scripted criminals, simple hold rules, oracle; basic case screen | Oracle beats the best rule by 15+ points at equal harm. If not, fix the simulator before any RL. **5 conversations** with bank staff done. **Closed on 27 December 2026, not passed:** 13.5 points on practice cases, locked test never opened, case screen and conversations not done. See `docs/m2-plan.md` |
+| **M3** | 8-10 | **POSTPONED on 27 December 2026**, reason below. Learned hold policy and learned criminal, trained against pools of past opponents; stress-test report | Q2 and Q3 answered, either way |
 | **M4** | 11-12 | **Explanation checker:** agent, retrieval, claim checker, attack set | Q4 answered; no unchecked claim shown |
 | **M5** | 13-14 | Hosted demo, real blockchain replay, 3D view, gestures, pitch kit | A stranger runs the demo from the README; Q5 measured with 5 people |
+
+**Why M3 is postponed.** In our simulator, simple hold rules came within 13.5 points of an oracle that knows the truth, below our 15-point mark (`m2-tune-20261226T214341Z-132cf32`, practice cases, with a known bug). Acting before a complaint was not convincing either: payment size alone did as well in rupees (`early-quick-answer-20261227T070104Z-9af33a3`). So there is little sign that a learned policy would add enough to justify building it. This is not proof that it can't. Restarting M3 needs a new decision.
 
 **M1 gate, checked on 26 December 2026**
 
@@ -318,7 +320,7 @@ A published graph model for the RBIH set reportedly needed an 80 GB GPU, so samp
 ## 10. Deliverables
 
 **Models**
-- [ ] Mule detector, hold policy and AI criminal, each with a model card
+- [ ] Mule detector with a model card (hold policy and AI criminal: postponed with M3)
 - [ ] Comparison tables against rules, boosted trees and the oracle
 - [ ] 4-6 page technical write-up, including what failed
 

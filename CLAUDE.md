@@ -1,8 +1,8 @@
 # MuleIt
 
-An AI/ML project packaged as a tool for bank fraud teams. Trained models find mule accounts, decide how much scam money to hold, and are tested against an AI criminal that adapts. The banking software around them stays small. Read `SPEC.md` before planning any milestone.
+An AI/ML project packaged as a tool for bank fraud teams. Trained models rank suspicious accounts and payments, and a simulator with scripted criminals tests simple rules for holding scam money. Next is an LLM agent that checks a customer's explanation against the transactions. A learned hold policy and an AI criminal that adapts are postponed. The banking software around all this stays small. Read `SPEC.md` before planning any milestone.
 
-**Current milestone: M2, following `docs/m2-plan.md`** (update this line when a gate passes)
+**Current milestone: M4, planning only: `docs/m4-plan.md` is waiting for approval.** M2 is closed without passing its gate, and M3 is postponed (update this line when a plan is approved or a gate passes)
 
 ## How to work with me
 
