@@ -356,13 +356,22 @@ measured after step 3.
    | Oracle | | 89.1% | 73.2% | 0.066 | 0.012 | 30 / 66 |
 
    - **The gap is 13.5 points,** interval 9.2 to 18.0. That is below the 15-point pass mark. With first-in-first-out it is 11.2.
-   - **Counted in rupees the oracle loses,** by 4.8 points. "Follow the money" with a 10% share limit even saves more rupees (75.5%) with less harm on both measures. So the oracle still has a weakness in large cases. Not investigated yet.
+   - **Counted in rupees the oracle loses,** by 4.8 points. "Follow the money" with a 10% share limit even saves more rupees (75.5%) with less harm on both measures. So the oracle still has a weakness in large cases. The cause is below.
    - **The new condition is met as worded:** no rule inside the budget saves more in the average case. In rupees it would not be met.
    - **The gap depends on the gaps between settings.** With no minimum amount, the rule saves 89.6%, a little more than the oracle, but its harm is 0.136. The next setting, ₹500, drops it to 75.7%.
      Using each in the right share of cases to land on 0.10 would save about 79.2%, a gap of about 9.9. That is arithmetic on this run, not a run of its own.
    - **Balances hidden, reported beside it:** the best rule is the one with mule scores, at 57.5%, a gap of 31.6 points (26.5 to 36.9). "Follow the money" at ₹500 saved 60.9% but missed the budget by a hair, at 0.1003.
    - **The oracle's check on tiny cases still passes:** 1.7 points from the best (run [`m2-oracle-check-20261226T214000Z-50588fe`](../runs/m2-oracle-check-20261226T214000Z-50588fe.json)).
    - Across all 508 practice cases, too-late ones included, the best rule saved 20.6% of all stolen money. The rough government figure in section 7 is about 20%. Nothing was tuned to match it.
+
+   **Why the oracle loses in rupees.** Run [`m2-oracle-weakness-20261227T035601Z-8b86f4b`](../runs/m2-oracle-weakness-20261227T035601Z-8b86f4b.json), same 200 cases. **Found, not fixed.**
+
+   - The oracle only asks for money that has **arrived**. The rules ask as soon as a payment is reported, even if it is still on its way. A batch transfer can take over two hours, so the oracle starts late.
+   - In 20 of 200 cases money was on its way at the complaint. There the oracle saves 69.6% of the rupees and the best rule 86.7%. In the other 180 the oracle is ahead, 75.7% to 72.1%.
+   - One case, seed 32070, makes up more than the whole rupee loss: ₹8.85 lakh in transit, of which the rule saved all and the oracle ₹1.85 lakh. Without it, the two are about level (76.9% and 76.5%).
+   - Letting the oracle follow payments, behind a switch that is off, takes it from 73.2% to 81.1% of rupees, ahead of the best rule's 78.1%, with the same harm (0.066).
+     In the average case it goes from 89.1% to 90.5%, so the gap would go from 13.5 to 14.9 points.
+   - **The check on tiny cases has the same blind spot.** The hindsight player wasn't allowed to ask for money on its way either, so the check couldn't notice. A fix must cover both.
 5. Freeze everything and rehearse. **You approve opening the test cases.**
 6. Open once, report the round, and update SPEC and the README.
 

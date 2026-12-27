@@ -1,0 +1,2109 @@
+{
+  "run_id": "m2-oracle-weakness-20261227T035601Z-8b86f4b",
+  "commit": "8b86f4b04155e3c903ff5e762a6dfed943875ec0",
+  "uncommitted_changes": false,
+  "python": "3.12.4",
+  "data_source": "invented world; no real customers",
+  "cases": "practice only; no test case was made or run",
+  "settings_sha256": "93e1094c67856981ec10f02c1ea39ff5e59fa6c9ffeca9375faecbe80367fe39",
+  "workers": 6,
+  "cores": 8,
+  "total_seconds": 116.6,
+  "result": {
+    "all": {
+      "cases": 200,
+      "follow the money, least_share 0, least_amount 50000": {
+        "money_saved": 0.7567424105991353,
+        "rupee_share_saved": 0.7806115416876239,
+        "harm": 0.08749141551193154
+      },
+      "follow the money, least_share 0.1, least_amount 0": {
+        "money_saved": 0.566645922153333,
+        "rupee_share_saved": 0.7547719493291762,
+        "harm": 0.0007032443343432088
+      },
+      "oracle": {
+        "money_saved": 0.891391219128553,
+        "rupee_share_saved": 0.7323953350040396,
+        "harm": 0.06561419167733056
+      },
+      "oracle that follows payments": {
+        "money_saved": 0.9053372634682655,
+        "rupee_share_saved": 0.8105255780818817,
+        "harm": 0.06574275151151927
+      }
+    },
+    "money_on_the_way_at_the_complaint": {
+      "cases": 20,
+      "follow the money, least_share 0, least_amount 50000": {
+        "money_saved": 0.7828722678071475,
+        "rupee_share_saved": 0.867279793264514,
+        "harm": 0.012717543623462344
+      },
+      "follow the money, least_share 0.1, least_amount 0": {
+        "money_saved": 0.7133473431207324,
+        "rupee_share_saved": 0.8635123709507863,
+        "harm": 0.0009518382971625539
+      },
+      "oracle": {
+        "money_saved": 0.7283951414604972,
+        "rupee_share_saved": 0.695911475039146,
+        "harm": 0.00635495011742403
+      },
+      "oracle that follows payments": {
+        "money_saved": 0.8337200683937194,
+        "rupee_share_saved": 0.8712969405262226,
+        "harm": 0.007729291805647815
+      }
+    },
+    "no_money_on_the_way": {
+      "cases": 180,
+      "follow the money, least_share 0, least_amount 50000": {
+        "money_saved": 0.7538390931315783,
+        "rupee_share_saved": 0.7214563766092205,
+        "harm": 0.09579962349953923
+      },
+      "follow the money, least_share 0.1, least_amount 0": {
+        "money_saved": 0.5503457642680664,
+        "rupee_share_saved": 0.6805514882643222,
+        "harm": 0.0006756227829188371
+      },
+      "oracle": {
+        "money_saved": 0.9095018944250037,
+        "rupee_share_saved": 0.7572972883681954,
+        "harm": 0.07219855185065349
+      },
+      "oracle that follows payments": {
+        "money_saved": 0.9132947295876596,
+        "rupee_share_saved": 0.7690462599691223,
+        "harm": 0.07218869147883833
+      }
+    },
+    "without_the_worst_case": {
+      "cases": 199,
+      "follow the money, least_share 0, least_amount 50000": {
+        "money_saved": 0.7555200106523972,
+        "rupee_share_saved": 0.7653456339555317,
+        "harm": 0.08793107086626285
+      },
+      "follow the money, least_share 0.1, least_amount 0": {
+        "money_saved": 0.5644682634706863,
+        "rupee_share_saved": 0.737708021610922,
+        "harm": 0.0007067782254705616
+      },
+      "oracle": {
+        "money_saved": 0.8948214732379929,
+        "rupee_share_saved": 0.7688311902372562,
+        "harm": 0.06593845330951872
+      },
+      "oracle that follows payments": {
+        "money_saved": 0.90486157132489,
+        "rupee_share_saved": 0.797341206101497,
+        "harm": 0.0660731170970043
+      }
+    },
+    "worst_case_seed": 32070,
+    "each_case": [
+      {
+        "seed": 30000,
+        "tactic": "fan-out",
+        "rupees_left": 58292.39,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 36636.11,
+        "follow the money, least_share 0.1, least_amount 0": 36636.65,
+        "oracle": 37156.95,
+        "oracle that follows payments": 37156.95
+      },
+      {
+        "seed": 30001,
+        "tactic": "fan-out",
+        "rupees_left": 4405.39,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 4405.39,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 4405.39,
+        "oracle that follows payments": 4405.39
+      },
+      {
+        "seed": 30006,
+        "tactic": "fan-out",
+        "rupees_left": 4128.29,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 3533.95,
+        "follow the money, least_share 0.1, least_amount 0": 3533.95,
+        "oracle": 4105.59,
+        "oracle that follows payments": 4105.59
+      },
+      {
+        "seed": 30008,
+        "tactic": "fan-out",
+        "rupees_left": 3185.43,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 3051.18,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 3169.74,
+        "oracle that follows payments": 3169.74
+      },
+      {
+        "seed": 30009,
+        "tactic": "fan-out",
+        "rupees_left": 5926.46,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 4939.33,
+        "follow the money, least_share 0.1, least_amount 0": 4553.83,
+        "oracle": 5275.45,
+        "oracle that follows payments": 5275.45
+      },
+      {
+        "seed": 30010,
+        "tactic": "fan-out",
+        "rupees_left": 14882.43,
+        "rupees_on_the_way": 14882.43,
+        "follow the money, least_share 0, least_amount 50000": 12244.07,
+        "follow the money, least_share 0.1, least_amount 0": 12514.5,
+        "oracle": 13443.99,
+        "oracle that follows payments": 13443.99
+      },
+      {
+        "seed": 30012,
+        "tactic": "fan-out",
+        "rupees_left": 49381.84,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 47512.98,
+        "follow the money, least_share 0.1, least_amount 0": 47512.98,
+        "oracle": 47512.98,
+        "oracle that follows payments": 47512.98
+      },
+      {
+        "seed": 30015,
+        "tactic": "fan-out",
+        "rupees_left": 263430.59,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 263430.59,
+        "follow the money, least_share 0.1, least_amount 0": 263430.59,
+        "oracle": 263430.59,
+        "oracle that follows payments": 263430.59
+      },
+      {
+        "seed": 30016,
+        "tactic": "fan-out",
+        "rupees_left": 2136.29,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 2136.29,
+        "follow the money, least_share 0.1, least_amount 0": 2136.29,
+        "oracle": 2136.29,
+        "oracle that follows payments": 2136.29
+      },
+      {
+        "seed": 30020,
+        "tactic": "fan-out",
+        "rupees_left": 2585.48,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 2457.59,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 2585.48,
+        "oracle that follows payments": 2585.48
+      },
+      {
+        "seed": 30023,
+        "tactic": "fan-out",
+        "rupees_left": 2217.29,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 645.16,
+        "follow the money, least_share 0.1, least_amount 0": 203.46,
+        "oracle": 917.36,
+        "oracle that follows payments": 917.36
+      },
+      {
+        "seed": 30026,
+        "tactic": "fan-out",
+        "rupees_left": 12557.89,
+        "rupees_on_the_way": 57.78,
+        "follow the money, least_share 0, least_amount 50000": 10590.06,
+        "follow the money, least_share 0.1, least_amount 0": 10790.36,
+        "oracle": 11544.94,
+        "oracle that follows payments": 11544.94
+      },
+      {
+        "seed": 30027,
+        "tactic": "fan-out",
+        "rupees_left": 839.84,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 776.88,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 839.47,
+        "oracle that follows payments": 839.47
+      },
+      {
+        "seed": 30028,
+        "tactic": "fan-out",
+        "rupees_left": 3700.85,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 2529.27,
+        "follow the money, least_share 0.1, least_amount 0": 2615.98,
+        "oracle": 3680.27,
+        "oracle that follows payments": 3680.27
+      },
+      {
+        "seed": 30030,
+        "tactic": "fan-out",
+        "rupees_left": 15976.48,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 15976.48,
+        "follow the money, least_share 0.1, least_amount 0": 15976.48,
+        "oracle": 15976.48,
+        "oracle that follows payments": 15976.48
+      },
+      {
+        "seed": 30032,
+        "tactic": "fan-out",
+        "rupees_left": 13424.46,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 13385.32,
+        "follow the money, least_share 0.1, least_amount 0": 7764.04,
+        "oracle": 13424.46,
+        "oracle that follows payments": 13424.46
+      },
+      {
+        "seed": 30037,
+        "tactic": "fan-out",
+        "rupees_left": 52.97,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 0.0,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 52.97,
+        "oracle that follows payments": 52.97
+      },
+      {
+        "seed": 30038,
+        "tactic": "fan-out",
+        "rupees_left": 3187.13,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 2348.18,
+        "follow the money, least_share 0.1, least_amount 0": 745.74,
+        "oracle": 1268.51,
+        "oracle that follows payments": 1268.51
+      },
+      {
+        "seed": 30040,
+        "tactic": "fan-out",
+        "rupees_left": 46885.11,
+        "rupees_on_the_way": 1808.04,
+        "follow the money, least_share 0, least_amount 50000": 38014.85,
+        "follow the money, least_share 0.1, least_amount 0": 35099.2,
+        "oracle": 36996.67,
+        "oracle that follows payments": 36996.67
+      },
+      {
+        "seed": 30043,
+        "tactic": "fan-out",
+        "rupees_left": 197604.0,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 154842.58,
+        "follow the money, least_share 0.1, least_amount 0": 104219.2,
+        "oracle": 154842.58,
+        "oracle that follows payments": 161172.38
+      },
+      {
+        "seed": 30050,
+        "tactic": "fan-out",
+        "rupees_left": 2717.09,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 2542.64,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 2706.71,
+        "oracle that follows payments": 2706.71
+      },
+      {
+        "seed": 30052,
+        "tactic": "fan-out",
+        "rupees_left": 875.92,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 0.0,
+        "follow the money, least_share 0.1, least_amount 0": 330.39,
+        "oracle": 812.1,
+        "oracle that follows payments": 812.1
+      },
+      {
+        "seed": 30056,
+        "tactic": "fan-out",
+        "rupees_left": 48155.82,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 48155.82,
+        "follow the money, least_share 0.1, least_amount 0": 48155.82,
+        "oracle": 48155.82,
+        "oracle that follows payments": 48155.82
+      },
+      {
+        "seed": 30057,
+        "tactic": "fan-out",
+        "rupees_left": 3838.57,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 220.48,
+        "follow the money, least_share 0.1, least_amount 0": 938.52,
+        "oracle": 2869.42,
+        "oracle that follows payments": 2869.42
+      },
+      {
+        "seed": 30058,
+        "tactic": "fan-out",
+        "rupees_left": 134633.82,
+        "rupees_on_the_way": 134633.82,
+        "follow the money, least_share 0, least_amount 50000": 134633.82,
+        "follow the money, least_share 0.1, least_amount 0": 134633.82,
+        "oracle": 64075.46,
+        "oracle that follows payments": 134633.82
+      },
+      {
+        "seed": 30060,
+        "tactic": "fan-out",
+        "rupees_left": 276691.95,
+        "rupees_on_the_way": 1426.06,
+        "follow the money, least_share 0, least_amount 50000": 240706.47,
+        "follow the money, least_share 0.1, least_amount 0": 240706.47,
+        "oracle": 240706.47,
+        "oracle that follows payments": 240706.47
+      },
+      {
+        "seed": 30062,
+        "tactic": "fan-out",
+        "rupees_left": 815.11,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 0.0,
+        "follow the money, least_share 0.1, least_amount 0": 115.63,
+        "oracle": 524.02,
+        "oracle that follows payments": 524.02
+      },
+      {
+        "seed": 30064,
+        "tactic": "fan-out",
+        "rupees_left": 1238150.61,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 1238079.03,
+        "follow the money, least_share 0.1, least_amount 0": 1237356.92,
+        "oracle": 1238150.61,
+        "oracle that follows payments": 1238150.61
+      },
+      {
+        "seed": 30066,
+        "tactic": "fan-out",
+        "rupees_left": 12075.87,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 9593.13,
+        "follow the money, least_share 0.1, least_amount 0": 5234.24,
+        "oracle": 9593.13,
+        "oracle that follows payments": 9593.13
+      },
+      {
+        "seed": 30068,
+        "tactic": "fan-out",
+        "rupees_left": 3747.08,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 1086.53,
+        "follow the money, least_share 0.1, least_amount 0": 1328.44,
+        "oracle": 3741.75,
+        "oracle that follows payments": 3741.75
+      },
+      {
+        "seed": 30071,
+        "tactic": "fan-out",
+        "rupees_left": 5123.49,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 2584.25,
+        "follow the money, least_share 0.1, least_amount 0": 2681.38,
+        "oracle": 4951.13,
+        "oracle that follows payments": 4951.13
+      },
+      {
+        "seed": 30072,
+        "tactic": "fan-out",
+        "rupees_left": 31312.0,
+        "rupees_on_the_way": 15986.82,
+        "follow the money, least_share 0, least_amount 50000": 16806.41,
+        "follow the money, least_share 0.1, least_amount 0": 9368.39,
+        "oracle": 16806.41,
+        "oracle that follows payments": 16806.41
+      },
+      {
+        "seed": 30074,
+        "tactic": "fan-out",
+        "rupees_left": 35129.41,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 25520.29,
+        "follow the money, least_share 0.1, least_amount 0": 16489.13,
+        "oracle": 25520.29,
+        "oracle that follows payments": 25520.29
+      },
+      {
+        "seed": 30076,
+        "tactic": "fan-out",
+        "rupees_left": 662.43,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 0.0,
+        "follow the money, least_share 0.1, least_amount 0": 235.97,
+        "oracle": 660.01,
+        "oracle that follows payments": 660.01
+      },
+      {
+        "seed": 30080,
+        "tactic": "fan-out",
+        "rupees_left": 27390.48,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 24307.48,
+        "follow the money, least_share 0.1, least_amount 0": 21002.01,
+        "oracle": 23711.34,
+        "oracle that follows payments": 23711.34
+      },
+      {
+        "seed": 30081,
+        "tactic": "fan-out",
+        "rupees_left": 5535.07,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 5535.07,
+        "follow the money, least_share 0.1, least_amount 0": 5535.07,
+        "oracle": 5535.07,
+        "oracle that follows payments": 5535.07
+      },
+      {
+        "seed": 30083,
+        "tactic": "fan-out",
+        "rupees_left": 1383.78,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 1329.82,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 1362.84,
+        "oracle that follows payments": 1362.84
+      },
+      {
+        "seed": 30084,
+        "tactic": "fan-out",
+        "rupees_left": 62610.81,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 56857.2,
+        "follow the money, least_share 0.1, least_amount 0": 50565.29,
+        "oracle": 56857.2,
+        "oracle that follows payments": 56857.2
+      },
+      {
+        "seed": 30086,
+        "tactic": "fan-out",
+        "rupees_left": 17215.59,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 16758.68,
+        "follow the money, least_share 0.1, least_amount 0": 14171.72,
+        "oracle": 17187.78,
+        "oracle that follows payments": 17187.78
+      },
+      {
+        "seed": 30095,
+        "tactic": "fan-out",
+        "rupees_left": 4120.83,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 3757.08,
+        "follow the money, least_share 0.1, least_amount 0": 3757.08,
+        "oracle": 3967.89,
+        "oracle that follows payments": 3967.89
+      },
+      {
+        "seed": 30098,
+        "tactic": "fan-out",
+        "rupees_left": 1329.55,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 1329.55,
+        "follow the money, least_share 0.1, least_amount 0": 1329.55,
+        "oracle": 1329.55,
+        "oracle that follows payments": 1329.55
+      },
+      {
+        "seed": 30099,
+        "tactic": "fan-out",
+        "rupees_left": 3027.73,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 3004.07,
+        "follow the money, least_share 0.1, least_amount 0": 1099.52,
+        "oracle": 3004.07,
+        "oracle that follows payments": 3004.07
+      },
+      {
+        "seed": 30103,
+        "tactic": "fan-out",
+        "rupees_left": 2614.84,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 2552.21,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 2614.84,
+        "oracle that follows payments": 2614.84
+      },
+      {
+        "seed": 30112,
+        "tactic": "fan-out",
+        "rupees_left": 41374.69,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 41374.69,
+        "follow the money, least_share 0.1, least_amount 0": 41374.69,
+        "oracle": 41374.69,
+        "oracle that follows payments": 41374.69
+      },
+      {
+        "seed": 30114,
+        "tactic": "fan-out",
+        "rupees_left": 1119.27,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 0.0,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 1112.85,
+        "oracle that follows payments": 1112.85
+      },
+      {
+        "seed": 30115,
+        "tactic": "fan-out",
+        "rupees_left": 13326.67,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 8348.92,
+        "follow the money, least_share 0.1, least_amount 0": 9400.08,
+        "oracle": 11958.63,
+        "oracle that follows payments": 11958.63
+      },
+      {
+        "seed": 30118,
+        "tactic": "fan-out",
+        "rupees_left": 6542.15,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 5384.27,
+        "follow the money, least_share 0.1, least_amount 0": 5384.27,
+        "oracle": 6386.07,
+        "oracle that follows payments": 6386.07
+      },
+      {
+        "seed": 30119,
+        "tactic": "fan-out",
+        "rupees_left": 642976.08,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 642512.65,
+        "follow the money, least_share 0.1, least_amount 0": 640456.78,
+        "oracle": 642976.08,
+        "oracle that follows payments": 642976.08
+      },
+      {
+        "seed": 30120,
+        "tactic": "fan-out",
+        "rupees_left": 101.25,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 0.0,
+        "follow the money, least_share 0.1, least_amount 0": 90.2,
+        "oracle": 99.45,
+        "oracle that follows payments": 99.45
+      },
+      {
+        "seed": 30121,
+        "tactic": "fan-out",
+        "rupees_left": 106395.53,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 104486.77,
+        "follow the money, least_share 0.1, least_amount 0": 101591.47,
+        "oracle": 102155.08,
+        "oracle that follows payments": 102155.08
+      },
+      {
+        "seed": 30126,
+        "tactic": "fan-out",
+        "rupees_left": 4054.63,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 3747.61,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 4052.44,
+        "oracle that follows payments": 4052.44
+      },
+      {
+        "seed": 30128,
+        "tactic": "fan-out",
+        "rupees_left": 4218.69,
+        "rupees_on_the_way": 251.43,
+        "follow the money, least_share 0, least_amount 50000": 1197.09,
+        "follow the money, least_share 0.1, least_amount 0": 1993.57,
+        "oracle": 3447.53,
+        "oracle that follows payments": 3397.4
+      },
+      {
+        "seed": 30130,
+        "tactic": "fan-out",
+        "rupees_left": 12708.86,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 11511.32,
+        "follow the money, least_share 0.1, least_amount 0": 3852.79,
+        "oracle": 12509.17,
+        "oracle that follows payments": 12509.17
+      },
+      {
+        "seed": 30134,
+        "tactic": "fan-out",
+        "rupees_left": 382.69,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 0.0,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 382.65,
+        "oracle that follows payments": 382.65
+      },
+      {
+        "seed": 30135,
+        "tactic": "fan-out",
+        "rupees_left": 18777.4,
+        "rupees_on_the_way": 8840.63,
+        "follow the money, least_share 0, least_amount 50000": 13447.82,
+        "follow the money, least_share 0.1, least_amount 0": 13447.82,
+        "oracle": 13447.82,
+        "oracle that follows payments": 13447.82
+      },
+      {
+        "seed": 30137,
+        "tactic": "fan-out",
+        "rupees_left": 9504.09,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 5641.03,
+        "follow the money, least_share 0.1, least_amount 0": 4981.81,
+        "oracle": 7408.33,
+        "oracle that follows payments": 7408.33
+      },
+      {
+        "seed": 30138,
+        "tactic": "fan-out",
+        "rupees_left": 277.7,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 0.0,
+        "follow the money, least_share 0.1, least_amount 0": 26.63,
+        "oracle": 206.62,
+        "oracle that follows payments": 206.62
+      },
+      {
+        "seed": 30141,
+        "tactic": "fan-out",
+        "rupees_left": 942.02,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 0.0,
+        "follow the money, least_share 0.1, least_amount 0": 249.14,
+        "oracle": 857.65,
+        "oracle that follows payments": 857.65
+      },
+      {
+        "seed": 30143,
+        "tactic": "fan-out",
+        "rupees_left": 28098.03,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 27603.29,
+        "follow the money, least_share 0.1, least_amount 0": 11492.1,
+        "oracle": 28086.04,
+        "oracle that follows payments": 28086.04
+      },
+      {
+        "seed": 30145,
+        "tactic": "fan-out",
+        "rupees_left": 206356.56,
+        "rupees_on_the_way": 206356.56,
+        "follow the money, least_share 0, least_amount 50000": 206356.56,
+        "follow the money, least_share 0.1, least_amount 0": 206356.56,
+        "oracle": 206356.56,
+        "oracle that follows payments": 206356.56
+      },
+      {
+        "seed": 30147,
+        "tactic": "fan-out",
+        "rupees_left": 28083.09,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 27394.01,
+        "follow the money, least_share 0.1, least_amount 0": 21772.92,
+        "oracle": 27855.81,
+        "oracle that follows payments": 27855.81
+      },
+      {
+        "seed": 30148,
+        "tactic": "fan-out",
+        "rupees_left": 658.33,
+        "rupees_on_the_way": 4.16,
+        "follow the money, least_share 0, least_amount 50000": 646.85,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 657.38,
+        "oracle that follows payments": 657.38
+      },
+      {
+        "seed": 30150,
+        "tactic": "fan-out",
+        "rupees_left": 4212.83,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 4212.83,
+        "follow the money, least_share 0.1, least_amount 0": 4212.83,
+        "oracle": 4212.83,
+        "oracle that follows payments": 4212.83
+      },
+      {
+        "seed": 30151,
+        "tactic": "fan-out",
+        "rupees_left": 6282.65,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 6282.65,
+        "follow the money, least_share 0.1, least_amount 0": 6282.65,
+        "oracle": 6282.65,
+        "oracle that follows payments": 6282.65
+      },
+      {
+        "seed": 30152,
+        "tactic": "fan-out",
+        "rupees_left": 11399.42,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 10123.22,
+        "follow the money, least_share 0.1, least_amount 0": 9245.47,
+        "oracle": 10234.49,
+        "oracle that follows payments": 10234.49
+      },
+      {
+        "seed": 30153,
+        "tactic": "fan-out",
+        "rupees_left": 4900.62,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 4877.71,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 4900.62,
+        "oracle that follows payments": 4900.62
+      },
+      {
+        "seed": 30154,
+        "tactic": "fan-out",
+        "rupees_left": 2550.28,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 2380.36,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 2548.21,
+        "oracle that follows payments": 2548.21
+      },
+      {
+        "seed": 32002,
+        "tactic": "chain",
+        "rupees_left": 6881.61,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 6845.18,
+        "follow the money, least_share 0.1, least_amount 0": 6845.18,
+        "oracle": 6881.61,
+        "oracle that follows payments": 6881.61
+      },
+      {
+        "seed": 32004,
+        "tactic": "chain",
+        "rupees_left": 252.58,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 0.0,
+        "follow the money, least_share 0.1, least_amount 0": 252.58,
+        "oracle": 252.58,
+        "oracle that follows payments": 252.58
+      },
+      {
+        "seed": 32006,
+        "tactic": "chain",
+        "rupees_left": 1764.57,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 1220.15,
+        "follow the money, least_share 0.1, least_amount 0": 1220.15,
+        "oracle": 1764.42,
+        "oracle that follows payments": 1764.42
+      },
+      {
+        "seed": 32008,
+        "tactic": "chain",
+        "rupees_left": 3734.63,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 3734.63,
+        "follow the money, least_share 0.1, least_amount 0": 3734.63,
+        "oracle": 3734.63,
+        "oracle that follows payments": 3734.63
+      },
+      {
+        "seed": 32012,
+        "tactic": "chain",
+        "rupees_left": 197.79,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 0.0,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 187.84,
+        "oracle that follows payments": 187.84
+      },
+      {
+        "seed": 32019,
+        "tactic": "chain",
+        "rupees_left": 4395.38,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 4227.69,
+        "follow the money, least_share 0.1, least_amount 0": 3218.68,
+        "oracle": 4395.38,
+        "oracle that follows payments": 4395.38
+      },
+      {
+        "seed": 32020,
+        "tactic": "chain",
+        "rupees_left": 24348.92,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 22760.05,
+        "follow the money, least_share 0.1, least_amount 0": 21535.56,
+        "oracle": 23149.06,
+        "oracle that follows payments": 23149.06
+      },
+      {
+        "seed": 32027,
+        "tactic": "chain",
+        "rupees_left": 319.8,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 0.0,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 319.8,
+        "oracle that follows payments": 319.8
+      },
+      {
+        "seed": 32031,
+        "tactic": "chain",
+        "rupees_left": 6688.89,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 5989.98,
+        "follow the money, least_share 0.1, least_amount 0": 5989.98,
+        "oracle": 6014.15,
+        "oracle that follows payments": 6014.15
+      },
+      {
+        "seed": 32032,
+        "tactic": "chain",
+        "rupees_left": 9378.1,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 6761.83,
+        "follow the money, least_share 0.1, least_amount 0": 6946.79,
+        "oracle": 6946.79,
+        "oracle that follows payments": 6946.79
+      },
+      {
+        "seed": 32037,
+        "tactic": "chain",
+        "rupees_left": 70772.79,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 70497.2,
+        "follow the money, least_share 0.1, least_amount 0": 70497.2,
+        "oracle": 70772.79,
+        "oracle that follows payments": 70772.79
+      },
+      {
+        "seed": 32038,
+        "tactic": "chain",
+        "rupees_left": 37034.4,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 36368.34,
+        "follow the money, least_share 0.1, least_amount 0": 36368.34,
+        "oracle": 36661.17,
+        "oracle that follows payments": 36661.17
+      },
+      {
+        "seed": 32042,
+        "tactic": "chain",
+        "rupees_left": 344.21,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 0.0,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 344.21,
+        "oracle that follows payments": 344.21
+      },
+      {
+        "seed": 32056,
+        "tactic": "chain",
+        "rupees_left": 195.63,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 0.0,
+        "follow the money, least_share 0.1, least_amount 0": 73.76,
+        "oracle": 195.63,
+        "oracle that follows payments": 195.63
+      },
+      {
+        "seed": 32058,
+        "tactic": "chain",
+        "rupees_left": 47652.84,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 41406.29,
+        "follow the money, least_share 0.1, least_amount 0": 34205.1,
+        "oracle": 38100.79,
+        "oracle that follows payments": 38100.79
+      },
+      {
+        "seed": 32060,
+        "tactic": "chain",
+        "rupees_left": 3549.01,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 3549.01,
+        "follow the money, least_share 0.1, least_amount 0": 3549.01,
+        "oracle": 3549.01,
+        "oracle that follows payments": 3549.01
+      },
+      {
+        "seed": 32062,
+        "tactic": "chain",
+        "rupees_left": 89192.22,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 89192.22,
+        "follow the money, least_share 0.1, least_amount 0": 89192.22,
+        "oracle": 89192.22,
+        "oracle that follows payments": 89192.22
+      },
+      {
+        "seed": 32065,
+        "tactic": "chain",
+        "rupees_left": 2748.66,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 2748.66,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 2748.66,
+        "oracle that follows payments": 2748.66
+      },
+      {
+        "seed": 32067,
+        "tactic": "chain",
+        "rupees_left": 10544.26,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 10245.63,
+        "follow the money, least_share 0.1, least_amount 0": 1965.68,
+        "oracle": 10254.51,
+        "oracle that follows payments": 10254.51
+      },
+      {
+        "seed": 32070,
+        "tactic": "chain",
+        "rupees_left": 885361.61,
+        "rupees_on_the_way": 885361.61,
+        "follow the money, least_share 0, least_amount 50000": 885361.61,
+        "follow the money, least_share 0.1, least_amount 0": 885361.61,
+        "oracle": 184837.52,
+        "oracle that follows payments": 885361.61
+      },
+      {
+        "seed": 32071,
+        "tactic": "chain",
+        "rupees_left": 33355.71,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 33355.71,
+        "follow the money, least_share 0.1, least_amount 0": 33355.71,
+        "oracle": 33355.71,
+        "oracle that follows payments": 33355.71
+      },
+      {
+        "seed": 32074,
+        "tactic": "chain",
+        "rupees_left": 154.7,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 0.0,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 154.7,
+        "oracle that follows payments": 154.7
+      },
+      {
+        "seed": 32075,
+        "tactic": "chain",
+        "rupees_left": 52042.13,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 51899.22,
+        "follow the money, least_share 0.1, least_amount 0": 51899.22,
+        "oracle": 52042.13,
+        "oracle that follows payments": 52042.13
+      },
+      {
+        "seed": 32081,
+        "tactic": "chain",
+        "rupees_left": 7012.29,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 7012.29,
+        "follow the money, least_share 0.1, least_amount 0": 7012.29,
+        "oracle": 7012.29,
+        "oracle that follows payments": 7012.29
+      },
+      {
+        "seed": 32083,
+        "tactic": "chain",
+        "rupees_left": 191831.7,
+        "rupees_on_the_way": 182918.11,
+        "follow the money, least_share 0, least_amount 50000": 188487.68,
+        "follow the money, least_share 0.1, least_amount 0": 187123.38,
+        "oracle": 57482.9,
+        "oracle that follows payments": 190834.54
+      },
+      {
+        "seed": 32084,
+        "tactic": "chain",
+        "rupees_left": 77.23,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 0.0,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 77.23,
+        "oracle that follows payments": 77.23
+      },
+      {
+        "seed": 32088,
+        "tactic": "chain",
+        "rupees_left": 10521.64,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 10521.64,
+        "follow the money, least_share 0.1, least_amount 0": 10521.64,
+        "oracle": 10521.64,
+        "oracle that follows payments": 10521.64
+      },
+      {
+        "seed": 32090,
+        "tactic": "chain",
+        "rupees_left": 2719.29,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 2476.41,
+        "follow the money, least_share 0.1, least_amount 0": 1391.63,
+        "oracle": 2517.13,
+        "oracle that follows payments": 2517.13
+      },
+      {
+        "seed": 32093,
+        "tactic": "chain",
+        "rupees_left": 4554.61,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 4543.63,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 4554.61,
+        "oracle that follows payments": 4554.61
+      },
+      {
+        "seed": 32094,
+        "tactic": "chain",
+        "rupees_left": 2107.51,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 2042.93,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 2107.51,
+        "oracle that follows payments": 2107.51
+      },
+      {
+        "seed": 32096,
+        "tactic": "chain",
+        "rupees_left": 4965.37,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 4433.94,
+        "follow the money, least_share 0.1, least_amount 0": 4433.94,
+        "oracle": 4955.21,
+        "oracle that follows payments": 4955.21
+      },
+      {
+        "seed": 32097,
+        "tactic": "chain",
+        "rupees_left": 16695.18,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 16651.18,
+        "follow the money, least_share 0.1, least_amount 0": 16651.18,
+        "oracle": 16651.18,
+        "oracle that follows payments": 16651.18
+      },
+      {
+        "seed": 32098,
+        "tactic": "chain",
+        "rupees_left": 12156.88,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 12156.88,
+        "follow the money, least_share 0.1, least_amount 0": 12156.88,
+        "oracle": 12156.88,
+        "oracle that follows payments": 12156.88
+      },
+      {
+        "seed": 32105,
+        "tactic": "chain",
+        "rupees_left": 150963.66,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 16768.22,
+        "follow the money, least_share 0.1, least_amount 0": 16768.22,
+        "oracle": 42603.38,
+        "oracle that follows payments": 150963.66
+      },
+      {
+        "seed": 32106,
+        "tactic": "chain",
+        "rupees_left": 1678.67,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 1599.75,
+        "follow the money, least_share 0.1, least_amount 0": 314.96,
+        "oracle": 1657.99,
+        "oracle that follows payments": 1657.99
+      },
+      {
+        "seed": 32109,
+        "tactic": "chain",
+        "rupees_left": 3083.12,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 2515.32,
+        "follow the money, least_share 0.1, least_amount 0": 1522.26,
+        "oracle": 3083.07,
+        "oracle that follows payments": 3083.07
+      },
+      {
+        "seed": 32113,
+        "tactic": "chain",
+        "rupees_left": 4506.77,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 4461.69,
+        "follow the money, least_share 0.1, least_amount 0": 3212.81,
+        "oracle": 4461.69,
+        "oracle that follows payments": 4461.69
+      },
+      {
+        "seed": 32114,
+        "tactic": "chain",
+        "rupees_left": 7189.17,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 7189.17,
+        "follow the money, least_share 0.1, least_amount 0": 7189.17,
+        "oracle": 7189.17,
+        "oracle that follows payments": 7189.17
+      },
+      {
+        "seed": 32115,
+        "tactic": "chain",
+        "rupees_left": 330924.44,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 58780.87,
+        "follow the money, least_share 0.1, least_amount 0": 58780.87,
+        "oracle": 58780.87,
+        "oracle that follows payments": 58780.87
+      },
+      {
+        "seed": 32117,
+        "tactic": "chain",
+        "rupees_left": 44517.68,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 44517.68,
+        "follow the money, least_share 0.1, least_amount 0": 44517.68,
+        "oracle": 44517.68,
+        "oracle that follows payments": 44517.68
+      },
+      {
+        "seed": 32129,
+        "tactic": "chain",
+        "rupees_left": 2291.94,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 1879.52,
+        "follow the money, least_share 0.1, least_amount 0": 1879.52,
+        "oracle": 2291.94,
+        "oracle that follows payments": 2291.94
+      },
+      {
+        "seed": 32132,
+        "tactic": "chain",
+        "rupees_left": 103929.04,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 103929.04,
+        "follow the money, least_share 0.1, least_amount 0": 103929.04,
+        "oracle": 103929.04,
+        "oracle that follows payments": 103929.04
+      },
+      {
+        "seed": 32137,
+        "tactic": "chain",
+        "rupees_left": 148210.72,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 148023.71,
+        "follow the money, least_share 0.1, least_amount 0": 148023.71,
+        "oracle": 148210.72,
+        "oracle that follows payments": 148210.72
+      },
+      {
+        "seed": 32139,
+        "tactic": "chain",
+        "rupees_left": 2221.44,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 1912.36,
+        "follow the money, least_share 0.1, least_amount 0": 1912.36,
+        "oracle": 2221.23,
+        "oracle that follows payments": 2221.23
+      },
+      {
+        "seed": 32141,
+        "tactic": "chain",
+        "rupees_left": 16124.06,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 16124.06,
+        "follow the money, least_share 0.1, least_amount 0": 16124.06,
+        "oracle": 16124.06,
+        "oracle that follows payments": 16124.06
+      },
+      {
+        "seed": 32142,
+        "tactic": "chain",
+        "rupees_left": 30305.0,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 30248.59,
+        "follow the money, least_share 0.1, least_amount 0": 30248.59,
+        "oracle": 30305.0,
+        "oracle that follows payments": 30305.0
+      },
+      {
+        "seed": 32145,
+        "tactic": "chain",
+        "rupees_left": 104499.46,
+        "rupees_on_the_way": 104499.46,
+        "follow the money, least_share 0, least_amount 50000": 104499.46,
+        "follow the money, least_share 0.1, least_amount 0": 104499.46,
+        "oracle": 104499.46,
+        "oracle that follows payments": 104499.46
+      },
+      {
+        "seed": 32150,
+        "tactic": "chain",
+        "rupees_left": 2253577.0,
+        "rupees_on_the_way": 2253577.0,
+        "follow the money, least_share 0, least_amount 50000": 2253577.0,
+        "follow the money, least_share 0.1, least_amount 0": 2253577.0,
+        "oracle": 2253577.0,
+        "oracle that follows payments": 2253577.0
+      },
+      {
+        "seed": 32154,
+        "tactic": "chain",
+        "rupees_left": 29014.59,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 28744.2,
+        "follow the money, least_share 0.1, least_amount 0": 28744.2,
+        "oracle": 29014.59,
+        "oracle that follows payments": 29014.59
+      },
+      {
+        "seed": 32158,
+        "tactic": "chain",
+        "rupees_left": 21116.26,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 20830.02,
+        "follow the money, least_share 0.1, least_amount 0": 18694.93,
+        "oracle": 21000.81,
+        "oracle that follows payments": 21000.81
+      },
+      {
+        "seed": 32163,
+        "tactic": "chain",
+        "rupees_left": 81218.16,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 42855.49,
+        "follow the money, least_share 0.1, least_amount 0": 43168.51,
+        "oracle": 43168.51,
+        "oracle that follows payments": 43168.51
+      },
+      {
+        "seed": 32165,
+        "tactic": "chain",
+        "rupees_left": 605.82,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 601.66,
+        "follow the money, least_share 0.1, least_amount 0": 4.16,
+        "oracle": 605.82,
+        "oracle that follows payments": 605.82
+      },
+      {
+        "seed": 32171,
+        "tactic": "chain",
+        "rupees_left": 28478.88,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 16510.2,
+        "follow the money, least_share 0.1, least_amount 0": 13052.73,
+        "oracle": 16781.08,
+        "oracle that follows payments": 16781.08
+      },
+      {
+        "seed": 32173,
+        "tactic": "chain",
+        "rupees_left": 1649.8,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 1649.8,
+        "follow the money, least_share 0.1, least_amount 0": 1649.8,
+        "oracle": 1649.8,
+        "oracle that follows payments": 1649.8
+      },
+      {
+        "seed": 32174,
+        "tactic": "chain",
+        "rupees_left": 676.81,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 669.07,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 675.49,
+        "oracle that follows payments": 675.49
+      },
+      {
+        "seed": 32180,
+        "tactic": "chain",
+        "rupees_left": 806.46,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 787.16,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 806.46,
+        "oracle that follows payments": 806.46
+      },
+      {
+        "seed": 32181,
+        "tactic": "chain",
+        "rupees_left": 948.2,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 746.21,
+        "follow the money, least_share 0.1, least_amount 0": 201.99,
+        "oracle": 948.2,
+        "oracle that follows payments": 948.2
+      },
+      {
+        "seed": 32184,
+        "tactic": "chain",
+        "rupees_left": 16561.73,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 15491.21,
+        "follow the money, least_share 0.1, least_amount 0": 15847.89,
+        "oracle": 16561.73,
+        "oracle that follows payments": 16561.73
+      },
+      {
+        "seed": 32185,
+        "tactic": "chain",
+        "rupees_left": 247.6,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 0.0,
+        "follow the money, least_share 0.1, least_amount 0": 179.74,
+        "oracle": 247.6,
+        "oracle that follows payments": 247.6
+      },
+      {
+        "seed": 32186,
+        "tactic": "chain",
+        "rupees_left": 357.03,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 0.0,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 357.03,
+        "oracle that follows payments": 357.03
+      },
+      {
+        "seed": 32191,
+        "tactic": "chain",
+        "rupees_left": 215572.05,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 24611.06,
+        "follow the money, least_share 0.1, least_amount 0": 24611.06,
+        "oracle": 25021.82,
+        "oracle that follows payments": 25021.82
+      },
+      {
+        "seed": 32192,
+        "tactic": "chain",
+        "rupees_left": 27607.68,
+        "rupees_on_the_way": 26087.62,
+        "follow the money, least_share 0, least_amount 50000": 22703.07,
+        "follow the money, least_share 0.1, least_amount 0": 22703.07,
+        "oracle": 22703.07,
+        "oracle that follows payments": 22703.07
+      },
+      {
+        "seed": 32196,
+        "tactic": "chain",
+        "rupees_left": 6246.71,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 5839.96,
+        "follow the money, least_share 0.1, least_amount 0": 5337.37,
+        "oracle": 6238.11,
+        "oracle that follows payments": 6238.11
+      },
+      {
+        "seed": 32197,
+        "tactic": "chain",
+        "rupees_left": 1418.74,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 1372.56,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 1418.74,
+        "oracle that follows payments": 1418.74
+      },
+      {
+        "seed": 32198,
+        "tactic": "chain",
+        "rupees_left": 3705.83,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 3246.81,
+        "follow the money, least_share 0.1, least_amount 0": 3311.53,
+        "oracle": 3705.83,
+        "oracle that follows payments": 3705.83
+      },
+      {
+        "seed": 32199,
+        "tactic": "chain",
+        "rupees_left": 88.06,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 0.0,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 88.06,
+        "oracle that follows payments": 88.06
+      },
+      {
+        "seed": 32202,
+        "tactic": "chain",
+        "rupees_left": 2216.31,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 2216.31,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 2216.31,
+        "oracle that follows payments": 2216.31
+      },
+      {
+        "seed": 34002,
+        "tactic": "many small amounts",
+        "rupees_left": 11588.15,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 10311.96,
+        "follow the money, least_share 0.1, least_amount 0": 10311.96,
+        "oracle": 11586.19,
+        "oracle that follows payments": 11586.19
+      },
+      {
+        "seed": 34003,
+        "tactic": "many small amounts",
+        "rupees_left": 10269.89,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 10269.89,
+        "follow the money, least_share 0.1, least_amount 0": 10269.89,
+        "oracle": 10269.89,
+        "oracle that follows payments": 10269.89
+      },
+      {
+        "seed": 34009,
+        "tactic": "many small amounts",
+        "rupees_left": 586.21,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 570.08,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 586.05,
+        "oracle that follows payments": 586.05
+      },
+      {
+        "seed": 34014,
+        "tactic": "many small amounts",
+        "rupees_left": 104939.43,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 71509.92,
+        "follow the money, least_share 0.1, least_amount 0": 63635.59,
+        "oracle": 71300.0,
+        "oracle that follows payments": 71300.0
+      },
+      {
+        "seed": 34016,
+        "tactic": "many small amounts",
+        "rupees_left": 8448.44,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 7189.81,
+        "follow the money, least_share 0.1, least_amount 0": 3507.35,
+        "oracle": 6543.0,
+        "oracle that follows payments": 6542.73
+      },
+      {
+        "seed": 34020,
+        "tactic": "many small amounts",
+        "rupees_left": 8652.41,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 8294.69,
+        "follow the money, least_share 0.1, least_amount 0": 4979.36,
+        "oracle": 8294.69,
+        "oracle that follows payments": 8294.69
+      },
+      {
+        "seed": 34021,
+        "tactic": "many small amounts",
+        "rupees_left": 5982.87,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 5091.32,
+        "follow the money, least_share 0.1, least_amount 0": 2401.56,
+        "oracle": 5538.93,
+        "oracle that follows payments": 5538.93
+      },
+      {
+        "seed": 34022,
+        "tactic": "many small amounts",
+        "rupees_left": 109234.95,
+        "rupees_on_the_way": 109234.95,
+        "follow the money, least_share 0, least_amount 50000": 23307.69,
+        "follow the money, least_share 0.1, least_amount 0": 25954.03,
+        "oracle": 60435.21,
+        "oracle that follows payments": 60492.49
+      },
+      {
+        "seed": 34023,
+        "tactic": "many small amounts",
+        "rupees_left": 2284.05,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 1598.76,
+        "follow the money, least_share 0.1, least_amount 0": 2284.05,
+        "oracle": 2284.05,
+        "oracle that follows payments": 2284.05
+      },
+      {
+        "seed": 34024,
+        "tactic": "many small amounts",
+        "rupees_left": 2702.95,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 2645.83,
+        "follow the money, least_share 0.1, least_amount 0": 1994.08,
+        "oracle": 2645.83,
+        "oracle that follows payments": 2645.83
+      },
+      {
+        "seed": 34026,
+        "tactic": "many small amounts",
+        "rupees_left": 24542.5,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 20905.13,
+        "follow the money, least_share 0.1, least_amount 0": 18990.01,
+        "oracle": 20654.96,
+        "oracle that follows payments": 20654.96
+      },
+      {
+        "seed": 34027,
+        "tactic": "many small amounts",
+        "rupees_left": 106461.78,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 28931.69,
+        "follow the money, least_share 0.1, least_amount 0": 27777.54,
+        "oracle": 46026.97,
+        "oracle that follows payments": 46026.97
+      },
+      {
+        "seed": 34028,
+        "tactic": "many small amounts",
+        "rupees_left": 7675.66,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 4169.79,
+        "follow the money, least_share 0.1, least_amount 0": 3269.22,
+        "oracle": 4587.05,
+        "oracle that follows payments": 4587.05
+      },
+      {
+        "seed": 34029,
+        "tactic": "many small amounts",
+        "rupees_left": 560211.35,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 77534.61,
+        "follow the money, least_share 0.1, least_amount 0": 78031.21,
+        "oracle": 192304.38,
+        "oracle that follows payments": 201029.97
+      },
+      {
+        "seed": 34034,
+        "tactic": "many small amounts",
+        "rupees_left": 11910.83,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 10686.82,
+        "follow the money, least_share 0.1, least_amount 0": 10686.82,
+        "oracle": 11763.6,
+        "oracle that follows payments": 11763.6
+      },
+      {
+        "seed": 34035,
+        "tactic": "many small amounts",
+        "rupees_left": 89571.04,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 77480.16,
+        "follow the money, least_share 0.1, least_amount 0": 61455.6,
+        "oracle": 77217.16,
+        "oracle that follows payments": 77162.02
+      },
+      {
+        "seed": 34037,
+        "tactic": "many small amounts",
+        "rupees_left": 11057.84,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 10995.67,
+        "follow the money, least_share 0.1, least_amount 0": 6362.66,
+        "oracle": 11057.84,
+        "oracle that follows payments": 11057.84
+      },
+      {
+        "seed": 34039,
+        "tactic": "many small amounts",
+        "rupees_left": 2278.47,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 2132.14,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 2276.18,
+        "oracle that follows payments": 2276.18
+      },
+      {
+        "seed": 34040,
+        "tactic": "many small amounts",
+        "rupees_left": 2651.83,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 2494.67,
+        "follow the money, least_share 0.1, least_amount 0": 157.16,
+        "oracle": 2651.83,
+        "oracle that follows payments": 2651.83
+      },
+      {
+        "seed": 34042,
+        "tactic": "many small amounts",
+        "rupees_left": 424.71,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 0.0,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 424.71,
+        "oracle that follows payments": 424.71
+      },
+      {
+        "seed": 34044,
+        "tactic": "many small amounts",
+        "rupees_left": 3829.28,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 3829.28,
+        "follow the money, least_share 0.1, least_amount 0": 1406.95,
+        "oracle": 3829.28,
+        "oracle that follows payments": 3829.28
+      },
+      {
+        "seed": 34046,
+        "tactic": "many small amounts",
+        "rupees_left": 9485.77,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 8236.37,
+        "follow the money, least_share 0.1, least_amount 0": 5323.02,
+        "oracle": 8752.25,
+        "oracle that follows payments": 8752.25
+      },
+      {
+        "seed": 34053,
+        "tactic": "many small amounts",
+        "rupees_left": 74524.48,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 67740.88,
+        "follow the money, least_share 0.1, least_amount 0": 67740.88,
+        "oracle": 67753.69,
+        "oracle that follows payments": 67753.69
+      },
+      {
+        "seed": 34054,
+        "tactic": "many small amounts",
+        "rupees_left": 677242.72,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 466071.33,
+        "follow the money, least_share 0.1, least_amount 0": 466071.33,
+        "oracle": 463895.85,
+        "oracle that follows payments": 463895.85
+      },
+      {
+        "seed": 34055,
+        "tactic": "many small amounts",
+        "rupees_left": 6048.58,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 5702.34,
+        "follow the money, least_share 0.1, least_amount 0": 4944.7,
+        "oracle": 6012.87,
+        "oracle that follows payments": 6012.87
+      },
+      {
+        "seed": 34057,
+        "tactic": "many small amounts",
+        "rupees_left": 6797.82,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 5921.28,
+        "follow the money, least_share 0.1, least_amount 0": 5938.38,
+        "oracle": 6797.82,
+        "oracle that follows payments": 6797.82
+      },
+      {
+        "seed": 34058,
+        "tactic": "many small amounts",
+        "rupees_left": 522322.21,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 392957.14,
+        "follow the money, least_share 0.1, least_amount 0": 392957.14,
+        "oracle": 402879.49,
+        "oracle that follows payments": 402879.49
+      },
+      {
+        "seed": 34064,
+        "tactic": "many small amounts",
+        "rupees_left": 7564.13,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 5860.74,
+        "follow the money, least_share 0.1, least_amount 0": 5707.92,
+        "oracle": 7368.25,
+        "oracle that follows payments": 7368.25
+      },
+      {
+        "seed": 34068,
+        "tactic": "many small amounts",
+        "rupees_left": 30248.01,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 23886.51,
+        "follow the money, least_share 0.1, least_amount 0": 20671.07,
+        "oracle": 23872.63,
+        "oracle that follows payments": 23872.63
+      },
+      {
+        "seed": 34070,
+        "tactic": "many small amounts",
+        "rupees_left": 3989.82,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 3381.67,
+        "follow the money, least_share 0.1, least_amount 0": 2281.57,
+        "oracle": 3520.58,
+        "oracle that follows payments": 3520.58
+      },
+      {
+        "seed": 34074,
+        "tactic": "many small amounts",
+        "rupees_left": 16060.99,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 15909.31,
+        "follow the money, least_share 0.1, least_amount 0": 14025.23,
+        "oracle": 16053.19,
+        "oracle that follows payments": 16053.19
+      },
+      {
+        "seed": 34081,
+        "tactic": "many small amounts",
+        "rupees_left": 143776.35,
+        "rupees_on_the_way": 41094.27,
+        "follow the money, least_share 0, least_amount 50000": 87278.21,
+        "follow the money, least_share 0.1, least_amount 0": 87278.21,
+        "oracle": 85181.05,
+        "oracle that follows payments": 89545.04
+      },
+      {
+        "seed": 34083,
+        "tactic": "many small amounts",
+        "rupees_left": 11119.76,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 7336.57,
+        "follow the money, least_share 0.1, least_amount 0": 7578.66,
+        "oracle": 7651.47,
+        "oracle that follows payments": 7651.47
+      },
+      {
+        "seed": 34087,
+        "tactic": "many small amounts",
+        "rupees_left": 33653.42,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 33653.42,
+        "follow the money, least_share 0.1, least_amount 0": 33653.42,
+        "oracle": 33653.42,
+        "oracle that follows payments": 33653.42
+      },
+      {
+        "seed": 34088,
+        "tactic": "many small amounts",
+        "rupees_left": 66750.7,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 47844.53,
+        "follow the money, least_share 0.1, least_amount 0": 42593.91,
+        "oracle": 47138.19,
+        "oracle that follows payments": 47138.19
+      },
+      {
+        "seed": 34089,
+        "tactic": "many small amounts",
+        "rupees_left": 10951.79,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 7435.59,
+        "follow the money, least_share 0.1, least_amount 0": 5761.78,
+        "oracle": 7465.23,
+        "oracle that follows payments": 7465.23
+      },
+      {
+        "seed": 34090,
+        "tactic": "many small amounts",
+        "rupees_left": 13602.27,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 13602.27,
+        "follow the money, least_share 0.1, least_amount 0": 13602.27,
+        "oracle": 13602.27,
+        "oracle that follows payments": 13602.27
+      },
+      {
+        "seed": 34091,
+        "tactic": "many small amounts",
+        "rupees_left": 31265.85,
+        "rupees_on_the_way": 118.91,
+        "follow the money, least_share 0, least_amount 50000": 25081.94,
+        "follow the money, least_share 0.1, least_amount 0": 14558.39,
+        "oracle": 25081.94,
+        "oracle that follows payments": 25081.94
+      },
+      {
+        "seed": 34094,
+        "tactic": "many small amounts",
+        "rupees_left": 1987.75,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 1899.55,
+        "follow the money, least_share 0.1, least_amount 0": 141.25,
+        "oracle": 1899.55,
+        "oracle that follows payments": 1899.55
+      },
+      {
+        "seed": 34097,
+        "tactic": "many small amounts",
+        "rupees_left": 6489.92,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 6119.26,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 6401.29,
+        "oracle that follows payments": 6401.29
+      },
+      {
+        "seed": 34098,
+        "tactic": "many small amounts",
+        "rupees_left": 5760.54,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 5609.38,
+        "follow the money, least_share 0.1, least_amount 0": 3601.24,
+        "oracle": 5760.54,
+        "oracle that follows payments": 5760.54
+      },
+      {
+        "seed": 34099,
+        "tactic": "many small amounts",
+        "rupees_left": 1157.96,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 1070.91,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 1157.96,
+        "oracle that follows payments": 1157.96
+      },
+      {
+        "seed": 34103,
+        "tactic": "many small amounts",
+        "rupees_left": 12387.67,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 12387.67,
+        "follow the money, least_share 0.1, least_amount 0": 12387.67,
+        "oracle": 12387.67,
+        "oracle that follows payments": 12387.67
+      },
+      {
+        "seed": 34105,
+        "tactic": "many small amounts",
+        "rupees_left": 25803.89,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 25803.89,
+        "follow the money, least_share 0.1, least_amount 0": 25803.89,
+        "oracle": 25803.89,
+        "oracle that follows payments": 25803.89
+      },
+      {
+        "seed": 34106,
+        "tactic": "many small amounts",
+        "rupees_left": 16707.93,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 15433.41,
+        "follow the money, least_share 0.1, least_amount 0": 14131.41,
+        "oracle": 16359.34,
+        "oracle that follows payments": 16359.34
+      },
+      {
+        "seed": 34107,
+        "tactic": "many small amounts",
+        "rupees_left": 7655.86,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 6434.85,
+        "follow the money, least_share 0.1, least_amount 0": 3704.86,
+        "oracle": 6745.99,
+        "oracle that follows payments": 6745.99
+      },
+      {
+        "seed": 34109,
+        "tactic": "many small amounts",
+        "rupees_left": 78062.1,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 45444.81,
+        "follow the money, least_share 0.1, least_amount 0": 22309.14,
+        "oracle": 42989.68,
+        "oracle that follows payments": 42989.68
+      },
+      {
+        "seed": 34110,
+        "tactic": "many small amounts",
+        "rupees_left": 4022.44,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 3288.13,
+        "follow the money, least_share 0.1, least_amount 0": 3288.13,
+        "oracle": 4022.44,
+        "oracle that follows payments": 4022.44
+      },
+      {
+        "seed": 34112,
+        "tactic": "many small amounts",
+        "rupees_left": 7391.4,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 6933.01,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 7381.51,
+        "oracle that follows payments": 7381.51
+      },
+      {
+        "seed": 34113,
+        "tactic": "many small amounts",
+        "rupees_left": 23643.47,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 20398.91,
+        "follow the money, least_share 0.1, least_amount 0": 19368.65,
+        "oracle": 20812.17,
+        "oracle that follows payments": 20812.17
+      },
+      {
+        "seed": 34115,
+        "tactic": "many small amounts",
+        "rupees_left": 23007.5,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 21415.54,
+        "follow the money, least_share 0.1, least_amount 0": 21195.53,
+        "oracle": 22720.49,
+        "oracle that follows payments": 22720.49
+      },
+      {
+        "seed": 34116,
+        "tactic": "many small amounts",
+        "rupees_left": 55.62,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 0.0,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 55.62,
+        "oracle that follows payments": 55.62
+      },
+      {
+        "seed": 34119,
+        "tactic": "many small amounts",
+        "rupees_left": 900031.14,
+        "rupees_on_the_way": 291282.07,
+        "follow the money, least_share 0, least_amount 50000": 407798.62,
+        "follow the money, least_share 0.1, least_amount 0": 407392.04,
+        "oracle": 326780.16,
+        "oracle that follows payments": 384600.61
+      },
+      {
+        "seed": 34120,
+        "tactic": "many small amounts",
+        "rupees_left": 102722.91,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 57169.16,
+        "follow the money, least_share 0.1, least_amount 0": 50537.01,
+        "oracle": 57378.35,
+        "oracle that follows payments": 57378.35
+      },
+      {
+        "seed": 34122,
+        "tactic": "many small amounts",
+        "rupees_left": 2000.35,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 1910.62,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 1963.95,
+        "oracle that follows payments": 1963.95
+      },
+      {
+        "seed": 34124,
+        "tactic": "many small amounts",
+        "rupees_left": 29856.3,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 26113.67,
+        "follow the money, least_share 0.1, least_amount 0": 16208.75,
+        "oracle": 26113.67,
+        "oracle that follows payments": 26113.67
+      },
+      {
+        "seed": 34125,
+        "tactic": "many small amounts",
+        "rupees_left": 4552.43,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 4157.61,
+        "follow the money, least_share 0.1, least_amount 0": 907.84,
+        "oracle": 4398.82,
+        "oracle that follows payments": 4398.82
+      },
+      {
+        "seed": 34127,
+        "tactic": "many small amounts",
+        "rupees_left": 27332.13,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 13897.61,
+        "follow the money, least_share 0.1, least_amount 0": 12162.74,
+        "oracle": 13087.58,
+        "oracle that follows payments": 13087.58
+      },
+      {
+        "seed": 34129,
+        "tactic": "many small amounts",
+        "rupees_left": 1262.82,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 729.65,
+        "follow the money, least_share 0.1, least_amount 0": 1046.01,
+        "oracle": 1046.01,
+        "oracle that follows payments": 1046.01
+      },
+      {
+        "seed": 34130,
+        "tactic": "many small amounts",
+        "rupees_left": 126513.97,
+        "rupees_on_the_way": 16267.29,
+        "follow the money, least_share 0, least_amount 50000": 115229.63,
+        "follow the money, least_share 0.1, least_amount 0": 113812.32,
+        "oracle": 113838.77,
+        "oracle that follows payments": 115459.05
+      },
+      {
+        "seed": 34131,
+        "tactic": "many small amounts",
+        "rupees_left": 345322.56,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 37549.02,
+        "follow the money, least_share 0.1, least_amount 0": 38008.26,
+        "oracle": 119484.53,
+        "oracle that follows payments": 91153.96
+      },
+      {
+        "seed": 34132,
+        "tactic": "many small amounts",
+        "rupees_left": 3495.52,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 3495.52,
+        "follow the money, least_share 0.1, least_amount 0": 3495.52,
+        "oracle": 3495.52,
+        "oracle that follows payments": 3495.52
+      },
+      {
+        "seed": 34140,
+        "tactic": "many small amounts",
+        "rupees_left": 620.2,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 614.78,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 620.2,
+        "oracle that follows payments": 620.2
+      },
+      {
+        "seed": 34144,
+        "tactic": "many small amounts",
+        "rupees_left": 1711.27,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 1668.33,
+        "follow the money, least_share 0.1, least_amount 0": 0.0,
+        "oracle": 1703.17,
+        "oracle that follows payments": 1703.17
+      },
+      {
+        "seed": 34147,
+        "tactic": "many small amounts",
+        "rupees_left": 53126.16,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 42740.79,
+        "follow the money, least_share 0.1, least_amount 0": 43090.29,
+        "oracle": 46928.89,
+        "oracle that follows payments": 46928.89
+      },
+      {
+        "seed": 34149,
+        "tactic": "many small amounts",
+        "rupees_left": 80310.86,
+        "rupees_on_the_way": 0.0,
+        "follow the money, least_share 0, least_amount 50000": 48452.69,
+        "follow the money, least_share 0.1, least_amount 0": 44457.89,
+        "oracle": 49210.38,
+        "oracle that follows payments": 49210.38
+      }
+    ]
+  }
+}
