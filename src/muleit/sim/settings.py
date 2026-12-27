@@ -77,6 +77,19 @@ class Settings:
     mule_score_auc: float
     weak_mule_score_auc: float
     shop_looks_like_mule: float
+    collector_share: float
+    collections_a_day: float
+    collection_payers: Range
+    collection_payment: Spread
+    collection_hours: int
+    large_transfers_a_day: float
+    large_transfer_known_payee: float
+    large_transfer_passed_on: float
+    bills_on_payday: float
+    pass_on_minutes: Spread
+    pass_on_share: tuple[float, float]
+    pass_on_pieces: Range
+    pass_on_outside_or_cash: tuple[float, float]
 
 
 def _read(path: Path) -> dict[str, dict[str, Any]]:

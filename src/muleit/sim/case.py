@@ -1,5 +1,6 @@
 """Puts one case together: the world, a week of normal life, one scam and what follows."""
 
+from collections import defaultdict
 from dataclasses import dataclass, replace
 
 import numpy as np
@@ -7,6 +8,7 @@ import numpy as np
 from muleit.sim.criminals import CRIMINALS, Criminal, Tactic
 from muleit.sim.events import Event
 from muleit.sim.payments import DAY, HOUR, MINUTE, draw_time, normal_events, payer_of
+from muleit.sim.quick_movers import QuickMovers
 from muleit.sim.scam import MistakenCustomer, Victim
 from muleit.sim.settings import Settings
 from muleit.sim.simulation import Simulation
@@ -29,17 +31,24 @@ class Case:
     """How long each bank takes to carry out a hold."""
     score_rng: np.random.Generator
     """For the made-up mule scores, so that every rule gets the same ones."""
+    quick_movers: QuickMovers | None = None
+    """Only in the early-action cases."""
 
 
-def create_case(rng: np.random.Generator, tactic: Tactic, settings: Settings) -> Case:
+def create_case(
+    rng: np.random.Generator, tactic: Tactic, settings: Settings, early_days: int = 0
+) -> Case:
     """Everything is ready but nothing has run. Use `case.simulation.run_until`.
 
     Each part gets its own random stream. The order here must not change, or old seeds would give
     different cases. A new stream goes at the end, which leaves the others as they were.
+
+    `early_days` is for docs/early-action-plan.md. It adds innocent people who pass money on
+    quickly, and makes normal life last at least that many days.
     """
-    streams = rng.spawn(8)
+    streams = rng.spawn(9)
     world_rng, normal_rng, choice_rng, victim_rng, mistaken_rng, criminal_rng = streams[:6]
-    bank_rng, score_rng = streams[6:]
+    bank_rng, score_rng, quick_rng = streams[6:]
     world = create_world(world_rng, settings)
     names = [account.name for account in world.accounts]
     people = [account.name for account in world.accounts if account.kind is Kind.PERSON]
@@ -54,11 +63,22 @@ def create_case(rng: np.random.Generator, tactic: Tactic, settings: Settings) ->
     first_complaint = victim.complaints[0].time
     end = first_complaint + settings.hours_after_complaint * HOUR
 
-    normal = normal_events(world, normal_rng, settings, end // DAY + 1)
-    world = _give_savings(world, victim, normal)
+    days = max(end // DAY + 1, early_days)
+    normal = normal_events(world, normal_rng, settings, days)
+    savings = [(victim.account, victim.time, victim.amount)]
+    quick_movers = None
+    if early_days:
+        taking_part = [name for name in people if name not in (payer, mistaken)]
+        quick_movers = QuickMovers(world, taking_part, normal, days, quick_rng, settings)
+        savings += [(p.source, p.time, p.amount) for p in quick_movers.large]
+    world = _give_savings(world, savings, normal)
     simulation = Simulation(world, settings)
     for event in normal:
         simulation.schedule(event)
+    if quick_movers:
+        simulation.add_actor(quick_movers)
+        for event in quick_movers.start:
+            simulation.schedule(event)
     simulation.add_actor(victim)
     simulation.schedule(victim.start())
     criminal = CRIMINALS[tactic](
@@ -80,23 +100,30 @@ def create_case(rng: np.random.Generator, tactic: Tactic, settings: Settings) ->
         end=end,
         bank_delays=tuple(int(delay) for delay in delays),
         score_rng=score_rng,
+        quick_movers=quick_movers,
     )
 
 
-def _give_savings(world: World, victim: Victim, normal: list[Event]) -> World:
-    """The victim must have the money that is taken, after everything they spend before it.
+def _give_savings(world: World, savings: list[tuple[str, int, int]], normal: list[Event]) -> World:
+    """Whoever sends a scam or another large payment must have the money, after everything they
+    spend before it. `savings` has the account, the time and the amount.
 
     Added to the opening balance. A deposit just before the scam would be a clue. A rule may see the
     balance, but it says nothing about who the mules are.
     """
-    spent = sum(
-        event.amount
-        for event in normal
-        if event.time <= victim.time and payer_of(event) == victim.account
-    )
+    spending = defaultdict(list)
+    for event in normal:
+        spending[payer_of(event)].append(event)
+    extra: defaultdict[str, int] = defaultdict(int)
+    latest: dict[str, int] = {}
+    for account, time, amount in savings:
+        extra[account] += amount
+        latest[account] = max(time, latest.get(account, 0))
+    for account, time in latest.items():
+        extra[account] += sum(e.amount for e in spending[account] if e.time <= time)
     return World(
         tuple(
-            replace(a, opening=a.opening + spent + victim.amount) if a.name == victim.account else a
+            replace(a, opening=a.opening + extra[a.name]) if a.name in extra else a
             for a in world.accounts
         )
     )

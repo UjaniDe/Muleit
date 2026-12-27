@@ -236,3 +236,58 @@ source = "ASSUMPTION: as above. The same model and run, on all accounts. Reporte
 [shop_looks_like_mule]
 value = 0.5
 source = "ASSUMPTION: 0 would score shops like people, 1 like mules. Shops are busy, as mules are"
+
+# Innocent people who pass money on quickly. Used only by docs/early-action-plan.md, and fixed there
+# before any rule or model result.
+
+[collector_share]
+value = 0.05
+source = "ASSUMPTION: people who collect for a group, such as rent, a trip or an event, and pay it on"
+
+[collections_a_day]
+value = 0.2
+source = "ASSUMPTION: for each collector, about 3 in two weeks"
+
+[collection_payers]
+value = [3, 12]
+source = "ASSUMPTION"
+
+[collection_payment]
+value = [200_000, 1.0]
+source = "ASSUMPTION: middle share Rs 2,000. Everyone in one group pays the same"
+
+[collection_hours]
+value = 6
+source = "ASSUMPTION: how long the group takes to pay"
+
+[large_transfers_a_day]
+value = 0.005
+source = "ASSUMPTION: for each person, about 1 in 200 days. The amounts use scam_amount, so that size alone can't show a scam"
+
+[large_transfer_known_payee]
+value = 0.5
+source = "ASSUMPTION: how often the payer has paid this person before"
+
+[large_transfer_passed_on]
+value = 0.5
+source = "ASSUMPTION: how often whoever receives it soon pays it on, such as a deposit for a flat"
+
+[bills_on_payday]
+value = 0.5
+source = "ASSUMPTION: the share of salaries followed by a round of bills"
+
+[pass_on_minutes]
+value = [120.0, 1.5]
+source = "ASSUMPTION: how long an innocent quick mover waits. Slower than mules on average, but about a third move within an hour"
+
+[pass_on_share]
+value = [0.5, 1.0]
+source = "ASSUMPTION: how much of the money they pay on"
+
+[pass_on_pieces]
+value = [1, 5]
+source = "ASSUMPTION: in how many payments"
+
+[pass_on_outside_or_cash]
+value = [0.4, 0.2]
+source = "ASSUMPTION: the share of those payments to accounts outside the 5 banks, and in cash. The rest go to people and shops inside them"
