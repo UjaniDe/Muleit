@@ -56,10 +56,19 @@ class _Place:
 
 class Oracle:
     def __init__(
-        self, case: Case, truth: Truth, left: int, settings: Settings, room: float
+        self,
+        case: Case,
+        truth: Truth,
+        left: int,
+        settings: Settings,
+        room: float,
+        follows_payments: bool = False,
     ) -> None:
         """`left` is the stolen money in the system at the complaint. `room` is the most harm it may
-        do in this case, in the same units as the harm budget."""
+        do in this case, in the same units as the harm budget. `follows_payments` also lets it ask
+        for stolen money that is on its way to a mule, as the rules do. Off, and only for finding
+        out what that is worth, until the plan says otherwise."""
+        self._follows_payments = follows_payments
         self._case = case
         self._truth = truth
         self._settings = settings
@@ -79,13 +88,20 @@ class Oracle:
         amounts = {
             a: self._truth.stolen(a) - self._truth.held_stolen(a) - asked[a] for a in with_money
         }
+        if self._follows_payments:
+            for account, amount in self._truth.on_the_way.items():
+                if amount and self._kinds[account].is_mule:
+                    already = self._truth.stolen(account) - self._truth.held_stolen(account)
+                    amounts[account] = already - asked[account] + amount
+            with_money = sorted(amounts)
         places = [
             _Place(a, amounts[a], self._chance(a, self._delay(a)))
             for a in with_money
             if self._kinds[a].is_mule and amounts[a] > 0
         ]
         usual = chance_still_there(0, round(mean(self._case.bank_delays)), self._settings)
-        arriving = self._truth.totals().in_transit
+        # What is on its way is either a place of its own, above, or money to keep a request for.
+        arriving = 0 if self._follows_payments else self._truth.totals().in_transit
         on_the_move = arriving * (1 - usual) + sum(p.amount * (1 - p.chance) for p in places)
         on_the_move += sum(
             hold.requested * (1 - self._chance(hold.account, self._still_to_wait(hold)))
@@ -135,5 +151,6 @@ class Oracle:
         return hold.asked + self._delay(hold.account) - self._case.simulation.now
 
     def _chance(self, account: str, wait: int) -> float:
-        age = self._case.simulation.now - self._truth.last_arrival[account]
+        now = self._case.simulation.now
+        age = now - self._truth.last_arrival.get(account, now)
         return chance_still_there(age, wait, self._settings)

@@ -1,5 +1,7 @@
 """Where the stolen money really is at every moment. For scoring and the oracle, never a rule."""
 
+from collections import Counter
+
 from muleit.ledger.tracing import StolenTotals, Tracer
 from muleit.ledger.trail import MoneyTrail
 from muleit.sim.events import Deposit, Event, PlaceHold, SettleTransfer, Withdraw
@@ -17,6 +19,9 @@ class Truth:
         self._payments: dict[str, Payment] = {}
         self.last_arrival: dict[str, int] = {}
         """When stolen money last reached each account."""
+        self._stolen_part: dict[str, int] = {}
+        self.on_the_way: Counter[str] = Counter()
+        """Stolen money that has been sent to each account but has not arrived."""
         self.touched: list[tuple[int, str]] = []
         """Each time anything happened in an account the stolen money may have reached."""
 
@@ -45,6 +50,7 @@ class Truth:
                     account = payment.dest
                     before = self.stolen(account)
                     self._trail.arrive(payment.transfer_id, account, payment.amount)
+                    self.on_the_way[account] -= self._stolen_part.pop(payment.transfer_id, 0)
                     if self.stolen(account) > before:
                         self.last_arrival[account] = event.time
             case Withdraw(account=account):
@@ -65,6 +71,10 @@ class Truth:
         scam = self._victim.payment
         claim = "scam" if scam and payment.event_id == scam.event_id else None
         self._payments[payment.transfer_id] = payment
+        before = self._trail.totals().in_transit
         self._trail.pay(
             payment.transfer_id, payment.source, payment.dest, payment.amount, balance_of, claim
         )
+        if part := self._trail.totals().in_transit - before:
+            self._stolen_part[payment.transfer_id] = part
+            self.on_the_way[payment.dest] += part

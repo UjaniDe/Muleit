@@ -173,14 +173,17 @@ def play_oracle(prepared: PreparedCase, method: type[Tracer], room: float = inf)
 
 
 def finish_oracle(
-    prepared: PreparedCase, method: type[Tracer], room: float = inf
+    prepared: PreparedCase,
+    method: type[Tracer],
+    room: float = inf,
+    follows_payments: bool = False,
 ) -> FinishedOracle:
     """Like a rule, it may not act before the victim complains. `room` is the most harm it may do
     in this case."""
     case, truth = prepared.copy(method)
     simulation, settings = case.simulation, prepared.settings
     simulation.run_until(case.first_complaint)
-    oracle = Oracle(case, truth, prepared.left[method], settings, room)
+    oracle = Oracle(case, truth, prepared.left[method], settings, room, follows_payments)
     mules = {account.name for account in case.world.accounts if account.kind.is_mule}
     desk = Desk(case, settings)
     asked: list[Asked] = []

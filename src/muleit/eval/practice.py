@@ -2,6 +2,7 @@
 
     uv run python -m muleit.eval.practice oracle-check --out runs/
     uv run python -m muleit.eval.practice tune --out runs/
+    uv run python -m muleit.eval.practice oracle-weakness --out runs/
 
 The test cases are not made or run here. Seeds from `LOCKED_FOR_THE_TEST` up are kept for them.
 """
@@ -167,9 +168,13 @@ def _play_rules(
 
 
 def _play_oracle(
-    name: CaseName, method: type[Tracer], settings: Settings, room: float
+    name: CaseName,
+    method: type[Tracer],
+    settings: Settings,
+    room: float,
+    follows_payments: bool = False,
 ) -> tuple[Score, float]:
-    finished = finish_oracle(prepare(*name, settings), method, room)
+    finished = finish_oracle(prepare(*name, settings), method, room, follows_payments)
     return finished.score, finished.charged
 
 
@@ -184,7 +189,11 @@ def take_turns(cases: list[CaseName]) -> list[CaseName]:
 
 
 def oracle_scores(
-    cases: list[CaseName], method: type[Tracer], settings: Settings, run: Callable
+    cases: list[CaseName],
+    method: type[Tracer],
+    settings: Settings,
+    run: Callable,
+    follows_payments: bool = False,
 ) -> list[Score]:
     """The oracle has the same budget as the rules: its average harm over the cases. It plays them
     in turn, and that average may not pass the budget after any of them.
@@ -193,7 +202,9 @@ def oracle_scores(
     limit, at the same time, and only the ones that need it are played again.
     """
     n = len(cases)
-    free = list(run(_play_oracle, cases, [method] * n, [settings] * n, [inf] * n))
+    free = list(
+        run(_play_oracle, cases, [method] * n, [settings] * n, [inf] * n, [follows_payments] * n)
+    )
     scores = dict(zip(cases, free, strict=True))
     spent, played = 0.0, 0
     for case in take_turns(cases):
@@ -204,7 +215,7 @@ def oracle_scores(
         # A hair less than the budget, so that rounding can't take it over.
         room = max(0.0, settings.harm_budget * played - spent) * (1 - 1e-9)
         if charged > room:
-            scores[case] = score, _ = _play_oracle(case, method, settings, room)
+            scores[case] = score, _ = _play_oracle(case, method, settings, room, follows_payments)
         spent += score.harm
     return [scores[case][0] for case in cases]
 
@@ -395,7 +406,76 @@ def tune(settings: Settings, run: Callable) -> dict:
     }
 
 
-WORK = {"oracle-check": oracle_check, "tune": tune}
+def _rules_and_payments(name: CaseName, players: list[Player], settings: Settings) -> dict:
+    prepared = prepare(*name, settings)
+    method = ProportionalTracer
+    case, truth = prepared.copy(method)
+    case.simulation.run_until(case.first_complaint)
+    auc = settings.mule_score_auc
+    return {
+        "on_the_way_paise": truth.totals().in_transit,
+        "scores": {
+            player.name: play_rule(
+                prepared,
+                lambda case, player=player: player.make(case, method, auc, settings),
+                method,
+            )
+            for player in players
+        },
+    }
+
+
+def oracle_weakness(settings: Settings, run: Callable) -> dict:
+    """Why does the oracle lose to simple rules in rupees? Changes nothing in the comparison.
+
+    The suspect: rules ask for a hold as soon as a payment is reported, and the oracle only when it
+    has arrived.
+    """
+    cases, _ = find_cases(first_seeds(PRACTICE_START), share_out(PRACTICE_CASES), settings, run)
+    n = len(cases)
+    limits = (0, 50_000), (0.10, 0)
+    rules = [
+        Player("follow the money", (("least_share", share), ("least_amount", amount)))
+        for share, amount in limits
+    ]
+    found = list(run(_rules_and_payments, cases, [rules] * n, [settings] * n))
+    players = {rule.name: [row["scores"][rule.name] for row in found] for rule in rules}
+    for name, follows in ((ORACLE, False), ("oracle that follows payments", True)):
+        players[name] = oracle_scores(cases, ProportionalTracer, settings, run, follows)
+
+    def table(rows: list[int]) -> dict:
+        wanted = "money_saved", "rupee_share_saved", "harm"
+        return {"cases": len(rows)} | {
+            name: {k: v for k, v in summarise([s[i] for i in rows]).items() if k in wanted}
+            for name, s in players.items()
+        }
+
+    def lost(i: int) -> int:
+        return players[rules[0].name][i].saved_paise - players[ORACLE][i].saved_paise
+
+    everything = list(range(n))
+    travelling = [i for i in everything if found[i]["on_the_way_paise"]]
+    worst = max(everything, key=lost)
+    return {
+        "all": table(everything),
+        "money_on_the_way_at_the_complaint": table(travelling),
+        "no_money_on_the_way": table([i for i in everything if i not in travelling]),
+        "without_the_worst_case": table([i for i in everything if i != worst]),
+        "worst_case_seed": cases[worst][0],
+        "each_case": [
+            {
+                "seed": cases[i][0],
+                "tactic": cases[i][1].value,
+                "rupees_left": players[ORACLE][i].left_paise / 100,
+                "rupees_on_the_way": found[i]["on_the_way_paise"] / 100,
+            }
+            | {name: s[i].saved_paise / 100 for name, s in players.items()}
+            for i in everything
+        ],
+    }
+
+
+WORK = {"oracle-weakness": oracle_weakness, "oracle-check": oracle_check, "tune": tune}
 
 
 def main() -> int:

@@ -90,3 +90,18 @@ def test_accounts_the_money_never_reached_have_none() -> None:
     trail.leave("a", 5)
     trail.hold("a", 5)
     assert trail.stolen("a") == trail.held_stolen("a") == {}
+
+
+@pytest.mark.parametrize("method", METHODS)
+def test_stolen_money_on_its_way_is_known_by_where_it_is_going(method) -> None:
+    case = create_case(np.random.default_rng(90001), Tactic.FAN_OUT, SETTINGS)
+    truth = Truth(case.victim, method())
+    case.simulation.listeners.append(truth)
+    travelling = 0
+    case.simulation.run_until(case.victim.time - 1)
+    while case.simulation.next_time is not None and case.simulation.next_time <= case.end:
+        case.simulation.run_until(case.simulation.next_time)
+        assert sum(truth.on_the_way.values()) == truth.totals().in_transit
+        assert min(truth.on_the_way.values(), default=0) >= 0
+        travelling += truth.on_the_way[case.victim.paid_to] > 0
+    assert travelling > 0

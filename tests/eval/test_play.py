@@ -181,3 +181,16 @@ def test_e10_a_hold_after_a_false_complaint_counts_as_harm() -> None:
             harmed += 1
             assert score.paise_hours > 0
     assert harmed > 0
+
+
+def test_an_oracle_that_follows_payments_asks_before_the_money_lands() -> None:
+    # A practice case: the victim complains while the batch transfer is still on its way.
+    case = prepare(32070, Tactic.CHAIN, SETTINGS)
+    waits, follows = (
+        finish_oracle(case, ProportionalTracer, follows_payments=follows)
+        for follows in (False, True)
+    )
+    start = waits.case.first_complaint
+    assert waits.asked[0].time > start
+    assert follows.asked[0].time == start
+    assert follows.asked[0].amount == case.left[ProportionalTracer]
