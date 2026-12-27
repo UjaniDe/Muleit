@@ -126,12 +126,27 @@ class Simulation:
             used[account, event.time // DAY] += event.amount
 
     def _seen_by(self, actor: Actor) -> Own:
+        return _BankApp(actor.accounts, self._show)
+
+    def _show(self, account: str) -> OwnAccount:
         today = self.now // DAY
-        return {
-            account: OwnAccount(
-                balance=self.ledger.balance(account),
-                instant_left=self._settings.instant_day_limit - self._instant_used[account, today],
-                cash_left=self._settings.cash_day_limit - self._cash_used[account, today],
-            )
-            for account in sorted(actor.accounts)
-        }
+        return OwnAccount(
+            balance=self.ledger.balance(account),
+            instant_left=self._settings.instant_day_limit - self._instant_used[account, today],
+            cash_left=self._settings.cash_day_limit - self._cash_used[account, today],
+        )
+
+
+class _BankApp(dict[str, OwnAccount]):
+    """An actor's own accounts, each looked up only when asked for. Some actors have hundreds."""
+
+    def __init__(self, accounts: frozenset[str], show: Callable[[str], OwnAccount]) -> None:
+        super().__init__()
+        self._accounts = accounts
+        self._show = show
+
+    def __missing__(self, account: str) -> OwnAccount:
+        if account not in self._accounts:
+            raise KeyError(f"Not this actor's account: {account}")
+        self[account] = self._show(account)
+        return self[account]

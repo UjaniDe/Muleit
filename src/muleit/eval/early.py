@@ -1,6 +1,7 @@
 """Acting before anyone complains: the overlap check, then the quick answer.
 
     uv run python -m muleit.eval.early overlap --out runs/
+    uv run python -m muleit.eval.early quick-answer --out runs/
 
 Everything is fixed in docs/early-action-plan.md. No sealed tactic or M2 test case is used.
 """
@@ -14,6 +15,7 @@ from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+from muleit.eval.early_answer import quick_answer
 from muleit.eval.early_overlap import add_up, quick_exits
 from muleit.eval.runs import save_run, start_run
 from muleit.sim import settings as sim_settings
@@ -48,7 +50,13 @@ def overlap(settings: Settings, run: Callable) -> dict:
     return {"cases": n} | add_up(found)
 
 
-WORK = {"overlap": overlap}
+def answer(settings: Settings, run: Callable) -> dict:
+    """To be run once."""
+    names = {part: {t: case_names(part, t) for t in TUNING_TACTICS} for part in PARTS}
+    return quick_answer(names, settings, EARLY_DAYS, run)
+
+
+WORK = {"overlap": overlap, "quick-answer": answer}
 
 
 def main() -> int:
