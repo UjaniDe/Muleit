@@ -8,10 +8,14 @@ See [SPEC.md](SPEC.md) for the full specification.
 ## Status
 
 **M1, the mule detector, is finished.** On each of two synthetic datasets, a more complex model was compared
-once with a simpler one on locked data, by a plan fixed beforehand. Neither beat the simpler one. M2, the simulator, has not started.
+once with a simpler one on locked data, by a plan fixed beforehand. Neither beat the simpler one.
 
-Built: ledger, event queue, dataset checks, detectors, links between accounts, graph neural network.
-Not built yet: simulator, hold recommendations, explanation checker, demo.
+**M2, the simulator, is built, but its gate has not been passed.** On practice cases, an oracle that knows the truth beat the best simple
+rule by 13.5 points, below our 15-point mark (run [`m2-tune-20261226T214341Z-132cf32`](runs/m2-tune-20261226T214341Z-132cf32.json)). We stopped before the
+locked test, so this is a practice finding, not a final result. It has a known, unfixed bug: see the [M2 plan](docs/m2-plan.md).
+
+Built: ledger, event queue, dataset checks, detectors, links between accounts, graph neural network, simulator with
+scripted criminals and simple hold rules. Not built yet: hold recommendations for bank staff, explanation checker, demo.
 
 ## Results
 

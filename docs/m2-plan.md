@@ -1,6 +1,25 @@
 # Plan: M2, the simulator
 
-Status: approved on 26 December 2026, with the changes written in below. Steps are done one at a time.
+Status: **closed on 27 December 2026, before the locked test.** Steps 1 to 4 are built. Steps 5 and 6 were not done.
+
+## How this ended
+
+**This is a practice finding, not a final result.** The 500 test cases were never made or run, and stay unopened. The M2 gate has not been passed.
+
+On 200 practice cases, the gap between the oracle and the best simple rule is below the 15-point pass mark however we count it:
+
+| Version | Gap | Where it comes from |
+|---|---|---|
+| As built | **13.5 points** (interval 9.2 to 18.0) | Run [`m2-tune-20261226T214341Z-132cf32`](../runs/m2-tune-20261226T214341Z-132cf32.json) |
+| With the oracle's bug fixed | **About 14.9 points** | Run [`m2-oracle-weakness-20261227T035601Z-8b86f4b`](../runs/m2-oracle-weakness-20261227T035601Z-8b86f4b.json), using a switch that is normally off |
+| Bug fixed, and the rule using its full harm budget | **About 11.3 points** | **Arithmetic on those two runs, not a run.** Without the bug fix it is about 9.9 |
+
+- **What it suggests:** in this invented world, simple rules leave little for a learned hold policy to add. The first interval reaches above 15, so this is not proof.
+- **Known bug, not fixed, by decision:** the oracle ignores stolen money still on its way to a mule, and so does the hindsight player that checks it. So the oracle, and its 1.7-point check, are both weaker evidence than they look. The conclusion is the same either way. Details are in section 10, step 4.
+- **Also not met:** the oracle loses to the best rule in rupees, 73.2% to 78.1%.
+- **Next:** [acting before anyone complains](early-action-plan.md), proposed only.
+
+The rest of this page is the plan as it stood. It was approved on 26 December 2026, with the changes written in below.
 
 **The question.** When a scam is reported, how much stolen money could be saved, and how close do simple rules get
 to the best possible? If simple rules are already close, there is little left for AI to add in M3.
@@ -364,16 +383,16 @@ measured after step 3.
    - **The oracle's check on tiny cases still passes:** 1.7 points from the best (run [`m2-oracle-check-20261226T214000Z-50588fe`](../runs/m2-oracle-check-20261226T214000Z-50588fe.json)).
    - Across all 508 practice cases, too-late ones included, the best rule saved 20.6% of all stolen money. The rough government figure in section 7 is about 20%. Nothing was tuned to match it.
 
-   **Why the oracle loses in rupees.** Run [`m2-oracle-weakness-20261227T035601Z-8b86f4b`](../runs/m2-oracle-weakness-20261227T035601Z-8b86f4b.json), same 200 cases. **Found, not fixed.**
+   **Why the oracle loses in rupees.** Run [`m2-oracle-weakness-20261227T035601Z-8b86f4b`](../runs/m2-oracle-weakness-20261227T035601Z-8b86f4b.json), same 200 cases. **Known and not fixed,** by decision on 27 December 2026.
 
    - The oracle only asks for money that has **arrived**. The rules ask as soon as a payment is reported, even if it is still on its way. A batch transfer can take over two hours, so the oracle starts late.
    - In 20 of 200 cases money was on its way at the complaint. There the oracle saves 69.6% of the rupees and the best rule 86.7%. In the other 180 the oracle is ahead, 75.7% to 72.1%.
    - One case, seed 32070, makes up more than the whole rupee loss: ₹8.85 lakh in transit, of which the rule saved all and the oracle ₹1.85 lakh. Without it, the two are about level (76.9% and 76.5%).
    - Letting the oracle follow payments, behind a switch that is off, takes it from 73.2% to 81.1% of rupees, ahead of the best rule's 78.1%, with the same harm (0.066).
      In the average case it goes from 89.1% to 90.5%, so the gap would go from 13.5 to 14.9 points.
-   - **The check on tiny cases has the same blind spot.** The hindsight player wasn't allowed to ask for money on its way either, so the check couldn't notice. A fix must cover both.
-5. Freeze everything and rehearse. **You approve opening the test cases.**
-6. Open once, report the round, and update SPEC and the README.
+   - **The check on tiny cases has the same blind spot.** The hindsight player wasn't allowed to ask for money on its way either, so the check couldn't notice. A fix would have to cover both.
+5. Freeze everything and rehearse. **You approve opening the test cases.** **Not done:** closed before this step.
+6. Open once, report the round, and update SPEC and the README. **Not done.**
 
 **Edge cases tested in M2:** E1 to E14, E16 to E20 and E22. E15 needs a trained model and E21 needs festivals, so they wait for M3.
 
